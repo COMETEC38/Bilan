@@ -809,7 +809,7 @@
             g.items.map(function (it) {
               var v = win.VISUELS && win.VISUELS[it[0]], slug = slugDe(it[0]);
               var visuel = v
-                ? '<div class="app-visuel"><img class="produit" src="' + img(v[0]) + '"' + jeu(v[0]) + ' alt="' + echap(it[0]) + '" loading="lazy">' +
+                ? '<div class="app-visuel"><img class="produit' + (v[3] === "plein" ? " plein" : "") + '" src="' + img(v[0]) + '"' + jeu(v[0]) + ' alt="' + echap(it[0]) + '" loading="lazy">' +
                   (v[1] ? '<img class="situ" src="' + img(v[0] + "-situ") + '"' + jeu(v[0] + "-situ") + ' alt="" loading="lazy">' : "") + "</div>"
                 : '<div class="app-visuel attente"><div>' + picto + "Photo à venir</div></div>";
               return '<a class="app-carte' + (v && !v[1] ? " sans-situ" : "") + '" id="a-' + slug + '" href="' + (it[2] ? url(it[2]) : "#a-" + slug) + '" data-app="' + echap(it[0]) + '" data-nom="' + echap(norm(it[0] + " " + it[1] + " " + g.nom + " " + f.nom)) + '" data-terrains="' + (parTerrain[it[0]] || []).join(" ") + '">' +
