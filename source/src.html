@@ -952,7 +952,7 @@ body.onsim{padding-bottom:0!important}
 .hub-inst .cv-btn{flex:none;min-height:42px;padding:8px 20px}
 @media (max-width:700px), (pointer:coarse) and (max-height:500px){ .hub-inst{flex-wrap:wrap} .hub-inst .cv-btn{width:100%} }
 .hub-anim .hub-inst{animation-delay:0s;animation-duration:.4s}
-/* ================= Constat de vérification RAVEN-EYE ================= */
+/* ================= Rapport de contrôle RAVEN-EYE ================= */
 body.onctrl .ctrl{display:flex}
 body.onctrl>.wrap,body.onctrl .mnav,body.onctrl .hub,body.onctrl #sim,body.onctrl #prod{display:none!important}
 body.onsim #ctrl,body.onprod #ctrl{display:none!important}
@@ -1134,7 +1134,7 @@ body.onctrl{padding-bottom:0!important}
     <div class="hub-tools">
     <button class="hub-tool" id="hubCtrl" type="button">
       <span class="ht-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h30"/><path d="M24 7v5"/><path d="M17 17a10 10 0 0 0 14 0"/><path d="M12 22a17 17 0 0 0 24 0"/><path d="M15 36l6 6 12-12" stroke="#E3000B"/></svg></span>
-      <span class="ht-txt"><b>Constat de vérification RAVEN-EYE</b><small>Contrôle métrologique au banc RAV-TRACK, guidé pas à pas, avec rapport PDF COMETEC prêt à envoyer.</small></span>
+      <span class="ht-txt"><b>Rapport de contrôle <span style="white-space:nowrap">RAVEN-EYE</span></b><small>Contrôle métrologique au banc RAV-TRACK, guidé pas à pas, avec rapport PDF COMETEC prêt à envoyer.</small></span>
       <svg class="ht-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </button>
     </div>
@@ -1149,21 +1149,21 @@ body.onctrl{padding-bottom:0!important}
 <section class="sim ctrl" id="ctrl" aria-labelledby="ctrlTitle">
   <header class="sim-bar">
     <button class="sim-back" id="ctrlBack" type="button" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Accueil</span></button>
-    <h1 id="ctrlTitle">Constat RAVEN-EYE</h1>
+    <h1 id="ctrlTitle">Rapport de contrôle RAVEN-EYE</h1>
     <img class="sim-logo" src="%%LOGO%%" alt="COMETEC">
   </header>
   <div class="sim-body">
     <div class="cv-start" id="cvStart">
-      <p class="sim-intro">Constat de vérification d'un débitmètre <b>RAVEN-EYE</b> au banc <b>RAV-TRACK</b> : l'assistant vous demande les informations une à une, calcule les écarts et produit le rapport PDF COMETEC. Tout reste enregistré sur cet appareil, vous pouvez reprendre plus tard.</p>
+      <p class="sim-intro">Rapport de contrôle d'un débitmètre <b>RAVEN-EYE</b> au banc <b>RAV-TRACK</b> : l'assistant vous demande les informations une à une, calcule les écarts et produit le rapport PDF COMETEC. Tout reste enregistré sur cet appareil, vous pouvez reprendre plus tard.</p>
       <div class="cv-resume" id="cvResume" hidden><div><b id="cvResumeT"></b><small id="cvResumeS"></small></div><button type="button" class="cv-btn" id="cvResumeGo">Reprendre</button></div>
-      <div class="cv-start-act"><button type="button" class="cv-btn" id="cvNew">Nouveau constat</button><button type="button" class="cv-btn ghost" id="cvDemo">Voir un exemple (données fictives)</button></div>
+      <div class="cv-start-act"><button type="button" class="cv-btn" id="cvNew">Nouveau rapport</button><button type="button" class="cv-btn ghost" id="cvDemo">Voir un exemple (données fictives)</button></div>
     </div>
     <div class="cv-wiz" id="cvWiz" hidden>
       <div class="cv-prog"><div class="cv-prog-top"><b id="cvStepLab"></b><span id="cvStepN"></span></div><div class="cv-bar"><i id="cvBarFill"></i></div><ol class="cv-dots" id="cvDots"></ol></div>
       <form class="sim-form cv-card" id="cvForm" novalidate autocomplete="off">
       <fieldset class="cv-step" data-step="1"><legend>Dossier</legend>
         <label class="sim-field"><span>Numéro du devis</span><span class="sim-in"><input data-k="devis" type="text" placeholder="7 chiffres" autocomplete="off" inputmode="numeric"></span></label>
-        <div class="cv-info" id="cvNoBox">Constat de vérification N° <b id="cvNo">–</b></div>
+        <div class="cv-info" id="cvNoBox">Rapport de contrôle N° <b id="cvNo">–</b></div>
         <label class="sim-field"><span>Date de l'intervention</span><span class="sim-in"><input data-k="date" type="date"></span></label>
         <div class="cv-info">Prochaine inspection suggérée : <b id="cvNext1">–</b></div>
         <label class="sim-field"><span>Lieu du contrôle</span><span class="sim-in"><input data-k="lieu" type="text" placeholder="Nom du site et adresse du point de mesure" autocomplete="off" ></span></label>

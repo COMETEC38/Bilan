@@ -1947,7 +1947,7 @@ new MutationObserver(rethem).observe(document.documentElement,{attributes:true,a
 })();
 
 
-/* ---------- Constat de vérification RAVEN-EYE au banc RAV-TRACK (Espace COMETEC) ----------
+/* ---------- Rapport de contrôle RAVEN-EYE au banc RAV-TRACK (Espace COMETEC) ----------
    Assistant pas à pas → rapport PDF COMETEC. Brouillon (avec photos) gardé sur l'appareil (IndexedDB),
    nom de l'intervenant, banc et signature mémorisés (localStorage). Rien n'est envoyé en ligne. */
 const CV_STEPS=["Dossier","Client","Instrument","Ouvrage","Configuration","Réglage 1","Réglage 2","Réglage 3","Intervenant","Rapport"];
@@ -1978,9 +1978,9 @@ function cvSave(){ clearTimeout(cvT); cvT=setTimeout(()=>{ if(CV.d){ CV.d.t=Date
 function ctrlOn(){ return document.body.classList.contains("onctrl") }
 function showCtrl(push){ document.body.classList.remove("onhub","onprod","onsim","onhydro"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onctrl");
   if(push!==false) try{ history.pushState({ctrl:1},"") }catch(e){} window.scrollTo({top:0}); cvStartScreen() }
-async function cvStartScreen(){ $("cvWiz").hidden=true; $("cvStart").hidden=false; $("ctrlTitle").textContent="Constat RAVEN-EYE";
+async function cvStartScreen(){ $("cvWiz").hidden=true; $("cvStart").hidden=false; $("ctrlTitle").textContent="Rapport de contrôle RAVEN-EYE";
   const d=await cvDB.get("draft"); const has=d&&d.f&&(d.f.devis||d.f.societe||d.f.vt1);
-  $("cvResume").hidden=!has; if(has){ $("cvResumeT").textContent=(cvNo(d.f)?`Constat N° ${cvNo(d.f)}`:"Constat en cours")+(d.example?" (exemple)":"");
+  $("cvResume").hidden=!has; if(has){ $("cvResumeT").textContent=(cvNo(d.f)?`Rapport N° ${cvNo(d.f)}`:"Rapport en cours")+(d.example?" (exemple)":"");
     $("cvResumeS").textContent=[d.f.societe,d.f.lieu,`modifié le ${new Date(d.t).toLocaleDateString("fr-FR")} à ${new Date(d.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`].filter(Boolean).join(" · ");
     $("cvResumeGo").onclick=()=>cvOpen(d,d.step||1) } }
 function cvOpen(d,step){ CV.d=d; $("cvStart").hidden=true; $("cvWiz").hidden=false;
@@ -1990,7 +1990,7 @@ $("hubCtrl").onclick=()=>showCtrl();
 try{ if(history.state&&(history.state.ctrl||history.state.sim||history.state.prod||history.state.hydro)&&hubOn()) history.replaceState(null,"") }catch(e){}  // après un rechargement, l'appli repart de l'accueil
 $("ctrlBack").onclick=()=>{ if(history.state&&history.state.ctrl) history.back(); else showHub(false) };
 $("cvNew").onclick=async()=>{ const d=await cvDB.get("draft"); if(d&&d.f&&(d.f.devis||d.f.societe||d.f.vt1)&&!d.example&&!confirmCv()) return; const n=cvNewDraft(); cvDB.set("draft",n); cvOpen(n,1) };
-function confirmCv(){ return window.confirm("Un constat est en cours sur cet appareil. Le remplacer par un nouveau constat vierge ?") }
+function confirmCv(){ return window.confirm("Un rapport est en cours sur cet appareil. Le remplacer par un nouveau rapport vierge ?") }
 $("cvDemo").onclick=async()=>{ const cur=await cvDB.get("draft"); if(cur&&cur.f&&(cur.f.devis||cur.f.societe||cur.f.vt1)&&!cur.example&&!confirmCv()) return;
   const d=cvNewDraft(); d.example=true; Object.assign(d.f,{devis:"1234567",lieu:"Déversoir d'orage DO-12, rue de l'Exemple, 00000 Ville-Test",societe:"Communauté de Communes X",adresse:"1 place de la Mairie",cp:"00000",ville:"Ville-Test",contact:"Monsieur X",tel:"",mail:"",type:"RAVEN-EYE 2",serie:"RE-000000",
     ouvrage:"Il s'agit d'un profil rectangulaire. Point de mesure réglementaire de type A2 (déversoir en tête de station).",
@@ -2059,7 +2059,7 @@ function cvMissing(f,img){ const block=[], warn=[];
   return {block,warn} }
 function cvSummary(){ const f=CV.d.f, A=cvAll(f), M=cvMissing(f,CV.d.img), no=cvNo(f);
   $("cvSum").innerHTML=`<div class="cv-sum">
-    <div class="cv-sum-id"><span>Constat N°</span><b>${esc(no||"–")}</b><span>Client</span><b>${esc(f.societe||"–")}</b><span>Lieu</span><b>${esc(f.lieu||"–")}</b><span>Intervention</span><b>${cvLong(cvDate(f.date))}</b><span>Prochaine inspection</span><b>${cvLong(cvDate(f.date,1))}</b></div>
+    <div class="cv-sum-id"><span>Rapport N°</span><b>${esc(no||"–")}</b><span>Client</span><b>${esc(f.societe||"–")}</b><span>Lieu</span><b>${esc(f.lieu||"–")}</b><span>Intervention</span><b>${cvLong(cvDate(f.date))}</b><span>Prochaine inspection</span><b>${cvLong(cvDate(f.date,1))}</b></div>
     <div class="cv-tabw"><table class="cv-tab"><thead><tr><th>Réglage</th><th>Vtrack (m/s)</th><th>Vraw (m/s)</th><th>Écart</th><th>Résultat</th></tr></thead><tbody>
     ${A.R.map((r,i)=>`<tr><td>${i+1}</td><td>${r.vt>0?nf(r.vt,2):"–"}</td><td>${r.done?nf(r.vr,3):"–"}</td><td class="${r.done?(r.ok?"ok":"ko"):""}">${r.done?cvPct(r.e):"–"}</td><td class="${r.done?(r.ok?"ok":"ko"):""}">${r.done?(r.ok?"OK":"Hors tolérance"):"à compléter"}</td></tr>`).join("")}
     </tbody></table></div>
@@ -2071,7 +2071,7 @@ function cvSummary(){ const f=CV.d.f, A=cvAll(f), M=cvMissing(f,CV.d.img), no=cv
     <button type="button" class="cv-btn ghost" id="cvDone">Terminer et revenir à l'accueil</button></div></div>`;
   $("cvPdf").onclick=cvExport; $("cvDone").onclick=()=>{ if(history.state&&history.state.ctrl) history.back(); else showHub(false) } }
 async function cvExport(){ const b=$("cvPdf"); b.disabled=true; b.textContent="Création du rapport…";
-  try{ const f=CV.d.f; const blob=await cvBuildPdf(CV.d); const name=`Constat de vérification RAVEN-EYE ${cvNo(f)}${f.societe?" - "+f.societe.replace(/[\\/:*?"<>|]/g,"").trim():""}.pdf`;
+  try{ const f=CV.d.f; const blob=await cvBuildPdf(CV.d); const name=`Rapport de contrôle RAVEN-EYE ${cvNo(f)}${f.societe?" - "+f.societe.replace(/[\\/:*?"<>|]/g,"").trim():""}.pdf`;
     const file=new File([blob],name,{type:"application/pdf"});
     if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:name}) }catch(e){ if(!e||e.name!=="AbortError") await saveFile(name,blob) } }
     else await saveFile(name,blob) }
@@ -2098,7 +2098,7 @@ async function cvBuildPdf(D){
   section("Délivré à");
   rows([["Société :",f.societe],["Adresse :",f.adresse],["CP / Ville :",[f.cp,f.ville].filter(Boolean).join(" ")],["Contact :",f.contact],["Téléphone :",f.tel],["Mail :",f.mail]].filter((r,i)=>i===0||r[1]));
   section("Dossier");
-  rows([["Constat de vérification N° :",no],["N° de devis :",f.devis],["Date d'intervention :",cvLong(cvDate(f.date))],["Lieu du contrôle :",f.lieu],["Prochaine inspection suggérée :",cvLong(cvDate(f.date,1)),RED]],58);
+  rows([["Rapport de contrôle N° :",no],["N° de devis :",f.devis],["Date d'intervention :",cvLong(cvDate(f.date))],["Lieu du contrôle :",f.lieu],["Prochaine inspection suggérée :",cvLong(cvDate(f.date,1)),RED]],58);
   section("Instrument vérifié");
   rows([["Désignation :","Débitmètre RAVEN-EYE"],["Constructeur :","Flow-Tronic"],["Type :",f.type||"RAVEN-EYE"],["Numéro de série :",f.serie||"Non communiqué"],["Référence interne :",f.refint]].filter((r,i)=>i<4||r[1]));
   section("Référence de la procédure");
@@ -2151,13 +2151,13 @@ async function cvBuildPdf(D){
   const N=doc.getNumberOfPages(), lh=15, lw=lh*ls.w/ls.h;
   for(let p=1;p<=N;p++){ doc.setPage(p);
     doc.addImage(logoSrc,"PNG",M-2,9,lw,lh,"cvlogo","FAST");
-    set(10.5,"normal",RED); T(`Constat de vérification N° ${no}`,W-M,15,{align:"right"}); T(`Date de l'intervention : ${cvLong(cvDate(f.date))}`,W-M,20.5,{align:"right"});
+    set(10.5,"normal",RED); T(`Rapport de contrôle N° ${no}`,W-M,15,{align:"right"}); T(`Date de l'intervention : ${cvLong(cvDate(f.date))}`,W-M,20.5,{align:"right"});
     if(D.example){ set(8.5,"bold",RED); T("EXEMPLE - DONNÉES FICTIVES",W-M,26,{align:"right"}) }
     set(8.5,"italic",MUT); T(`Page ${p} sur ${N}`,W-M,H-23,{align:"right"});
     doc.setFillColor(...ARD); doc.rect(0,H-18,W,18,"F"); set(8.5,"normal",[255,255,255]);
     T("COMETEC • Service technique • 9 bis, rue du Général Leclerc • 94520 MANDRES-LES-ROSES",W/2,H-11,{align:"center"});
     T("Tél : 01 48 90 40 79 • Fax : 01 48 90 41 02 • Mail : contact@cometec.fr • Web : www.cometec.fr",W/2,H-6,{align:"center"}) }
-  doc.setProperties({title:`Constat de vérification RAVEN-EYE N° ${no}`,author:"COMETEC",subject:f.lieu||"",creator:"Application COMETEC"});
+  doc.setProperties({title:`Rapport de contrôle RAVEN-EYE N° ${no}`,author:"COMETEC",subject:f.lieu||"",creator:"Application COMETEC"});
   return doc.output("blob") }
 
 /* ---------- Contacter votre commercial : département → commercial, carte des secteurs ---------- */

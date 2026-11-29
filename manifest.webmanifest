@@ -1,7 +1,7 @@
 {
   "name": "COMETEC",
   "short_name": "COMETEC",
-  "description": "Les outils COMETEC pour l'instrumentation des eaux : bilans BUL'R2, documentations, simulateur de débit, constats RAVEN-EYE",
+  "description": "Les outils COMETEC pour l'instrumentation des eaux : bilans BUL'R2, documentations, simulateur de débit, rapports de contrôle RAVEN-EYE",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
