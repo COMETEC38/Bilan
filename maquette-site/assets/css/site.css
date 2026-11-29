@@ -1640,3 +1640,35 @@ body.page-fiche{font-size:16px;line-height:1.55}
   img.photo-fondu{animation:photo-fondu .5s ease-out}
 }
 @keyframes photo-fondu{from{opacity:0}}
+
+/* ---------- Pages Applications (terrain) : réseaux d'assainissement ---------- */
+.terrain-photo-tete{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--brume)}
+.terrain-photo-tete img{width:100%;height:100%;object-fit:cover}
+.page-terrain .rubrique-tete{grid-template-columns:1fr;gap:10px}
+.page-terrain .rubrique-tete .chapo{color:var(--encre-2);max-width:62ch}
+.pm-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.pm-carte{display:flex;flex-direction:column;gap:14px;padding:20px 22px 22px;border:1px solid var(--trait);border-radius:12px;background:#fff;scroll-margin-top:calc(var(--entete) + 20px)}
+.pm-tete{display:flex;align-items:center;gap:16px;min-height:68px}
+.pm-schema{flex:none;width:112px;margin:0;border-radius:8px;background:var(--brume);overflow:hidden}
+.pm-schema svg{display:block;width:100%;height:auto}
+.pm-carte h3{font-size:1.45rem;font-weight:420;font-stretch:88%;letter-spacing:-.01em;line-height:1.1}
+.pm-carte p{font-size:14.5px;line-height:1.55;color:var(--encre-2)}
+.pm-carte p b{display:block;font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--encre);margin-bottom:3px}
+.pm-choix b{color:var(--rouge)!important}
+.pm-app{list-style:none;margin:auto 0 0;padding:12px 0 0;border-top:1px solid var(--trait);display:flex;flex-wrap:wrap;gap:8px}
+.pm-app a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border:1px solid var(--trait);border-radius:999px;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--encre);background:#fff;transition:border-color .25s}
+.pm-app a:hover{border-color:var(--ardoise)}
+.pm-app img{width:34px;height:34px;object-fit:contain;border-radius:50%;background:#fff}
+.terrain-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.terrain-filtres button{font:inherit;font-size:14px;font-weight:560;padding:9px 16px;border-radius:999px;border:1px solid var(--trait);background:#fff;color:var(--encre);cursor:pointer;min-height:40px}
+.terrain-filtres button[aria-pressed="true"]{background:var(--ardoise);border-color:var(--ardoise);color:#fff}
+.terrain-filtres button:focus-visible{outline:2px solid var(--rouge);outline-offset:2px}
+.terrain-famille{margin-top:clamp(26px,3vw,40px)}
+.terrain-famille[hidden]{display:none}
+.terrain-famille-nom{font-size:clamp(1.4rem,2vw,1.8rem);font-weight:340;font-stretch:86%;letter-spacing:-.015em;padding-bottom:10px;border-bottom:1px solid var(--encre);margin-bottom:16px}
+.terrain-famille-nom small{font-size:.5em;font-weight:500;font-stretch:100%;color:var(--encre-2);margin-left:.6em;vertical-align:.25em}
+.page-terrain .grille-app{grid-template-columns:repeat(4,minmax(0,1fr))}
+.terrain-liens{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+@media (max-width:1200px){.page-terrain .grille-app{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.pm-grille{grid-template-columns:1fr}.page-terrain .grille-app{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pm-app a:not(:has(img)){padding-left:14px}

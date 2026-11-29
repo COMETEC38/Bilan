@@ -126,7 +126,7 @@
   if (megaTer) {
     var ordreMenu = win.TERRAINS_MENU || [];
     megaTer.innerHTML = win.TERRAINS.slice().sort(function (a, b) { return ordreMenu.indexOf(a.id) - ordreMenu.indexOf(b.id); }).map(function (t) {
-      return '<a class="mega-app" href="' + url("", "parcours") + '"><span style="background-image:url(' + win.PHOTO(t.photo, 300) + ')"></span><div><b>' + echap(t.nom) + "</b><em>" + echap(t.texte.split(".")[0]) + ".</em></div></a>";
+      return '<a class="mega-app" href="' + (t.page ? url(t.page) : url("", "parcours")) + '"><span style="background-image:url(' + win.PHOTO(t.photo, 300) + ')"></span><div><b>' + echap(t.nom) + "</b><em>" + echap(t.texte.split(".")[0]) + ".</em></div></a>";
     }).join("");
   }
   var boutonsMega = $$("[data-mega]");
@@ -462,7 +462,7 @@
         '<div class="terrain-photo"><img src="' + win.PHOTO(t.photo, 1400) + '" srcset="' + win.PHOTO(t.photo, 700) + " 700w, " + win.PHOTO(t.photo, 1400) + ' 1400w" sizes="' + (i < 2 ? "100vw" : "auto, 100vw") + '" alt="" loading="' + (i < 2 ? "eager" : "lazy") + '"></div>' +
         '<div class="terrain-texte">' + (t.badge ? '<p class="terrain-badge">' + echap(t.badge) + "</p>" : "") + "<h3>" + echap(t.nom) + "</h3><p>" + echap(t.texte) + "</p><ul>" +
         t.appareils.map(function (n) { var a = parNom[n]; return '<li><a href="' + (a ? a.url : "#") + '">' + echap(n) + "</a></li>"; }).join("") +
-        '</ul><a class="lien" href="' + url(CATALOGUE) + '">Tous les appareils</a></div></article>';
+        '</ul>' + (t.page ? '<a class="lien" href="' + url(t.page) + '">Mesurer en ' + echap(t.nom.toLowerCase().replace("réseaux", "réseau")) + "</a> " : "") + '<a class="lien" href="' + url(CATALOGUE) + '">Tous les appareils</a></div></article>';
     }).join("") + '<div class="piste-fin" aria-hidden="true"></div>';
     var etapes = $(".etapes-eau", parcours);
     etapes.innerHTML = win.TERRAINS.map(function (t, i) { return '<button type="button" data-i="' + i + '">' + echap(t.court) + "</button>"; }).join("") +
@@ -793,6 +793,26 @@
   var choixDn = $("#f-dn");
   if (choixDn) { for (var d = 100; d <= 2500; d += 50) choixDn.insertAdjacentHTML("beforeend", "<option>DN " + d + "</option>"); choixDn.insertAdjacentHTML("beforeend", "<option>Au-delà du DN 2500</option>"); }
 
+
+  /* ---------- Page Application (terrain) : filtre poste fixe / portable / sans alimentation ---------- */
+  var filtresTerrain = $(".terrain-filtres");
+  if (filtresTerrain) {
+    $$("button", filtresTerrain).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var pose = b.getAttribute("data-pose");
+        $$("button", filtresTerrain).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        $$(".terrain-famille").forEach(function (fam) {
+          var vus = 0;
+          $$(".app-carte", fam).forEach(function (c) {
+            var ok = !pose || (" " + c.getAttribute("data-pose") + " ").indexOf(" " + pose + " ") >= 0;
+            c.hidden = !ok; if (ok) vus++;
+          });
+          $$(".cat-groupe", fam).forEach(function (g) { g.hidden = !$$(".app-carte", g).some(function (c) { return !c.hidden; }); });
+          fam.hidden = !vus;
+        });
+      });
+    });
+  }
 
   /* ---------- Page Appareils (catalogue) ---------- */
   var catalogue = $("#catalogue");

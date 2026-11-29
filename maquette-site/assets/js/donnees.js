@@ -106,7 +106,7 @@ window.FAMILLES = [
 /* Le cycle de l'eau : les pages Applications. Ordre de la frise = trajet de l'eau, à partir du réseau (choix de Hugo, 24/11/2026).
    Le menu Applications suit, lui, l'ordre de priorité : window.TERRAINS_MENU. */
 window.TERRAINS = [
-  { id: "reseaux", nom: "Réseaux d’assainissement", court: "Réseaux", badge: "Cœur de métier",
+  { id: "reseaux", nom: "Réseaux d’assainissement", court: "Réseaux", badge: "Cœur de métier", page: "applications/reseaux-assainissement.html",
     photo: "photo-1551516116-27394c95a55f",
     texte: "Points d’autosurveillance, déversoirs d’orage, diagnostic permanent : mesurer le débit là où il n’y a ni place ni alimentation.",
     appareils: ["RAVEN-EYE", "BELUGA", "LOG’R", "Solutions autonomes", "DTS01", "TP5 P"] },
