@@ -1566,6 +1566,18 @@ body.page-fiche{font-size:16px;line-height:1.55}
   .panneaux .techs>li.large{grid-column:1/span 3}
 }
 .dense .raccourcis{padding-bottom:clamp(40px,5vw,72px)}
+/* Écran de PC (30/11/2026, demande de Hugo) : le héros occupe l'écran, la rangée des 6 familles se pose en bas,
+   entière, avec une petite marge ; logo central plus grand ; titre sur une seule ligne */
+@media (min-width:901px) and (min-height:620px){
+  .dense .heros{min-height:calc(100svh - var(--entete) - 132px - clamp(18px,3vh,36px))}
+  .dense .raccourcis{margin-top:-112px}
+  .dense .heros-signature{width:clamp(320px,min(48vw,60vh),760px)}
+  .dense .heros h1 .l{display:inline-block}
+  .dense .heros h1 .l+.l{margin-left:.2em}
+  .dense .heros-faits{margin-bottom:64px}
+  /* la pastille « Variante » passe en haut à gauche pour ne pas couvrir la rangée des familles */
+  .dense .pastille-variante{top:calc(var(--entete) + 14px);bottom:auto}
+}
 
 /* Version 2 : pictogramme à la place de la photo, appareils réels sous chaque schéma */
 .raccourci-picto{display:flex;align-items:center;justify-content:flex-start;padding:16px 14px 0}
