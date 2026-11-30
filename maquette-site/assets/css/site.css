@@ -1576,7 +1576,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
   .dense .heros h1 .l+.l{margin-left:.2em}
   .dense .heros-faits{margin-bottom:64px}
   /* la pastille « Variante » passe en haut à gauche pour ne pas couvrir la rangée des familles */
-  .dense .pastille-variante{top:calc(var(--entete) + 14px);bottom:auto}
+  .dense .pastille-variante{top:calc(var(--entete) + 14px);bottom:auto;left:auto;right:16px}
 }
 
 /* Version 2 : pictogramme à la place de la photo, appareils réels sous chaque schéma */
