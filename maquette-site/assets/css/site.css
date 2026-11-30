@@ -1685,30 +1685,11 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (max-width:900px){.pm-grille{grid-template-columns:1fr}.page-terrain .grille-app{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pm-app a:not(:has(img)){padding-left:14px}
 
-/* ---------- Proposition graphique « grandeurs » (accueil-proposition.html, 30/11/2026) ----------
-   Chaque famille : la grandeur qu'elle mesure en très grand, sur son propre fond, et une échelle limnimétrique
-   (les « E » des échelles de mesure de hauteur d'eau) en lisière, en signature commune. */
-.raccourci-grandeur{position:relative;display:block;height:78px;overflow:hidden;background:var(--g-fond);color:var(--g-encre);border-bottom:1px solid var(--trait)}
-.raccourci-grandeur b{position:absolute;right:12px;bottom:-.06em;font-size:84px;line-height:1;font-weight:250;font-stretch:72%;letter-spacing:-.045em;white-space:nowrap;
-  transition:transform .6s var(--doux)}
-.raccourci-grandeur small{position:absolute;left:30px;top:9px;font-size:11px;font-weight:650;letter-spacing:.02em;color:var(--g-note)}
-.raccourci:hover .raccourci-grandeur b{transform:translateY(-4px)}
-/* échelle limnimétrique : montant continu + barres de 2 en 2, un « E » par décimètre, couleurs alternées */
-.raccourci-grandeur .echelle{position:absolute;left:10px;top:0;bottom:0;width:11px;
-  background:linear-gradient(var(--g-echelle),var(--g-echelle)) left/3px 100% no-repeat,
-    repeating-linear-gradient(to bottom,var(--g-echelle) 0 3px,transparent 3px 6px,var(--g-echelle) 6px 9px,transparent 9px 12px,var(--g-echelle) 12px 15px,transparent 15px 24px) right/8px 100% no-repeat}
-.g-debitmetres{--g-fond:#0B2526;--g-encre:#EEF4F3;--g-note:#8EC3BF;--g-echelle:#DF0E23}
-.g-preleveurs{--g-fond:#E6EEEC;--g-encre:#1A4D4D;--g-note:#4F7472;--g-echelle:#1A4D4D}
-.g-qualite{--g-fond:#1A4D4D;--g-encre:#D4E7E4;--g-note:#9CC7C2;--g-echelle:#EEF4F3}
-.g-niveau{--g-fond:#DDE8EC;--g-encre:#0B2526;--g-note:#4E6870;--g-echelle:#DF0E23}
-.g-hydrocarbures{--g-fond:#10292B;--g-encre:#fff;--g-note:#A8B9C9;--g-echelle:#C9D3D6}
-.g-hydrocarbures b{background:linear-gradient(100deg,#7FD1C7 8%,#9A8CE0 34%,#E2A6C9 52%,#F0C987 72%,#8FD6B5 94%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.g-pluviometrie{--g-fond:#EEF3F3;--g-encre:#1A4D4D;--g-note:#4F7472;--g-echelle:#1A4D4D;
-  background-image:repeating-linear-gradient(105deg,transparent 0 9px,rgba(26,77,77,.09) 9px 10px)}
-.grandeurs .raccourci-grandeur+.raccourci-texte{padding-top:10px}
-.grandeurs .raccourci[aria-selected=true] .raccourci-grandeur{box-shadow:inset 0 -3px 0 var(--rouge)}
-@media (min-width:901px) and (min-height:620px){.grandeurs .heros{min-height:calc(100svh - var(--entete) - 148px - clamp(18px,3vh,36px))}}
-@media (prefers-reduced-motion:no-preference){
-  .grandeurs .raccourci-grandeur b{animation:grandeur-monte 1s var(--doux) both;animation-delay:calc(1.1s + var(--i) * .1s)}
-}
-@keyframes grandeur-monte{from{transform:translateY(40%);opacity:0}}
+/* ---------- Proposition graphique « illustration en coupe » (accueil-proposition.html, 30/11/2026) ----------
+   Chaque famille : une petite scène en coupe dans le même style (terrain, eau, élément de mesure en rouge). */
+.raccourci-scene{position:relative;display:block;height:112px;overflow:hidden;border-bottom:1px solid var(--trait);background:#EAF3F2}
+.raccourci-scene svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s var(--doux);transform-origin:50% 100%}
+.raccourci:hover .raccourci-scene svg{transform:scale(1.04)}
+.illus .raccourci-scene+.raccourci-texte{padding-top:10px}
+.illus .raccourci[aria-selected=true] .raccourci-scene{box-shadow:inset 0 -3px 0 var(--rouge)}
+@media (min-width:901px) and (min-height:620px){.illus .heros{min-height:calc(100svh - var(--entete) - 182px - clamp(18px,3vh,36px))}}
