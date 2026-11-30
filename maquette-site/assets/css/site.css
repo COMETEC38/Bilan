@@ -1684,3 +1684,32 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (max-width:1200px){.page-terrain .grille-app{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.pm-grille{grid-template-columns:1fr}.page-terrain .grille-app{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pm-app a:not(:has(img)){padding-left:14px}
+
+/* ---------- Proposition graphique « enregistreur » (accueil-proposition.html, 30/11/2026) ----------
+   Chaque famille porte une bande de papier millimétré d'enregistreur avec la courbe que l'exploitant reconnaît,
+   tracée à l'encre rouge COMETEC ; elle se dessine une fois, à l'arrivée sur la page. */
+.raccourci-trace{position:relative;display:block;height:62px;margin:0;border-bottom:1px solid var(--trait);
+  background-color:#F6FAF9;
+  background-image:linear-gradient(rgba(26,77,77,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(26,77,77,.13) 1px,transparent 1px),
+    linear-gradient(rgba(26,77,77,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(26,77,77,.055) 1px,transparent 1px);
+  background-size:100% 25%,25% 100%,100% 6.25%,6.25% 100%;background-position:0 -1px,-1px 0,0 -1px,-1px 0}
+.raccourci-trace svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.raccourci-trace .encre{fill:none;stroke:#D3101F;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.raccourci-trace .fantome{fill:none;stroke:rgba(26,77,77,.32);stroke-width:1.1}
+.raccourci-trace .seuil{fill:none;stroke:rgba(26,77,77,.45);stroke-width:1;stroke-dasharray:3 3}
+.raccourci-trace .zone{fill:rgba(26,77,77,.06)}
+.raccourci-trace .deverse{fill:rgba(211,16,31,.22)}
+.raccourci-trace .repere{fill:#D3101F}
+.raccourci-trace .barre{fill:rgba(26,77,77,.2)}
+.raccourci-trace .unite{position:absolute;left:7px;top:4px;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.01em;color:rgba(26,77,77,.62)}
+.raccourci-trace .plume{position:absolute;right:calc(4% - 3.5px);width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#D3101F;box-shadow:0 0 0 3px rgba(211,16,31,.16)}
+.enregistreur .raccourci-trace+.raccourci-texte{padding-top:10px}
+.enregistreur .raccourci[aria-selected=true] .raccourci-trace{background-color:#EEF5F4}
+@media (prefers-reduced-motion:no-preference){
+  .enregistreur .raccourci-trace .encre{stroke-dasharray:1;stroke-dashoffset:1;animation:trace-encre 2.4s cubic-bezier(.45,.05,.35,1) forwards;animation-delay:calc(1.2s + var(--i) * .14s)}
+  .enregistreur .raccourci-trace .deverse,.enregistreur .raccourci-trace .repere{opacity:0;animation:trace-apparait .6s ease-out forwards;animation-delay:calc(3.2s + var(--i) * .14s)}
+  .enregistreur .raccourci-trace .plume{opacity:0;transform:scale(.4);animation:trace-plume .5s ease-out forwards;animation-delay:calc(3.5s + var(--i) * .14s)}
+}
+@keyframes trace-encre{to{stroke-dashoffset:0}}
+@keyframes trace-apparait{to{opacity:1}}
+@keyframes trace-plume{to{opacity:1;transform:none}}
