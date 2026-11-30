@@ -1685,11 +1685,9 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (max-width:900px){.pm-grille{grid-template-columns:1fr}.page-terrain .grille-app{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pm-app a:not(:has(img)){padding-left:14px}
 
-/* ---------- Proposition graphique « illustration en coupe » (accueil-proposition.html, 30/11/2026) ----------
-   Chaque famille : une petite scène en coupe dans le même style (terrain, eau, élément de mesure en rouge). */
-.raccourci-scene{position:relative;display:block;height:112px;overflow:hidden;border-bottom:1px solid var(--trait);background:#EAF3F2}
-.raccourci-scene svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s var(--doux);transform-origin:50% 100%}
-.raccourci:hover .raccourci-scene svg{transform:scale(1.04)}
-.illus .raccourci-scene+.raccourci-texte{padding-top:10px}
-.illus .raccourci[aria-selected=true] .raccourci-scene{box-shadow:inset 0 -3px 0 var(--rouge)}
-@media (min-width:901px) and (min-height:620px){.illus .heros{min-height:calc(100svh - var(--entete) - 182px - clamp(18px,3vh,36px))}}
+/* ---------- Proposition « pictogrammes retravaillés » (accueil-proposition.html, 30/11/2026) ----------
+   Même carte simple que la variante ; pictogrammes plus grands, posés sur une tache d'eau propre à chaque famille. */
+.pictos2 .raccourci-picto{padding:14px 12px 0}
+.pictos2 .raccourci-picto svg{width:60px;height:60px;overflow:visible}
+.pictos2 .raccourci:hover .raccourci-picto svg{transform:translateY(-2px) rotate(-3deg)}
+.pictos2 .raccourci[aria-selected=true] .raccourci-picto path[fill="#DDEBE7"]{fill:#CFE4DF}
