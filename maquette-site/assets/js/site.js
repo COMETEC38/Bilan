@@ -927,7 +927,18 @@
         images.forEach(function (im, k) { im.classList.toggle("vu", k === i); });
         $$(".galerie-vignettes button", gal).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
         if (legende) legende.textContent = b.getAttribute("data-legende") || "";
+        $$(".versions [data-vue]").forEach(function (x) { x.setAttribute("aria-pressed", +x.getAttribute("data-vue") === i); });
       });
+    });
+  });
+  /* Encadré des modèles : chaque pompe affiche sa photo */
+  $$(".versions [data-vue]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var vign = $$(".fiche-tete .galerie-vignettes button"), v = vign[+b.getAttribute("data-vue")];
+      if (!v) return;
+      v.click();
+      var gal = $(".fiche-tete .galerie");
+      if (gal && gal.getBoundingClientRect().top < 0) gal.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   });
 
