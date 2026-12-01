@@ -1032,3 +1032,35 @@
   if (win.ROUTEUR) win.ROUTEUR.demarrer(function (signal) { fermerMegas(); fermerTiroir(); initPage(signal); }, allerA);
   else initPage(null);
 })();
+
+/* Visionneuse des photos d'installation (pages principe de mesure) */
+(function () {
+  var dlg = document.querySelector(".visionneuse");
+  if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector("img"), leg = dlg.querySelector("figcaption"), groupe = [], i = 0;
+  function montre(k) {
+    i = (k + groupe.length) % groupe.length;
+    var b = groupe[i];
+    img.src = b.getAttribute("data-grand");
+    img.alt = b.querySelector("img").alt;
+    leg.textContent = img.alt;
+    var plusieurs = groupe.length > 1;
+    dlg.querySelector(".v-prec").hidden = !plusieurs;
+    dlg.querySelector(".v-suiv").hidden = !plusieurs;
+  }
+  document.querySelectorAll("[data-visionneuse]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      groupe = Array.prototype.slice.call(document.querySelectorAll('[data-visionneuse="' + b.getAttribute("data-visionneuse") + '"]'));
+      montre(groupe.indexOf(b));
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector(".v-prec").addEventListener("click", function () { montre(i - 1); });
+  dlg.querySelector(".v-suiv").addEventListener("click", function () { montre(i + 1); });
+  dlg.querySelector(".v-fermer").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowLeft") montre(i - 1);
+    if (ev.key === "ArrowRight") montre(i + 1);
+  });
+})();
