@@ -1,5 +1,5 @@
 // Application COMETEC 2.14.0 – fonctionnement hors ligne
-const CACHE='cometec-test-2.14.0-68e1dfd8';
+const CACHE='cometec-test-2.14.0-f705607c';
 const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','icons/favicon-64.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())) });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cometec-test-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())) });

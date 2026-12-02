@@ -903,6 +903,10 @@ body.onsim{padding-bottom:0!important}
 .sim-ms[hidden]{display:none}
 .sim-ms .sim-field>label{font-weight:600;font-size:14px}
 .sim-in select{flex:1;min-width:0;border:none;background:none;padding:12px;font-size:16px;font-weight:600;outline:none;color:var(--ink)}
+.sim-dir{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--surface-2);border-radius:10px;padding:3px}
+.sim-dir button{border:none;background:none;border-radius:8px;padding:9px 6px;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer;line-height:1.2}
+.sim-dir button small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.sim-dir button[aria-checked="true"]{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(18,56,56,.15)}
 .sim-unit{display:flex;gap:2px;margin-right:6px;background:var(--surface-2);border-radius:8px;padding:3px}
 .sim-unit button{border:none;background:none;border-radius:6px;padding:6px 9px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
 .sim-unit button[aria-checked="true"]{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(18,56,56,.15)}
@@ -1143,7 +1147,7 @@ body.onctrl{padding-bottom:0!important}
       <li><span class="hs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span><b>Nouveautés</b><small>Nouveaux produits et actualités</small><em>Bientôt</em></li>
       <li><span class="hs-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Aide au paramétrage</b><small>Réglage pas à pas de vos appareils</small><em>Bientôt</em></li>
     </ul>
-    <p class="hub-foot">COMETEC · Instrumentation des eaux · Chapareillan (38) · version 2.13.2</p>
+    <p class="hub-foot">COMETEC · Instrumentation des eaux · Chapareillan (38) · version 2.14.0</p>
   </div>
 </section>
 <section class="sim ctrl" id="ctrl" aria-labelledby="ctrlTitle">
@@ -1276,7 +1280,7 @@ body.onctrl{padding-bottom:0!important}
   </header>
   <div class="sim-body">
     <div class="sim-meth" role="radiogroup" aria-label="Méthode de calcul">
-      <button type="button" role="radio" aria-checked="true" data-meth="sv"><b>Vitesse connue</b><small>Q = S × V</small></button>
+      <button type="button" role="radio" aria-checked="true" data-meth="sv"><b>Vitesse ou débit</b><small>Q = S × V</small></button>
       <button type="button" role="radio" aria-checked="false" data-meth="ms"><b>Pente du radier</b><small>Manning-Strickler</small></button>
     </div>
     <p class="sim-intro" id="simIntro">Choisissez la forme de l'écoulement, renseignez les dimensions, le niveau d'eau et la vitesse moyenne : le débit est calculé par <b>Q = S × V</b>.</p>
@@ -1287,9 +1291,11 @@ body.onctrl{padding-bottom:0!important}
     <div class="sim-main">
       <figure class="sim-fig"><svg id="simSvg" viewBox="0 0 360 300" role="img" aria-label="Schéma de la section d'écoulement"></svg><figcaption id="simCap">Coupe de la conduite</figcaption></figure>
       <form class="sim-form" id="simForm" novalidate>
+        <div class="sim-field" id="simDirWrap"><span id="simDirLab">Je connais</span><span class="sim-dir" role="radiogroup" aria-labelledby="simDirLab"><button type="button" role="radio" aria-checked="true" data-dir="v2q">La vitesse<small>→ calcul du débit</small></button><button type="button" role="radio" aria-checked="false" data-dir="q2v">Le débit<small>→ calcul de la vitesse</small></button></span></div>
         <label class="sim-field"><span id="simDimLab">Diamètre de la conduite (DN)</span><span class="sim-in"><input id="simDim" inputmode="decimal" autocomplete="off" placeholder="ex. 300"><em>mm</em></span></label>
         <label class="sim-field"><span id="simHLab">Niveau d'eau</span><span class="sim-in"><input id="simH" inputmode="decimal" autocomplete="off" placeholder="ex. 120"><em>mm</em></span></label>
         <label class="sim-field" id="simVWrap"><span>Vitesse moyenne</span><span class="sim-in"><input id="simV" inputmode="decimal" autocomplete="off" placeholder="ex. 0,85"><em>m/s</em></span></label>
+        <div class="sim-field" id="simQWrap" hidden><label for="simQ">Débit</label><span class="sim-in"><input id="simQ" inputmode="decimal" autocomplete="off" placeholder="ex. 45"><span class="sim-unit" role="radiogroup" aria-label="Unité de débit"><button type="button" role="radio" aria-checked="true" data-qu="m3h">m³/h</button><button type="button" role="radio" aria-checked="false" data-qu="ls">l/s</button></span></span></div>
         <div class="sim-ms" id="simMsWrap" hidden>
           <div class="sim-field"><label for="simI">Pente du radier</label><span class="sim-in"><input id="simI" inputmode="decimal" autocomplete="off" placeholder="ex. 5"><span class="sim-unit" role="radiogroup" aria-label="Unité de pente"><button type="button" role="radio" aria-checked="true" data-iu="mm">mm/m</button><button type="button" role="radio" aria-checked="false" data-iu="pc">%</button></span></span><small class="sim-hint">1 % = 10 mm/m</small></div>
           <div class="sim-field"><label for="simMat">Matériau et état de la paroi</label>
@@ -1308,7 +1314,8 @@ body.onctrl{padding-bottom:0!important}
         <p class="sim-err" id="simErr" role="alert" hidden></p>
         <button class="sim-go" id="simGo" type="submit">Calculer</button>
         <div class="sim-res" id="simRes" hidden aria-live="polite">
-          <div class="sr-main"><span class="sr-lab">Débit</span><span class="sr-q"><b id="srQh">–</b> m³/h</span><span class="sr-q2"><b id="srQs">–</b> l/s</span></div>
+          <div class="sr-main" id="srMainV" hidden><span class="sr-lab">Vitesse moyenne</span><span class="sr-q"><b id="srV">–</b> m/s</span></div>
+          <div class="sr-main" id="srMainQ"><span class="sr-lab">Débit</span><span class="sr-q"><b id="srQh">–</b> m³/h</span><span class="sr-q2"><b id="srQs">–</b> l/s</span></div>
           <dl class="sr-det" id="srDet"></dl>
           <div class="sr-tab" id="srTab" hidden></div>
           <p class="sr-note" id="srNote"></p>
@@ -1582,7 +1589,7 @@ body.onctrl{padding-bottom:0!important}
     <button type="button" data-mtab="volumes"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V11M12 20V5M18 20v-7"/></svg></span>Volumes</button>
     <button type="button" data-mtab="export"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg></span>Exporter</button>
   </nav>
-  <footer>COMETEC · Instrumentation des eaux · ZA de Longifan, 38530 Chapareillan · application COMETEC version 2.13.2</footer>
+  <footer>COMETEC · Instrumentation des eaux · ZA de Longifan, 38530 Chapareillan · application COMETEC version 2.14.0</footer>
 </div>
 <div class="modal" id="reportModal" hidden role="dialog" aria-modal="true" aria-labelledby="t-report">
   <form class="modal-box" id="reportForm">
@@ -4031,7 +4038,7 @@ let pdfRz=null; addEventListener("resize",()=>{ if(!pdfOn()) return; clearTimeou
 $("pl").addEventListener("click",e=>{ const a=e.target.closest("a[data-id]"); if(!a||!isM()) return; e.preventDefault(); const it=findItem(a.dataset.id); if(it) openPdf(it) });
 
 /* ---------- Simulateur de débit : Q = S × V ou Manning-Strickler ---------- */
-const SIM={meth:"sv",shape:"circ",dims:{circ:"",rect:""},iu:"mm",ku:"ks",shown:false,vCalc:null};
+const SIM={meth:"sv",dir:"v2q",qu:"m3h",shape:"circ",dims:{circ:"",rect:""},iu:"mm",ku:"ks",shown:false,vCalc:null};
 function simNum(id){ const v=$(id).value.trim().replace(/\s/g,"").replace(",","."); if(v==="") return null; const n=Number(v); return isFinite(n)?n:NaN }
 function wetted(sh,D,H){ // D, H en mm → S (m²), P (m)
   if(sh==="circ"){ const r=D/2000, h=Math.max(0,Math.min(H,D))/1000; if(h>=2*r) return {S:Math.PI*r*r,P:2*Math.PI*r}; if(h<=0) return {S:0,P:0};
@@ -4043,14 +4050,14 @@ $("hubSim").onclick=()=>showSim();
 $("simBack").onclick=()=>{ if(history.state&&history.state.sim) history.back(); else showHub(false) };
 function radio(sel,attr,val){ document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===val)) }
 function simLabels(){
-  const ms=SIM.meth==="ms", c=SIM.shape==="circ";
-  $("simVWrap").hidden=ms; $("simMsWrap").hidden=!ms;
+  const ms=SIM.meth==="ms", c=SIM.shape==="circ", q2v=!ms&&SIM.dir==="q2v";
+  $("simDirWrap").hidden=ms; $("simVWrap").hidden=ms||q2v; $("simQWrap").hidden=ms||!q2v; $("simMsWrap").hidden=!ms;
   $("simHLab").textContent=ms&&c?"Niveau d'eau (facultatif)":"Niveau d'eau";
   $("simH").placeholder=ms&&c?"vide = conduite pleine":"ex. 120";
-  document.querySelectorAll(".sim-mode .smsub").forEach(x=>{ const sh=x.closest(".sim-mode").dataset.shape; x.textContent=sh==="circ"?(ms?"Diamètre, pente, rugosité":"Diamètre DN, niveau, vitesse"):(ms?"Largeur, niveau, pente, rugosité":"Largeur, niveau, vitesse") });
+  document.querySelectorAll(".sim-mode .smsub").forEach(x=>{ const sh=x.closest(".sim-mode").dataset.shape; const k=q2v?"débit":"vitesse"; x.textContent=sh==="circ"?(ms?"Diamètre, pente, rugosité":"Diamètre DN, niveau, "+k):(ms?"Largeur, niveau, pente, rugosité":"Largeur, niveau, "+k) });
   $("simIntro").innerHTML=ms?(c?"Renseignez le diamètre, la pente du radier et la rugosité : la capacité de la conduite à pleine section est calculée par la formule de <b>Manning-Strickler</b>. Ajoutez un niveau d'eau pour connaître le débit à ce niveau.":"Renseignez la largeur, le niveau d'eau, la pente du radier et la rugosité : le débit est calculé par la formule de <b>Manning-Strickler</b>.")
-    :"Choisissez la forme de l'écoulement, renseignez les dimensions, le niveau d'eau et la vitesse moyenne : le débit est calculé par <b>Q = S × V</b>.";
-  $("simFoot").textContent=ms?"Résultat théorique en régime uniforme : écoulement à surface libre, pente du radier constante, sans mise en charge ni influence de l'aval (remous). V = Ks × Rh^(2/3) × √I, Q = S × V.":"Résultat théorique : la vitesse saisie est considérée comme la vitesse moyenne sur toute la section mouillée.";
+    :(q2v?"Choisissez la forme de l'écoulement, renseignez les dimensions, le niveau d'eau et le débit : la vitesse moyenne est calculée par <b>V = Q / S</b>.":"Choisissez la forme de l'écoulement, renseignez les dimensions, le niveau d'eau et la vitesse moyenne : le débit est calculé par <b>Q = S × V</b>.");
+  $("simFoot").textContent=ms?"Résultat théorique en régime uniforme : écoulement à surface libre, pente du radier constante, sans mise en charge ni influence de l'aval (remous). V = Ks × Rh^(2/3) × √I, Q = S × V.":(q2v?"Résultat théorique : la vitesse calculée est la vitesse moyenne sur toute la section mouillée (V = Q / S). Les vitesses locales (près des parois, en surface) peuvent être sensiblement différentes.":"Résultat théorique : la vitesse saisie est considérée comme la vitesse moyenne sur toute la section mouillée.");
   $("simCap").textContent=c?"Coupe de la conduite circulaire":"Coupe du canal rectangulaire";
 }
 function simReset(){ $("simErr").hidden=true; $("simRes").hidden=true; SIM.shown=false; SIM.vCalc=null }
@@ -4063,6 +4070,10 @@ function simSetShape(sh){
 function simSetMeth(m){ SIM.meth=m; radio(".sim-meth button","meth",m); simLabels(); simReset(); simDraw(); simSave() }
 document.querySelectorAll(".sim-mode").forEach(b=>b.onclick=()=>simSetShape(b.dataset.shape));
 document.querySelectorAll(".sim-meth button").forEach(b=>b.onclick=()=>simSetMeth(b.dataset.meth));
+document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{ if(SIM.dir===b.dataset.dir) return; SIM.dir=b.dataset.dir; radio("[data-dir]","dir",SIM.dir); simLabels(); simReset(); simDraw(); simSave(); $(SIM.dir==="q2v"?"simQ":"simV").focus({preventScroll:true}) });
+document.querySelectorAll("[data-qu]").forEach(b=>b.onclick=()=>{ if(SIM.qu===b.dataset.qu) return; const v=simNum("simQ"); SIM.qu=b.dataset.qu; radio("[data-qu]","qu",SIM.qu);
+  if(v>0){ const w=SIM.qu==="ls"?v/3.6:v*3.6; $("simQ").value=nf(w,dq(w)).replace(/\s/g,"") } simLive(); simSave() });
+function qVal(){ const v=simNum("simQ"); if(v==null||isNaN(v)||v<0) return v; return SIM.qu==="ls"?v/1000:v/3600 } // m³/s
 document.querySelectorAll("[data-iu]").forEach(b=>b.onclick=()=>{ SIM.iu=b.dataset.iu; radio("[data-iu]","iu",SIM.iu); simLive(); simSave() });
 document.querySelectorAll("[data-ku]").forEach(b=>b.onclick=()=>{ if(SIM.ku===b.dataset.ku) return; const v=simNum("simKs");
   SIM.ku=b.dataset.ku; radio("[data-ku]","ku",SIM.ku); if(v>0) $("simKs").value=SIM.ku==="n"?nf(1/v,4):nf(1/v,0); simLive(); simSave() });
@@ -4072,9 +4083,9 @@ function slopeVal(){ const v=simNum("simI"); if(!(v>0)) return v; return SIM.iu=
 const f1=(x,d)=>nf(x,d);
 function simDraw(){
   const sh=SIM.shape, ms=SIM.meth==="ms", D=simNum("simDim"), H=simNum("simH");
-  const V=ms?SIM.vCalc:simNum("simV");
+  const q2v=!ms&&SIM.dir==="q2v", V=(ms||q2v)?SIM.vCalc:simNum("simV");
   const okD=D>0, hEmpty=H==null, full=ms&&sh==="circ"&&hEmpty, okH=full||(H!=null&&H>=0&&!isNaN(H)), okV=V!=null&&!isNaN(V);
-  const vLab=ms?(okV?"V ≈ "+f1(V,2)+" m/s":"V"):(okV?"V = "+f1(V,2)+" m/s":"V");
+  const vLab=ms||q2v?(okV?"V ≈ "+f1(V,2)+" m/s":"V"):(okV?"V = "+f1(V,2)+" m/s":"V");
   const defs=`<defs><linearGradient id="simWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FB3BC"/><stop offset="1" stop-color="#0E6E75"/></linearGradient>
     <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E3000B"/></marker>
     <marker id="arT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00838C"/></marker>
@@ -4117,10 +4128,10 @@ function simDraw(){
   }
   $("simSvg").innerHTML=defs+g;
 }
-const dq=q=>q<100?2:q<1000?1:0;
+const dq=q=>q<0.01?4:q<1?3:q<100?2:q<1000?1:0;
 const fQh=q=>f1(q,dq(q)), fS=S=>f1(S,S<0.1?4:3)+" m²";
 function simCalc(show){
-  const sh=SIM.shape, ms=SIM.meth==="ms", D=simNum("simDim"), H=simNum("simH");
+  const sh=SIM.shape, ms=SIM.meth==="ms", q2v=!ms&&SIM.dir==="q2v", D=simNum("simDim"), H=simNum("simH");
   const err=m=>{ if(show){ $("simErr").textContent=m; $("simErr").hidden=false; $("simRes").hidden=true; SIM.shown=false; SIM.vCalc=null; simDraw() } return false };
   if(D==null||isNaN(D)||D<=0) return err(sh==="circ"?"Indiquez le diamètre de la conduite (DN) en mm.":"Indiquez la largeur du canal en mm.");
   const hOpt=ms&&sh==="circ";
@@ -4130,14 +4141,17 @@ function simCalc(show){
   if(ms){ I=slopeVal(); Ks=ksVal();
     if(I==null||isNaN(I)||I<=0) return err("Indiquez la pente du radier (supérieure à 0).");
     if(Ks==null||isNaN(Ks)||Ks<=0) return err("Indiquez la rugosité (Ks ou n).") }
+  else if(q2v){ const q=qVal(); if(q==null||isNaN(q)) return err("Indiquez le débit en "+(SIM.qu==="ls"?"l/s.":"m³/h.")); if(q<0) return err("Le débit doit être positif.") }
   else { V=simNum("simV"); if(V==null||isNaN(V)) return err("Indiquez la vitesse moyenne en m/s."); if(V<0) return err("La vitesse doit être positive.") }
   const full=hOpt&&H==null, Hc=full?D:H, w=wetted(sh,D,Hc);
   if(ms) V=strickler(w,Ks,I);
-  const S=w.S, Qs=S*V*1000, Qh=S*V*3600; SIM.vCalc=ms?V:null;
-  $("simErr").hidden=true;
+  if(q2v){ if(!(w.S>0)) return err("Avec un niveau d'eau nul, la section mouillée est nulle : la vitesse ne peut pas être calculée. Indiquez un niveau d'eau."); V=qVal()/w.S }
+  const S=w.S, Qs=S*V*1000, Qh=S*V*3600; SIM.vCalc=(ms||q2v)?V:null;
+  $("simErr").hidden=true; $("srMainV").hidden=!q2v; $("srMainQ").hidden=q2v; $("srV").textContent=f1(V,V<0.1?3:2);
   $("srQh").textContent=fQh(Qh); $("srQs").textContent=f1(Qs,dq(Qs));
-  document.querySelector("#simRes .sr-lab").textContent=full?"Capacité à pleine section":(ms?"Débit au niveau saisi":"Débit");
+  document.querySelector("#srMainQ .sr-lab").textContent=full?"Capacité à pleine section":(ms?"Débit au niveau saisi":"Débit");
   const det=[["Section mouillée S",fS(S)]];
+  if(q2v) det.push(["Débit saisi",`${fQh(Qh)} m³/h · ${f1(Qs,dq(Qs))} l/s`]);
   if(ms) det.push(["Vitesse moyenne calculée",f1(V,2)+" m/s"]);
   if(sh==="circ") det.push(["Taux de remplissage (h / DN)",f1(Hc/D*100,0)+" %"]); else det.push(["Section L × h",`${f1(D,0)} × ${f1(H,0)} mm`]);
   if(ms){ det.push(["Rayon hydraulique Rh",f1(w.P>0?w.S/w.P*1000:0,1)+" mm"]); det.push([SIM.ku==="n"?"Rugosité n (Ks)":"Rugosité Ks (n)",SIM.ku==="n"?`${f1(1/Ks,4)} (${f1(Ks,0)})`:`${f1(Ks,0)} (${f1(1/Ks,4)})`]);
@@ -4151,17 +4165,18 @@ function simCalc(show){
       rows.map(p=>{ const ww=wetted("circ",D,p*D), vv=strickler(ww,Ks,I), q=ww.S*vv*3600; return `<tr${Math.abs(p-cur)<1e-6?' class="cur"':""}><td>${f1(p*100,0)} %${p===0.94?" (débit maxi)":""}</td><td>${f1(p*D,0)} mm</td><td>${f1(vv,2)} m/s</td><td>${fQh(q)} m³/h · ${f1(q/3.6,dq(q/3.6))} l/s</td></tr>` }).join("")+`</tbody></table>`;
     $("srTab").hidden=false } else $("srTab").hidden=true;
   const notes=[]; if(!ms&&sh==="circ"&&H===D) notes.push("Conduite pleine : toute la section est prise en compte.");
-  if(V>5) notes.push("Vitesse inhabituellement élevée pour un écoulement gravitaire : vérifiez la valeur.");
+  if(q2v&&V>0&&V<0.1) notes.push("Vitesse très faible (moins de 0,1 m/s) : risque de dépôts et mesure de vitesse délicate.");
+  if(V>5) notes.push(q2v?"Vitesse calculée inhabituellement élevée pour un écoulement gravitaire : vérifiez le débit, le niveau et les dimensions.":"Vitesse inhabituellement élevée pour un écoulement gravitaire : vérifiez la valeur.");
   if(ms&&I>0.1) notes.push("Pente très forte (plus de 10 %) : l'écoulement est probablement torrentiel, résultat à considérer avec prudence.");
   if(ms&&(Ks<20||Ks>130)) notes.push("Rugosité en dehors des valeurs usuelles (Ks entre 20 et 130) : vérifiez la saisie.");
   $("srNote").textContent=notes.join(" ");
   const r=$("simRes"); if(r.hidden||show){ r.hidden=false; r.classList.remove("res-pop"); void r.offsetWidth; r.classList.add("res-pop") } SIM.shown=true; simDraw(); return true }
 function simLive(){ if(SIM.shown){ if(!simCalc(false)){ $("simRes").hidden=true; SIM.shown=false; SIM.vCalc=null } } $("simErr").hidden=true; simDraw() }
 $("simForm").onsubmit=e=>{ e.preventDefault(); if(simCalc(true)&&isM()) $("simRes").scrollIntoView({block:"nearest",behavior:"smooth"}); simSave() };
-["simDim","simH","simV","simI","simKs"].forEach(id=>$(id).addEventListener("input",()=>{ if(id==="simKs"){ const k=ksVal(); const m=[...$("simMat").options].find(o=>o.value&&k>0&&Math.abs(+o.value-k)<0.5); $("simMat").value=m?m.value:"" } simLive(); simSave() }));
-function simSave(){ try{ SIM.dims[SIM.shape]=$("simDim").value; localStorage.setItem("cometecSim",JSON.stringify({meth:SIM.meth,shape:SIM.shape,dims:SIM.dims,h:$("simH").value,v:$("simV").value,i:$("simI").value,iu:SIM.iu,ks:$("simKs").value,ku:SIM.ku,mat:$("simMat").value})) }catch(e){} }
+["simDim","simH","simV","simQ","simI","simKs"].forEach(id=>$(id).addEventListener("input",()=>{ if(id==="simKs"){ const k=ksVal(); const m=[...$("simMat").options].find(o=>o.value&&k>0&&Math.abs(+o.value-k)<0.5); $("simMat").value=m?m.value:"" } simLive(); simSave() }));
+function simSave(){ try{ SIM.dims[SIM.shape]=$("simDim").value; localStorage.setItem("cometecSim",JSON.stringify({meth:SIM.meth,dir:SIM.dir,qu:SIM.qu,q:$("simQ").value,shape:SIM.shape,dims:SIM.dims,h:$("simH").value,v:$("simV").value,i:$("simI").value,iu:SIM.iu,ks:$("simKs").value,ku:SIM.ku,mat:$("simMat").value})) }catch(e){} }
 try{ const o=JSON.parse(localStorage.getItem("cometecSim")||"null"); if(o){ const t=o.shape==="rect"?"rect":"circ"; SIM.dims=Object.assign({circ:"",rect:""},o.dims||{}); $("simH").value=o.h||""; $("simV").value=o.v||"";
-  if(o.i!=null) $("simI").value=o.i; if(o.iu) { SIM.iu=o.iu; radio("[data-iu]","iu",SIM.iu) } if(o.ku){ SIM.ku=o.ku; radio("[data-ku]","ku",SIM.ku) } if(o.mat!=null) $("simMat").value=o.mat; if(o.ks!=null) $("simKs").value=o.ks;
+  if(o.i!=null) $("simI").value=o.i; if(o.iu) { SIM.iu=o.iu; radio("[data-iu]","iu",SIM.iu) } if(o.ku){ SIM.ku=o.ku; radio("[data-ku]","ku",SIM.ku) } if(o.mat!=null) $("simMat").value=o.mat; if(o.q!=null) $("simQ").value=o.q; if(o.qu==="ls"){ SIM.qu="ls"; radio("[data-qu]","qu","ls") } if(o.dir==="q2v"){ SIM.dir="q2v"; radio("[data-dir]","dir","q2v") } if(o.ks!=null) $("simKs").value=o.ks;
   SIM.meth=o.meth==="ms"?"ms":"sv"; radio(".sim-meth button","meth",SIM.meth); SIM.shape=t; $("simDim").value=SIM.dims[t]||""; simSetShape(t) } }catch(e){}
 simLabels(); simDraw();
 showHub(true);

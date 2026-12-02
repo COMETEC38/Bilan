@@ -4073,7 +4073,7 @@ document.querySelectorAll(".sim-meth button").forEach(b=>b.onclick=()=>simSetMet
 document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{ if(SIM.dir===b.dataset.dir) return; SIM.dir=b.dataset.dir; radio("[data-dir]","dir",SIM.dir); simLabels(); simReset(); simDraw(); simSave(); $(SIM.dir==="q2v"?"simQ":"simV").focus({preventScroll:true}) });
 document.querySelectorAll("[data-qu]").forEach(b=>b.onclick=()=>{ if(SIM.qu===b.dataset.qu) return; const v=simNum("simQ"); SIM.qu=b.dataset.qu; radio("[data-qu]","qu",SIM.qu);
   if(v>0){ const w=SIM.qu==="ls"?v/3.6:v*3.6; $("simQ").value=nf(w,dq(w)).replace(/\s/g,"") } simLive(); simSave() });
-function qVal(){ const v=simNum("simQ"); if(!(v>=0)) return v; return SIM.qu==="ls"?v/1000:v/3600 } // m³/s
+function qVal(){ const v=simNum("simQ"); if(v==null||isNaN(v)||v<0) return v; return SIM.qu==="ls"?v/1000:v/3600 } // m³/s
 document.querySelectorAll("[data-iu]").forEach(b=>b.onclick=()=>{ SIM.iu=b.dataset.iu; radio("[data-iu]","iu",SIM.iu); simLive(); simSave() });
 document.querySelectorAll("[data-ku]").forEach(b=>b.onclick=()=>{ if(SIM.ku===b.dataset.ku) return; const v=simNum("simKs");
   SIM.ku=b.dataset.ku; radio("[data-ku]","ku",SIM.ku); if(v>0) $("simKs").value=SIM.ku==="n"?nf(1/v,4):nf(1/v,0); simLive(); simSave() });
@@ -4128,7 +4128,7 @@ function simDraw(){
   }
   $("simSvg").innerHTML=defs+g;
 }
-const dq=q=>q<100?2:q<1000?1:0;
+const dq=q=>q<0.01?4:q<1?3:q<100?2:q<1000?1:0;
 const fQh=q=>f1(q,dq(q)), fS=S=>f1(S,S<0.1?4:3)+" m²";
 function simCalc(show){
   const sh=SIM.shape, ms=SIM.meth==="ms", q2v=!ms&&SIM.dir==="q2v", D=simNum("simDim"), H=simNum("simH");
