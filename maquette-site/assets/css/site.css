@@ -1782,3 +1782,29 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .visionneuse{width:auto;max-width:min(900px,94vw)}
 .visionneuse img{width:auto;max-width:100%;max-height:84vh;margin:0 auto;background:none}
 @media (max-width:560px){.sh-photo{aspect-ratio:1/1}}
+
+/* Photos d'installation : aperçu sous la galerie produit, catalogue par application, légende dans la visionneuse */
+.visionneuse figcaption{color:#fff;font-size:14.5px;font-weight:560;line-height:1.4;text-align:center;margin-top:12px}
+.terrain-apercu{margin-top:18px;padding-top:14px;border-top:1px solid var(--trait)}
+.ta-titre{font-size:13px;font-weight:600;color:var(--ardoise);margin:0 0 8px}
+.ta-vignettes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ta-vignettes button,.inst-grille button{display:block;position:relative;width:100%;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--trait);cursor:zoom-in}
+.ta-vignettes button{aspect-ratio:1/1}
+.ta-vignettes img,.inst-grille img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--doux)}
+.ta-vignettes button:hover img,.inst-grille button:hover img{transform:scale(1.05)}
+.ta-vignettes button:focus-visible,.inst-grille button:focus-visible{outline:2px solid var(--abysse);outline-offset:2px}
+.ta-lien{display:inline-block;margin-top:9px;font-size:13.5px;font-weight:650;color:var(--rouge);text-decoration:none}
+.ta-lien:hover{text-decoration:underline;text-underline-offset:3px}
+.installations .rubrique-intro{max-width:62ch}
+.inst-filtres{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}
+.inst-filtres button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--trait);background:#fff;font:inherit;font-size:13.5px;font-weight:560;color:var(--abysse);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.inst-filtres button span{font-weight:450;color:var(--ardoise);margin-left:3px}
+.inst-filtres button:hover{border-color:var(--abysse)}
+.inst-filtres button[aria-pressed=true]{background:var(--abysse);border-color:var(--abysse);color:#fff}
+.inst-filtres button[aria-pressed=true] span{color:rgba(255,255,255,.75)}
+.inst-grille{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.inst-grille button{aspect-ratio:4/3;border-radius:10px}
+.inst-leg{position:absolute;left:10px;bottom:10px;right:10px;width:fit-content;max-width:calc(100% - 20px);padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.94);color:var(--abysse);font-size:12.5px;font-weight:600;line-height:1.3;text-align:left}
+@media (max-width:760px){.inst-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inst-leg{font-size:11.5px;left:6px;bottom:6px;padding:4px 7px}}
+@media (prefers-reduced-motion:reduce){.ta-vignettes img,.inst-grille img{transition:none}.ta-vignettes button:hover img,.inst-grille button:hover img{transform:none}}
+@media (min-width:1100px){.sous-nav-fiche a{padding-left:8px;padding-right:8px}.sous-nav-fiche a::after{left:8px;right:8px}.sous-nav-fiche li:first-child a{padding-left:2px}.sous-nav-fiche li:first-child a::after{left:2px}}

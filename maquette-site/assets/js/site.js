@@ -1033,7 +1033,7 @@
   else initPage(null);
 })();
 
-/* Visionneuse des photos d'installation (pages principe de mesure) */
+/* Visionneuse des photos d'installation (pages principe de mesure, fiches) */
 (function () {
   var dlg = document.querySelector(".visionneuse");
   if (!dlg || !dlg.showModal) return;
@@ -1043,15 +1043,26 @@
     var b = groupe[i];
     img.src = b.getAttribute("data-grand");
     img.alt = b.querySelector("img").alt;
-    leg.textContent = img.alt;
+    if (leg) leg.textContent = b.getAttribute("data-legende") || img.alt;
     var plusieurs = groupe.length > 1;
     dlg.querySelector(".v-prec").hidden = !plusieurs;
     dlg.querySelector(".v-suiv").hidden = !plusieurs;
   }
+  function membres(nom) {
+    /* l'aperçu de l'en-tête renvoie vers le catalogue complet ; les photos filtrées sont exclues */
+    var tous = Array.prototype.slice.call(document.querySelectorAll('[data-visionneuse="' + nom + '"]'));
+    var cat = tous.filter(function (x) { return !x.closest(".terrain-apercu"); });
+    return (cat.length ? cat : tous).filter(function (x) { return !x.closest("[hidden]"); });
+  }
   document.querySelectorAll("[data-visionneuse]").forEach(function (b) {
     b.addEventListener("click", function () {
-      groupe = Array.prototype.slice.call(document.querySelectorAll('[data-visionneuse="' + b.getAttribute("data-visionneuse") + '"]'));
-      montre(groupe.indexOf(b));
+      groupe = membres(b.getAttribute("data-visionneuse"));
+      var k = groupe.indexOf(b);
+      if (k < 0) {
+        k = groupe.findIndex(function (x) { return x.getAttribute("data-grand") === b.getAttribute("data-grand"); });
+        if (k < 0) { groupe = [b]; k = 0; }
+      }
+      montre(k);
       dlg.showModal();
     });
   });
@@ -1062,5 +1073,19 @@
   dlg.addEventListener("keydown", function (ev) {
     if (ev.key === "ArrowLeft") montre(i - 1);
     if (ev.key === "ArrowRight") montre(i + 1);
+  });
+})();
+
+/* Catalogue d'installations : filtres par application */
+(function () {
+  document.querySelectorAll(".inst-filtres").forEach(function (barre) {
+    var sec = barre.closest("section"), cartes = sec.querySelectorAll(".inst-grille > li");
+    barre.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filtre");
+        barre.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        cartes.forEach(function (li) { li.hidden = !(f === "tout" || li.getAttribute("data-cat") === f); });
+      });
+    });
   });
 })();
