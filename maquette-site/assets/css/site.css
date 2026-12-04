@@ -1578,6 +1578,14 @@ body.page-fiche{font-size:16px;line-height:1.55}
   /* la pastille « Variante » passe en haut à gauche pour ne pas couvrir la rangée des familles */
   .dense .pastille-variante{top:calc(var(--entete) + 14px);bottom:auto;left:auto;right:16px}
 }
+/* PC à fenêtre basse (écran de portable, zoom Windows 125-150 %) : même accueil que sur grand écran,
+   logo agrandi et titre sur une ligne ; la rangée des familles passe sous le premier écran */
+@media (min-width:901px) and (max-height:619.98px){
+  .dense .heros{min-height:calc(100svh - var(--entete) + 100px)}
+  .dense .heros-signature{width:clamp(260px,min(44vw,60vh),600px)}
+  .dense .heros h1 .l{display:inline-block}
+  .dense .heros h1 .l+.l{margin-left:.2em}
+}
 
 /* Version 2 : pictogramme à la place de la photo, appareils réels sous chaque schéma */
 .raccourci-picto{display:flex;align-items:center;justify-content:flex-start;padding:16px 14px 0}
