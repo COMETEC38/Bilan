@@ -13,7 +13,7 @@
 <meta property="og:description" content="Débitmètre hauteur-vitesse radar sans contact pour réseaux d’assainissement, déversoirs d’orage et cours d’eau.">
 <link rel="icon" href="../assets/img/logo-cometec.png">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261204171043">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261204173625">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "RAVEN-EYE", "description": "Débitmètre hauteur-vitesse radar sans contact pour réseaux d’assainissement, rejets et cours d’eau canalisés.", "category": "Débitmètre hauteur-vitesse radar", "brand": {"@type": "Brand", "name": "COMETEC"}, "additionalProperty": [{"@type": "PropertyValue", "name": "Gamme de vitesse", "value": "± 0,08 à ± 9 m/s, bidirectionnelle"}, {"@type": "PropertyValue", "name": "Précision de vitesse", "value": "± 0,5 % + stabilité du zéro (± 0,02 m/s)"}, {"@type": "PropertyValue", "name": "Communication", "value": "RS485 Modbus ASCII"}, {"@type": "PropertyValue", "name": "Protection", "value": "IP68"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.cometec.fr/"}, {"@type": "ListItem", "position": 2, "name": "Appareils", "item": "https://www.cometec.fr/appareils/"}, {"@type": "ListItem", "position": 3, "name": "Débitmètres", "item": "https://www.cometec.fr/appareils/#debitmetres"}, {"@type": "ListItem", "name": "Radar sans contact", "item": "https://www.cometec.fr/solutions/radar-sans-contact/", "position": 4}, {"@type": "ListItem", "position": 5, "name": "RAVEN-EYE"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le RAVEN-EYE est-il en contact avec l’effluent ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il est posé au-dessus de l’écoulement et vise la surface. Il n’est donc exposé ni aux dépôts de sédiments ni aux graisses."}}, {"@type": "Question", "name": "Que se passe-t-il quand le collecteur se met en charge ?", "acceptedAnswer": {"@type": "Answer", "text": "Le radar immergé ne mesure plus la vitesse : seule la hauteur reste disponible. En option, un capteur de vitesse électromagnétique ou Doppler prend le relais."}}, {"@type": "Question", "name": "Peut-on raccorder le RAVEN-EYE directement sur un automate ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, en RS485 Modbus ASCII. L’automate lui transmet le niveau, le RAVEN-EYE calcule le débit et l’automate lit ce débit."}}]}]}</script>
 </head>
 <body data-racine="../" class="page-fiche">
@@ -125,7 +125,7 @@
         </ul>
       <p class="lien-principe"><a href="../solutions/radar-sans-contact.html">Débitmètre radar sans contact : principe, usages, limites et appareils</a></p></div>
       <figure class="schema-carte leve" style="margin:0;padding:0;overflow:hidden">
-        <img src="../assets/img/appareils/raven-eye/principe.webp" alt="Illustration : le radar vise la surface de l’eau dans un collecteur et mesure la vitesse de surface" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover" loading="lazy" width="800" height="600" decoding="async">
+        <img src="../assets/img/appareils/raven-eye-schema.webp" alt="Schéma de principe : le RAVEN-EYE posé dans le regard vise la surface de l’eau du collecteur ; le capteur de niveau mesure la hauteur" width="903" height="793" class="principe-hd" loading="lazy" srcset="../assets/img/appareils/raven-eye-schema-451w.webp 451w, ../assets/img/appareils/raven-eye-schema.webp 903w" sizes="auto, 100vw" decoding="async">
         <figcaption style="padding:12px 18px 16px">Le radar vise la surface ; le profil de vitesse dans la section est reconstitué par calcul.</figcaption>
       </figure>
     </div>
@@ -218,23 +218,82 @@
 </section><section class="rubrique" id="raccordement" aria-labelledby="t-raccord">
     <div class="rubrique-tete" style="margin-bottom:clamp(28px,4vw,48px)">
       <h2 id="t-raccord">Raccordement</h2>
-      <p class="chapo">Sur l’automate du poste, sur un enregistreur autonome ou sur un transmetteur dédié.</p>
+      <p class="chapo">Sur l’automate du poste, sur un datalogger autonome ou sur un afficheur : le RAVEN-EYE se raccorde en RS485 Modbus ou en 4-20 mA.</p>
     </div>
     <div class="raccords">
       <div class="raccord leve">
-        <p class="chaine"><span>RAVEN-EYE</span><i>RS485 Modbus</i><span>Automate</span></p>
+        <figure class="raccord-sch"><svg class="sch" viewBox="0 0 300 150" role="img" aria-label="Schéma : RAVEN-EYE relié à un automate, en RS485 Modbus ou en 4-20 mA"><g transform="translate(128.9,4.6) scale(-1.15,1.15)">
+  <path class="app" d="M40.80 18.60L40.00 19.40L40.00 23.80C42.07 26.13 48.20 33.73 52.40 37.80C56.60 41.87 61.67 45.67 65.20 48.20C68.73 50.73 71.40 51.93 73.60 53.00C75.80 54.07 77.60 54.33 78.40 54.60L85.20 45.00L85.60 43.40L77.20 35.80L73.20 25.80L61.20 25.80C60.20 25.270 57.93 23.73 55.20 22.60C52.47 21.47 47.20 19.67 44.80 19.00C42.40 18.33 41.47 18.67 40.80 18.60Z"/>
+  <path class="tf" style="stroke:#fff;stroke-opacity:.38" d="M80.90 48.30L40.40 21.80"/>
+  <path class="tf" style="stroke:#fff;stroke-opacity:.38" d="M75.90 34.80L63.40 26.30"/>
+  <path d="M85.60 43.40L78.40 54.60" style="stroke:#8EC3BF;stroke-width:1.6;fill:none"/>
+</g>
+<path class="lum" d="M34.6 61L8 100H40Z"/>
+<path class="td" d="M34.6 61L8 100M34.6 61L40 100"/>
+<path class="eau" d="M2 100C18 96.5 34 103.5 50 100S82 96.5 98 100V110H2Z"/>
+<path class="surf" d="M2 100C18 96.5 34 103.5 50 100S82 96.5 98 100"/>
+<text class="r-nom" x="4" y="130" style="text-anchor:start">RAVEN-EYE</text><path class="r-modbus" d="M82.4 26.5H92C100 26.5 100 40 108 40H209"/><path class="r-ma" d="M92 26.5C100 26.5 100 80 108 80H209"/><rect class="r-pil m" x="112.2" y="31.5" width="88.6" height="17" rx="8.5"/><text class="r-pil-t m" x="156.5" y="43.6">RS485 Modbus</text><rect class="r-pil a" x="128.0" y="71.5" width="57.1" height="17" rx="8.5"/><text class="r-pil-t a" x="156.5" y="83.6">4-20 mA</text><text class="r-ou" x="156.5" y="63.5">ou</text><rect class="r-rail" x="206" y="58" width="90" height="7" rx="1.5"/>
+<rect class="app" x="210" y="22" width="27" height="80" rx="3"/>
+<rect class="ecran" x="214" y="28" width="19" height="12" rx="1.5"/>
+<circle class="sigf" cx="216.5" cy="48" r="1.7"/><circle class="r-led" cx="222" cy="48" r="1.7"/><circle class="r-led" cx="227.5" cy="48" r="1.7"/>
+<rect class="blanc" x="214" y="74" width="19" height="20" rx="1.5" opacity=".18"/>
+<rect class="appc" x="240" y="22" width="25" height="80" rx="3"/>
+<rect class="appc" x="268" y="22" width="25" height="80" rx="3"/>
+<g class="r-bornes"><circle cx="246" cy="30" r="2"/><circle cx="252.5" cy="30" r="2"/><circle cx="259" cy="30" r="2"/>
+<circle cx="274" cy="30" r="2"/><circle cx="280.5" cy="30" r="2"/><circle cx="287" cy="30" r="2"/>
+<circle cx="246" cy="94" r="2"/><circle cx="252.5" cy="94" r="2"/><circle cx="259" cy="94" r="2"/>
+<circle cx="274" cy="94" r="2"/><circle cx="280.5" cy="94" r="2"/><circle cx="287" cy="94" r="2"/></g>
+<path class="tf" d="M245 43H260M245 48H260M273 43H288M273 48H288"/>
+<text class="r-nom" x="294" y="130">Automate</text></svg></figure>
         <b>Sur automate</b>
-        <p>L’automate transmet le niveau au RAVEN-EYE, qui mesure la vitesse, calcule le débit et le renvoie par RS485. Transmission numérique, sur longue distance.</p>
+        <ul class="sorties"><li><span class="r-m">RS485 Modbus</span>Vitesse, niveau, débit et qualité de mesure</li><li><span class="r-a">4-20 mA</span>Vitesse ou débit</li></ul>
       </div>
       <div class="raccord leve">
-        <p class="chaine"><span>RAVEN-EYE</span><i>4-20 mA ou Modbus</i><span>Enregistreur</span></p>
-        <b>Sur enregistreur autonome</b>
-        <p>Le capteur de niveau est relié au RAVEN-EYE. Enregistrement de la hauteur et du débit en 4-20 mA, ou de la hauteur, de la vitesse et du débit en Modbus.</p>
+        <figure class="raccord-sch"><svg class="sch" viewBox="0 0 300 150" role="img" aria-label="Schéma : RAVEN-EYE relié à un datalogger communicant sans fil, en RS485 Modbus ou en 4-20 mA"><g transform="translate(128.9,4.6) scale(-1.15,1.15)">
+  <path class="app" d="M40.80 18.60L40.00 19.40L40.00 23.80C42.07 26.13 48.20 33.73 52.40 37.80C56.60 41.87 61.67 45.67 65.20 48.20C68.73 50.73 71.40 51.93 73.60 53.00C75.80 54.07 77.60 54.33 78.40 54.60L85.20 45.00L85.60 43.40L77.20 35.80L73.20 25.80L61.20 25.80C60.20 25.270 57.93 23.73 55.20 22.60C52.47 21.47 47.20 19.67 44.80 19.00C42.40 18.33 41.47 18.67 40.80 18.60Z"/>
+  <path class="tf" style="stroke:#fff;stroke-opacity:.38" d="M80.90 48.30L40.40 21.80"/>
+  <path class="tf" style="stroke:#fff;stroke-opacity:.38" d="M75.90 34.80L63.40 26.30"/>
+  <path d="M85.60 43.40L78.40 54.60" style="stroke:#8EC3BF;stroke-width:1.6;fill:none"/>
+</g>
+<path class="lum" d="M34.6 61L8 100H40Z"/>
+<path class="td" d="M34.6 61L8 100M34.6 61L40 100"/>
+<path class="eau" d="M2 100C18 96.5 34 103.5 50 100S82 96.5 98 100V110H2Z"/>
+<path class="surf" d="M2 100C18 96.5 34 103.5 50 100S82 96.5 98 100"/>
+<text class="r-nom" x="4" y="130" style="text-anchor:start">RAVEN-EYE</text><path class="r-modbus" d="M82.4 26.5H92C100 26.5 100 40 108 40H221"/><path class="r-ma" d="M92 26.5C100 26.5 100 80 108 80H221"/><rect class="r-pil m" x="118.2" y="31.5" width="88.6" height="17" rx="8.5"/><text class="r-pil-t m" x="162.5" y="43.6">RS485 Modbus</text><rect class="r-pil a" x="133.9" y="71.5" width="57.1" height="17" rx="8.5"/><text class="r-pil-t a" x="162.5" y="83.6">4-20 mA</text><text class="r-ou" x="162.5" y="63.5">ou</text><path class="t" d="M282 30V10"/><circle class="app" cx="282" cy="9" r="2.6"/>
+<path class="sig" d="M288 4.5Q292.5 9 288 13.5M293 1Q300 9 293 17"/>
+<rect class="appc" x="222" y="30" width="66" height="72" rx="14"/>
+<path class="app" d="M222 44C222 36.3 228.3 30 236 30H274C281.7 30 288 36.3 288 44Z"/>
+<rect class="ecran" x="233" y="52" width="44" height="11" rx="2"/>
+<rect class="r-bat" x="245" y="75" width="18" height="11" rx="2"/><rect class="app" x="263" y="78" width="2.6" height="5" rx="1"/>
+<rect class="sigf" x="247.5" y="77.5" width="9" height="6" rx="1"/>
+<text class="r-nom" x="294" y="130">Datalogger communicant</text>
+<text class="r-sous" x="294" y="144">sans fil</text></svg></figure>
+        <b>Sur datalogger communicant sans fil</b>
+        <ul class="sorties"><li><span class="r-m">RS485 Modbus</span>Vitesse, niveau, débit et qualité de mesure</li><li><span class="r-a">4-20 mA</span>Vitesse ou débit</li></ul>
+        <p class="autonome"><span>Autonome</span>Sur batterie, avec transmission sans fil des mesures : rien à tirer jusqu’au site.</p>
       </div>
       <div class="raccord leve">
-        <p class="chaine"><span>RAVEN-EYE</span><i>RS485</i><span>IFQ Monitor</span></p>
-        <b>Avec un transmetteur</b>
-        <p>En poste fixe, le transmetteur IFQ Monitor affiche et enregistre niveau, vitesse et débit, et les retransmet en 4-20 mA. En mesure ponctuelle, l’enregistreur portable IFQ-Logger.</p>
+        <figure class="raccord-sch"><svg class="sch" viewBox="0 0 300 150" role="img" aria-label="Schéma : RAVEN-EYE relié en RS485 Modbus à un transmetteur afficheur IFQ Monitor ou IFQ mini"><g transform="translate(128.9,4.6) scale(-1.15,1.15)">
+  <path class="app" d="M40.80 18.60L40.00 19.40L40.00 23.80C42.07 26.13 48.20 33.73 52.40 37.80C56.60 41.87 61.67 45.67 65.20 48.20C68.73 50.73 71.40 51.93 73.60 53.00C75.80 54.07 77.60 54.33 78.40 54.60L85.20 45.00L85.60 43.40L77.20 35.80L73.20 25.80L61.20 25.80C60.20 25.270 57.93 23.73 55.20 22.60C52.47 21.47 47.20 19.67 44.80 19.00C42.40 18.33 41.47 18.67 40.80 18.60Z"/>
+  <path class="tf" style="stroke:#fff;stroke-opacity:.38" d="M80.90 48.30L40.40 21.80"/>
+  <path class="tf" style="stroke:#fff;stroke-opacity:.38" d="M75.90 34.80L63.40 26.30"/>
+  <path d="M85.60 43.40L78.40 54.60" style="stroke:#8EC3BF;stroke-width:1.6;fill:none"/>
+</g>
+<path class="lum" d="M34.6 61L8 100H40Z"/>
+<path class="td" d="M34.6 61L8 100M34.6 61L40 100"/>
+<path class="eau" d="M2 100C18 96.5 34 103.5 50 100S82 96.5 98 100V110H2Z"/>
+<path class="surf" d="M2 100C18 96.5 34 103.5 50 100S82 96.5 98 100"/>
+<text class="r-nom" x="4" y="130" style="text-anchor:start">RAVEN-EYE</text><path class="r-modbus" d="M82.4 26.5H92C100 26.5 100 52 108 52H211"/><rect class="r-pil m" x="113.2" y="43.5" width="88.6" height="17" rx="8.5"/><text class="r-pil-t m" x="157.5" y="55.6">RS485 Modbus</text><rect class="appc" x="212" y="18" width="82" height="84" rx="7"/>
+<rect class="app" x="219" y="25" width="68" height="40" rx="3"/>
+<text class="r-ecran" x="225" y="41">Q  124,6 l/s</text>
+<text class="r-ecran" x="225" y="56">V  0,84 m/s</text>
+<rect class="r-touche" x="221" y="75" width="13" height="9" rx="2"/><rect class="r-touche" x="238" y="75" width="13" height="9" rx="2"/>
+<rect class="r-touche" x="255" y="75" width="13" height="9" rx="2"/><rect class="r-touche" x="272" y="75" width="13" height="9" rx="2"/>
+<path class="tf" d="M228 102V108M253 102V108M278 102V108"/>
+<text class="r-nom" x="294" y="130">Transmetteur / afficheur</text>
+<text class="r-sous" x="294" y="144">IFQ Monitor ou IFQ mini</text></svg></figure>
+        <b>Sur transmetteur / afficheur</b>
+        <ul class="sorties"><li><span class="r-m">RS485 Modbus</span>Vitesse, niveau et débit affichés sur place</li></ul>
       </div>
     </div>
 </section><section class="rubrique" id="caracteristiques" aria-labelledby="t-carac">
@@ -342,7 +401,7 @@
   <div class="devis-carte">
     <div class="devis-entete"><p>Composer votre devis</p><h2 id="t-devis">RAVEN-EYE</h2></div>
     <form class="composeur" data-produit="RAVEN-EYE">
-      <div class="ch"><label for="c-installation">Installation</label><select id="c-installation" name="Installation"><option>Poste fixe</option><option>Mesure ponctuelle</option></select></div><div class="ch"><label for="c-raccordement">Raccordement</label><select id="c-raccordement" name="Raccordement"><option>Sur automate (RS485 Modbus)</option><option>Sur enregistreur autonome</option><option>Avec transmetteur IFQ Monitor</option><option>Avec enregistreur portable IFQ-Logger</option><option>À définir avec mon interlocuteur</option></select></div><div class="ch"><label for="c-capteur-de-niveau">Capteur de niveau</label><select id="c-capteur-de-niveau" name="Capteur de niveau"><option>Ultrasons</option><option>Radar</option><option>Bulle à bulle</option><option>Capteur déjà en place</option><option>À définir</option></select></div><div class="ch"><label for="c-longueur-de-c-ble">Longueur de câble</label><select id="c-longueur-de-c-ble" name="Longueur de câble"><option>10 m (standard)</option><option>20 m</option><option>30 m</option><option>Autre longueur, jusqu’à 300 m</option></select></div>
+      <div class="ch"><label for="c-installation">Installation</label><select id="c-installation" name="Installation"><option>Poste fixe</option><option>Mesure ponctuelle</option></select></div><div class="ch"><label for="c-raccordement">Raccordement</label><select id="c-raccordement" name="Raccordement"><option>Sur automate (RS485 Modbus ou 4-20 mA)</option><option>Sur datalogger communicant sans fil</option><option>Sur transmetteur / afficheur IFQ Monitor ou IFQ mini</option><option>Avec enregistreur portable IFQ-Logger</option><option>À définir avec mon interlocuteur</option></select></div><div class="ch"><label for="c-capteur-de-niveau">Capteur de niveau</label><select id="c-capteur-de-niveau" name="Capteur de niveau"><option>Ultrasons</option><option>Radar</option><option>Bulle à bulle</option><option>Capteur déjà en place</option><option>À définir</option></select></div><div class="ch"><label for="c-longueur-de-c-ble">Longueur de câble</label><select id="c-longueur-de-c-ble" name="Longueur de câble"><option>10 m (standard)</option><option>20 m</option><option>30 m</option><option>Autre longueur, jusqu’à 300 m</option></select></div>
       <fieldset><legend>Options</legend><div class="coches"><label><input type="checkbox" name="Options" value="Kit de fixation à rotule">Kit de fixation à rotule</label><label><input type="checkbox" name="Options" value="Version ATEX zone 2 (RAVEN-EYE AZ1)">Version ATEX zone 2 (RAVEN-EYE AZ1)</label><label><input type="checkbox" name="Options" value="Capteur de vitesse pour les mises en charge">Capteur de vitesse pour les mises en charge</label></div></fieldset>
       <div class="financement-zone" data-financement="composeur"></div>
       <div class="ligne-qte">
@@ -400,7 +459,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/donnees.js?v=20261204171043"></script>
-<script src="../assets/js/site.js?v=20261204171043"></script>
+<script src="../assets/js/donnees.js?v=20261204173625"></script>
+<script src="../assets/js/site.js?v=20261204173625"></script>
 </body>
 </html>

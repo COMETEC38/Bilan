@@ -1809,3 +1809,31 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (prefers-reduced-motion:reduce){.ta-vignettes img,.inst-grille img{transition:none}.ta-vignettes button:hover img,.inst-grille button:hover img{transform:none}}
 @media (min-width:1100px){.sous-nav-fiche a{padding-left:8px;padding-right:8px}.sous-nav-fiche a::after{left:8px;right:8px}.sous-nav-fiche li:first-child a{padding-left:2px}.sous-nav-fiche li:first-child a::after{left:2px}}
 .tete-media{min-width:0}
+
+/* Fiche RAVEN-EYE : schémas de raccordement, schéma de principe HD */
+.principe-hd{display:block;width:100%;height:auto;background:#fff;padding:14px 14px 0}
+.raccord-sch{margin:-4px -4px 14px;padding:10px 8px 4px;border-radius:9px;background:var(--papier)}
+.raccord-sch svg{display:block;width:100%;height:auto;overflow:visible}
+.sch .r-nom{font:600 11.5px var(--f);fill:var(--ardoise);text-anchor:end}
+.sch .r-sous{font:500 10.5px var(--f);fill:var(--encre-2);text-anchor:end}
+.sch .r-modbus{fill:none;stroke:var(--ardoise);stroke-width:2;stroke-linecap:round}
+.sch .r-ma{fill:none;stroke:#3F7C7A;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 4}
+.sch .r-pil.m{fill:var(--ardoise)}
+.sch .r-pil.a{fill:#fff;stroke:#3F7C7A;stroke-width:1.2}
+.sch .r-pil-t{font:650 10px var(--f);text-anchor:middle}
+.sch .r-pil-t.m{fill:#fff}
+.sch .r-pil-t.a{fill:#3F7C7A}
+.sch .r-ou{font:italic 500 10.5px var(--f);fill:var(--encre-2);text-anchor:middle}
+.sch .r-rail{fill:var(--givre)}
+.sch .r-led{fill:#8EC3BF}
+.sch .r-bornes circle{fill:var(--brume);stroke:var(--ardoise);stroke-width:.9}
+.sch .r-bat{fill:#fff;stroke:var(--ardoise);stroke-width:1.3}
+.sch .r-ecran{font:600 10px var(--f);fill:#8EC3BF;letter-spacing:.02em}
+.sch .r-touche{fill:var(--brume);stroke:var(--ardoise);stroke-width:.8}
+.raccord .sorties{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.raccord .sorties li{display:flex;align-items:baseline;gap:9px;font-size:14px;line-height:1.45;color:var(--encre-2)}
+.raccord .sorties li span{flex:0 0 auto;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.5}
+.raccord .sorties .r-m{background:var(--ardoise);color:#fff}
+.raccord .sorties .r-a{background:#fff;color:#3F7C7A;box-shadow:inset 0 0 0 1.2px #3F7C7A}
+.raccord .autonome{display:flex;align-items:baseline;gap:9px;margin-top:10px;font-size:14px;line-height:1.45}
+.raccord .autonome span{flex:0 0 auto;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.5;background:var(--rouge);color:#fff}
