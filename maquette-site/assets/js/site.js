@@ -215,18 +215,18 @@
     if (badge) { badge.hidden = n === 0; $("b", badge).textContent = n; }
     $$(".devis-panier").forEach(function (p) { p.hidden = n === 0; $(".nb-demande", p).textContent = n; });
   }
-  /* ---------- Financement : achat, leasing ou les deux (un seul choix pour toute la demande) ---------- */
+  /* ---------- Financement : achat ou leasing (un seul choix pour toute la demande) ---------- */
   var CLE_FIN = "cometec-financement";
   var LEASING = win.LEASING || { durees: [3, 4, 5], page: "services/leasing.html", partenaire: "notre partenaire financier" };
-  var MODES = [["Achat", "Achat"], ["Leasing", "Leasing"], ["Achat et leasing", "Les deux"]];
+  var MODES = [["Achat", "Achat"], ["Leasing", "Leasing"]];
   function lireFin() {
     var f = null; try { f = JSON.parse(win.localStorage.getItem(CLE_FIN)); } catch (e) {}
     f = f || etat.fin || {};
     var d = LEASING.durees.indexOf(+f.duree) > -1 ? +f.duree : LEASING.durees[0];
-    return { mode: f.mode || "Achat", duree: d };
+    return { mode: f.mode === "Leasing" ? "Leasing" : "Achat", duree: d };
   }
   function ecrireFin(f) { etat.fin = f; try { win.localStorage.setItem(CLE_FIN, JSON.stringify(f)); } catch (e) {} majFin(); }
-  function texteFin(f) { return f.mode === "Achat" ? "achat" : (f.mode === "Leasing" ? "leasing" : "achat et leasing") + " sur " + f.duree + "\u00a0ans"; }
+  function texteFin(f) { return f.mode === "Achat" ? "achat" : "leasing sur " + f.duree + "\u00a0ans"; }
   var nFin = 0;
   function htmlFin(lieu) {
     var k = ++nFin, idB = "bulle-leasing-" + k;
@@ -247,8 +247,7 @@
   }
   function noteFin(f) {
     if (f.mode === "Achat") return "Votre devis indiquera le prix d’achat.";
-    if (f.mode === "Leasing") return "Votre devis indiquera la mensualité sur " + f.duree + "\u00a0ans.";
-    return "Votre devis indiquera le prix d’achat et la mensualité sur " + f.duree + "\u00a0ans, pour comparer.";
+    return "Votre devis indiquera la mensualité sur " + f.duree + "\u00a0ans.";
   }
   function majFin() {
     var f = lireFin();
@@ -707,6 +706,20 @@
   $$("[data-financement]").forEach(function (z) { if (!z.firstChild) z.innerHTML = htmlFin(z.getAttribute("data-financement")); });
   majFin();
   if (composeur) {
+    /* Listes qui dépendent d'un autre champ (ex. longueur de câble selon le raccordement) */
+    $$("select[data-selon]", composeur).forEach(function (s) {
+      var source = doc.getElementById(s.getAttribute("data-selon")), v = {};
+      try { v = JSON.parse(s.getAttribute("data-variantes")); } catch (e) {}
+      if (!source || !v["*"]) return;
+      function remplir() {
+        var liste = v[source.value] || v["*"], avant = s.value;
+        if (s.getAttribute("data-liste") === liste.join("|")) return;
+        s.setAttribute("data-liste", liste.join("|"));
+        s.innerHTML = liste.map(function (o) { return "<option>" + echap(o) + "</option>"; }).join("");
+        s.value = liste.indexOf(avant) > -1 ? avant : liste[0];
+      }
+      source.addEventListener("change", remplir); remplir();
+    });
     var qte = $("#c-qte", composeur), retourC = $(".composeur-retour", composeur);
     $$("[data-qte]", composeur).forEach(function (b) {
       b.addEventListener("click", function () { qte.value = Math.max(1, (parseInt(qte.value, 10) || 1) + (+b.getAttribute("data-qte"))); });
