@@ -1845,3 +1845,23 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .raccord .sorties .r-a{background:#fff;color:#3F7C7A;box-shadow:inset 0 0 0 1.2px #3F7C7A}
 .raccord .autonome{display:flex;align-items:baseline;gap:9px;margin-top:10px;font-size:14px;line-height:1.45}
 .raccord .autonome span{flex:0 0 auto;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.5;background:var(--rouge);color:#fff}
+
+/* RAVEN-EYE : point fort « Contrôlable » en liste, encadré vitesse de surface / vitesse moyenne */
+.forts .fort-liste{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.forts .fort-liste li{background:none;padding:0 0 0 12px;position:relative;font-size:14px;line-height:1.45;color:var(--encre-2)}
+.forts .fort-liste li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--rouge)}
+.forts .fort-liste em{display:block;font-style:normal;font-weight:650;color:var(--ardoise)}
+.vitesse-moyenne{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:18px;padding:clamp(18px,2.4vw,28px);border-radius:10px;background:#EAF2F1;border-left:4px solid var(--ardoise)}
+.vitesse-moyenne svg{width:100%;height:auto;display:block}
+.vitesse-moyenne h3{font-size:clamp(1.3rem,1.8vw,1.6rem);font-weight:600;letter-spacing:-.01em;color:var(--abysse);margin:0 0 8px}
+.vitesse-moyenne p{font-size:15px;line-height:1.55;color:var(--encre-2);max-width:62ch}
+.vitesse-moyenne p+p{margin-top:8px}
+.vitesse-moyenne p b{color:var(--abysse);white-space:nowrap}
+.sch .vm-profil{stroke:#fff;stroke-width:1.4;stroke-opacity:.8;fill:none}
+.sch .vm-courbe{stroke:#fff;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+.sch .vm-surface{stroke:var(--rouge);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sch .vm-moyenne{stroke:var(--abysse);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sch .vm-t{font:650 10.5px var(--f);fill:var(--abysse);paint-order:stroke;stroke:#CFE3E0;stroke-width:3px;stroke-linejoin:round}
+.sch .vm-r{stroke:#EAF2F1}
+.sch .vm-r{fill:var(--rouge)}
+@media (max-width:700px){.vitesse-moyenne{grid-template-columns:1fr}.vitesse-moyenne svg{max-width:320px}}

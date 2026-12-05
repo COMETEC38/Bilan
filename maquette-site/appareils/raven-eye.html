@@ -13,7 +13,7 @@
 <meta property="og:description" content="Débitmètre hauteur-vitesse radar sans contact pour réseaux d’assainissement, déversoirs d’orage et cours d’eau.">
 <link rel="icon" href="../assets/img/logo-cometec.png">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261205100744">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261205101146">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "RAVEN-EYE", "description": "Débitmètre hauteur-vitesse radar sans contact pour réseaux d’assainissement, rejets et cours d’eau canalisés.", "category": "Débitmètre hauteur-vitesse radar", "brand": {"@type": "Brand", "name": "COMETEC"}, "additionalProperty": [{"@type": "PropertyValue", "name": "Gamme de vitesse", "value": "± 0,08 à ± 9 m/s, bidirectionnelle"}, {"@type": "PropertyValue", "name": "Précision de vitesse", "value": "± 0,5 % + stabilité du zéro (± 0,02 m/s)"}, {"@type": "PropertyValue", "name": "Communication", "value": "RS485 Modbus ASCII"}, {"@type": "PropertyValue", "name": "Protection", "value": "IP68"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.cometec.fr/"}, {"@type": "ListItem", "position": 2, "name": "Appareils", "item": "https://www.cometec.fr/appareils/"}, {"@type": "ListItem", "position": 3, "name": "Débitmètres", "item": "https://www.cometec.fr/appareils/#debitmetres"}, {"@type": "ListItem", "name": "Radar sans contact", "item": "https://www.cometec.fr/solutions/radar-sans-contact/", "position": 4}, {"@type": "ListItem", "position": 5, "name": "RAVEN-EYE"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le RAVEN-EYE est-il en contact avec l’effluent ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il est posé au-dessus de l’écoulement et vise la surface. Il n’est donc exposé ni aux dépôts de sédiments ni aux graisses."}}, {"@type": "Question", "name": "Que se passe-t-il quand le collecteur se met en charge ?", "acceptedAnswer": {"@type": "Answer", "text": "Le radar immergé ne mesure plus la vitesse : seule la hauteur reste disponible. En option, un capteur de vitesse électromagnétique ou Doppler prend le relais."}}, {"@type": "Question", "name": "Peut-on raccorder le RAVEN-EYE directement sur un automate ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, en RS485 Modbus ASCII. L’automate lui transmet le niveau, le RAVEN-EYE calcule le débit et l’automate lit ce débit."}}]}]}</script>
 </head>
 <body data-racine="../" class="page-fiche">
@@ -101,16 +101,39 @@
     </section><section class="rubrique" id="points-forts" aria-labelledby="t-forts">
     <div class="rubrique-tete" style="margin-bottom:clamp(28px,4vw,48px)">
       <h2 id="t-forts">Points forts</h2>
-      <p class="chapo">Un capteur posé au-dessus de l’eau : rien dans l’effluent, rien à nettoyer, et un débit calculé par l’appareil lui-même.</p>
+      <p class="chapo">Un capteur posé au-dessus de l’eau : rien dans l’effluent, rien à entretenir, et un débit calculé par l’appareil lui-même.</p>
     </div>
     <ul class="forts">
-      <li class="leve"><b>Sans contact</b><span>Posé au-dessus de l’écoulement, le capteur n’est exposé ni aux dépôts de sédiments ni aux graisses.</span></li>
-      <li class="leve"><b>Effluents chargés ou corrosifs</b><span>La mesure ne dépend pas de la nature de l’effluent. Un pH élevé ou des solvants n’abîment pas le capteur.</span></li>
-      <li class="leve"><b>± 0,5 %</b><span>Précision de la mesure de vitesse, à laquelle s’ajoute la stabilité du zéro de ± 0,02 m/s.</span></li>
-      <li class="leve"><b>Sans génie civil</b><span>Pose depuis un regard de visite : un kit de fixation à rotule, deux trous à percer.</span></li>
-      <li class="leve"><b>Débit calculé par le capteur</b><span>Raccordé en RS485 Modbus, il reçoit le niveau de l’automate et lui renvoie le débit.</span></li>
-      <li class="leve"><b>Contrôle sur site</b><span>COMETEC vérifie les RAVEN-EYE en place avec son banc RAV-TRACK et délivre un constat de vérification.</span></li>
+      <li class="leve"><b>Sans contact, sans entretien</b><span>Rien ne trempe dans l’effluent : ni dépôts ni graisses sur le capteur, aucun nettoyage à programmer.</span></li>
+      <li class="leve"><b>Peu importe l’effluent et la pente</b><span>Effluent chargé ou corrosif, pH élevé, solvants : la mesure n’en dépend pas. La pente non plus : en hauteur-vitesse, le débit vaut Q = S × V.</span></li>
+      <li class="leve"><b>Contrôlable sur site</b><span>La vitesse mesurée se vérifie de deux façons :</span>
+        <ul class="fort-liste">
+          <li><em>Avec écoulement</em>mesure comparative au courantomètre, au pistolet radar…</li>
+          <li><em>Sans écoulement</em>(déversoir d’orage) contrôle de la vitesse au banc mécanique RAV-TRACK, directement sur site.</li>
+        </ul></li>
+      <li class="leve"><b>± 0,5 %</b><span>Précision de la mesure de vitesse, à laquelle s’ajoute la stabilité du zéro de ± 0,02 m/s.</span></li>
+      <li class="leve"><b>Sans génie civil</b><span>Pose depuis un regard de visite : un kit de fixation à rotule, deux trous à percer.</span></li>
+      <li class="leve"><b>Débit calculé par le capteur</b><span>Le RAVEN-EYE calcule lui-même le débit et le transmet à l’automate ou au datalogger.</span></li>
     </ul>
+    <div class="vitesse-moyenne leve">
+      <svg class="sch" viewBox="0 0 250 150" role="img" aria-label="Schéma : la vitesse de surface, mesurée par le radar, est plus rapide que la vitesse moyenne de l’écoulement, calculée pour le débit">
+        <rect class="eau" x="14" y="34" width="222" height="96"/>
+        <path class="surf" d="M14 34H236"/>
+        <path class="t" d="M14 130H236"/>
+        <path class="vm-profil" d="M34 52H182M34 70H172M34 108H134M34 122H100"/>
+        <path class="vm-courbe" d="M191 40C188 66 172 92 146 108C126 120 98 127 34 130"/>
+        <path class="vm-surface" d="M34 40H190"/><path class="vm-surface" d="M184 35L191 40L184 45"/>
+        <path class="vm-moyenne" d="M34 92H152"/><path class="vm-moyenne" d="M145 86.5L153 92L145 97.5"/>
+        <path class="t" d="M34 34V130"/>
+        <text class="vm-t vm-r" x="34" y="24">Vitesse de surface : mesurée</text>
+        <text class="vm-t" x="40" y="85">Vitesse moyenne : calculée</text>
+      </svg>
+      <div>
+        <h3>La vitesse de surface n’est pas celle du débit</h3>
+        <p>Le radar mesure la vitesse à la surface de l’eau. Pour calculer le débit, il faut la vitesse moyenne sur toute la section mouillée.</p>
+        <p>Des algorithmes brevetés (WO 2014/202709), issus de 30 ans d’expérience de la mesure en surface libre, ramènent la vitesse de surface à la vitesse moyenne, en tenant compte de la hauteur d’eau et de la forme de la section. Le débit en découle : <b>Q = S × V moyenne</b>.</p>
+      </div>
+    </div>
 </section><section class="rubrique" id="principe" aria-labelledby="t-principe">
     <div class="principe">
       <div>
@@ -459,7 +482,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/donnees.js?v=20261205100744"></script>
-<script src="../assets/js/site.js?v=20261205100744"></script>
+<script src="../assets/js/donnees.js?v=20261205101146"></script>
+<script src="../assets/js/site.js?v=20261205101146"></script>
 </body>
 </html>
