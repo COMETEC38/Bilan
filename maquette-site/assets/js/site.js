@@ -728,7 +728,7 @@
       e.preventDefault();
       var vide = $$("select", composeur).filter(function (s) { return !s.value; })[0];
       if (vide) { retourC.textContent = "Choisissez : " + $("label[for=" + vide.id + "]", composeur).textContent.toLowerCase() + "."; vide.focus(); return; }
-      var details = $$("select", composeur).map(function (s) { return s.value; });
+      var details = $$("select", composeur).map(function (s) { return /^(Oui|Non)$/.test(s.value) ? s.name + " : " + s.value.toLowerCase() : s.value; });
       $$("input[type=checkbox]:checked", composeur).forEach(function (c) { details.push(c.value); });
       var l = lireDemande();
       l.push({ produit: composeur.getAttribute("data-produit"), details: details, qte: Math.max(1, parseInt(qte.value, 10) || 1) });
