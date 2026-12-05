@@ -1865,3 +1865,46 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .sch .vm-r{stroke:#EAF2F1}
 .sch .vm-r{fill:var(--rouge)}
 @media (max-width:700px){.vitesse-moyenne{grid-template-columns:1fr}.vitesse-moyenne svg{max-width:320px}}
+
+/* RAVEN-EYE : formule Q = S × V dans le principe de mesure */
+.formule{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:20px;align-items:center;margin:0 0 22px;padding:16px 18px;border-radius:10px;background:#fff;border:1px solid var(--trait)}
+.formule svg{width:100%;height:auto;display:block}
+.formule .f-eq{margin:0 0 8px;font-size:clamp(1.9rem,2.6vw,2.4rem);font-weight:600;letter-spacing:.01em;color:var(--abysse);line-height:1}
+.formule dl{margin:0;display:grid;gap:5px}
+.formule dl div{display:flex;gap:10px;align-items:baseline}
+.formule dt{flex:0 0 22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.formule dd{margin:0;font-size:14px;line-height:1.45;color:var(--encre-2)}
+.formule .f-q{color:var(--abysse)}.formule dt.f-q{background:var(--abysse);color:#fff}
+.formule .f-s{color:#3F7C7A}.formule dt.f-s{background:#3F7C7A;color:#fff}
+.formule .f-vt{color:var(--rouge)}.formule dt.f-vt{background:var(--rouge);color:#fff}
+.sch .f-l{font:700 17px var(--f);text-anchor:middle}
+.sch .f-l.f-s{fill:#3F7C7A}.sch .f-l.f-vt{fill:var(--rouge)}
+.sch .f-p{font:600 12px var(--f);fill:var(--ardoise)}
+.sch .f-v{stroke:var(--rouge);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.formule{grid-template-columns:1fr}.formule svg{max-width:260px}}
+
+/* RAVEN-EYE : contrôle au banc RAV-TRACK, avec schéma */
+.controle.avec-schema{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+.controle.avec-schema dl{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rt-figure{margin:0;padding:12px 14px 8px;border-radius:10px;background:#fff;border:1px solid var(--trait)}
+.rt-figure svg{width:100%;height:auto;display:block}
+.sch .rt-t{font:650 11.5px var(--f);fill:var(--ardoise)}
+.sch .rt-l{font:600 11px var(--f);fill:var(--abysse)}
+.sch .rt-r{fill:var(--rouge);text-anchor:middle}
+.sch .rt-s{font:500 9.5px var(--f);fill:var(--encre-2)}
+.sch .rt-ecran{font:650 10px var(--f);fill:#8EC3BF}
+.sch .rt-corps{fill:#D7262E}
+.sch .rt-bande{fill:#5B6B6C}
+.sch .rt-fleche{stroke:var(--rouge);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.controle.avec-schema{grid-template-columns:1fr}.controle.avec-schema dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.controle.avec-schema dl{grid-template-columns:1fr}}
+.controle.avec-schema{row-gap:30px}
+.controle.avec-schema dd{margin-left:0;font-size:1.12rem;line-height:1.3}
+.formule{grid-template-columns:minmax(150px,230px) minmax(0,1fr);row-gap:12px}
+.formule>div{display:contents}
+.formule .f-eq{margin:0;font-size:clamp(2.2rem,3.4vw,3rem);align-self:center}
+.formule dl{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--trait)}
+.page-fiche .principe .formule p.f-eq,.principe .formule p.f-eq{margin:0;font-size:clamp(2.2rem,3.2vw,2.9rem);font-weight:650;line-height:1;color:var(--abysse);letter-spacing:.01em}
+.page-fiche .principe .formule p.f-eq,.principe .formule p.f-eq{font-size:clamp(1.8rem,2.4vw,2.3rem);white-space:nowrap;justify-self:center}
+.formule{grid-template-columns:minmax(140px,205px) minmax(0,1fr)}
+@media (max-width:560px){.formule{grid-template-columns:1fr}.formule svg{max-width:250px;justify-self:center}}
