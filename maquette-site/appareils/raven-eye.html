@@ -13,7 +13,7 @@
 <meta property="og:description" content="Débitmètre hauteur-vitesse radar sans contact pour réseaux d’assainissement, déversoirs d’orage et cours d’eau.">
 <link rel="icon" href="../assets/img/logo-cometec.png">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261205102222">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261205102951">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "RAVEN-EYE", "description": "Débitmètre hauteur-vitesse radar sans contact pour réseaux d’assainissement, rejets et cours d’eau canalisés.", "category": "Débitmètre hauteur-vitesse radar", "brand": {"@type": "Brand", "name": "COMETEC"}, "additionalProperty": [{"@type": "PropertyValue", "name": "Gamme de vitesse", "value": "± 0,08 à ± 9 m/s, bidirectionnelle"}, {"@type": "PropertyValue", "name": "Précision de vitesse", "value": "± 0,5 % + stabilité du zéro (± 0,02 m/s)"}, {"@type": "PropertyValue", "name": "Communication", "value": "RS485 Modbus RTU / ASCII"}, {"@type": "PropertyValue", "name": "Protection", "value": "IP68"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.cometec.fr/"}, {"@type": "ListItem", "position": 2, "name": "Appareils", "item": "https://www.cometec.fr/appareils/"}, {"@type": "ListItem", "position": 3, "name": "Débitmètres", "item": "https://www.cometec.fr/appareils/#debitmetres"}, {"@type": "ListItem", "name": "Radar sans contact", "item": "https://www.cometec.fr/solutions/radar-sans-contact/", "position": 4}, {"@type": "ListItem", "position": 5, "name": "RAVEN-EYE"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le RAVEN-EYE est-il en contact avec l’effluent ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il est posé au-dessus de l’écoulement et vise la surface. Il n’est donc exposé ni aux dépôts de sédiments ni aux graisses."}}, {"@type": "Question", "name": "Que se passe-t-il quand le collecteur se met en charge ?", "acceptedAnswer": {"@type": "Answer", "text": "Le radar immergé ne mesure plus la vitesse : seule la hauteur reste disponible. En option, un capteur de vitesse électromagnétique ou Doppler prend le relais."}}, {"@type": "Question", "name": "Peut-on raccorder le RAVEN-EYE directement sur un automate ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, en RS485 Modbus RTU / ASCII. L’automate lui transmet le niveau, le RAVEN-EYE calcule le débit et l’automate lit ce débit."}}]}]}</script>
 </head>
 <body data-racine="../" class="page-fiche">
@@ -382,8 +382,8 @@
   <path class="tf" style="stroke:#fff;stroke-opacity:.38" d="M75.90 34.80L63.40 26.30"/>
   <path d="M85.60 43.40L78.40 54.60" style="stroke:#8EC3BF;stroke-width:1.6;fill:none"/>
 </g>
-  <path class="lum" d="M106 58L172 140H262Z"/>
-  <path class="td" d="M106 58L172 140M106 58L262 140"/>
+  <path class="lum" d="M106 58L178 113H262Z"/>
+  <path class="td" d="M106 58L178 113M106 58L262 113"/>
   <path class="sig a-visee" d="M111 66Q117 66 119 60"/>
   <path class="sig a-visee" style="animation-delay:-0.6s" d="M111 66Q117 66 119 60"/>
   <path class="sig a-visee" style="animation-delay:-1.2s" d="M111 66Q117 66 119 60"/>
@@ -392,20 +392,37 @@
   <rect class="sol" x="0" y="172" width="330" height="8"/>
   <path class="t" style="stroke-width:3" d="M0 172H330"/>
   <text class="rt-s" x="6" y="164">Conduit à sec</text>
-  <path class="t" d="M184 160V172M254 160V172"/>
-  <rect class="rt-corps" x="176" y="146" width="86" height="16" rx="2"/>
-  <rect class="rt-bande" x="170" y="139" width="98" height="7" rx="3.5"/>
-  <circle class="app" cx="173.5" cy="142.5" r="5"/><circle class="app" cx="264.5" cy="142.5" r="5"/>
-  <circle class="blanc" cx="173.5" cy="142.5" r="1.6"/><circle class="blanc" cx="264.5" cy="142.5" r="1.6"/>
-  <path class="rt-fleche" d="M192 128H246M239 123L246 128L239 133"/>
-  <text class="rt-l rt-r" x="219" y="120">bande : 0,40 m/s</text>
-  <text class="rt-t" x="219" y="190" style="text-anchor:middle">RAV-TRACK</text>
-  <path class="tf" d="M262 154C278 154 284 150 290 140"/>
-  <rect class="appc" x="284" y="96" width="30" height="46" rx="4"/>
-  <rect class="app" x="288" y="101" width="22" height="14" rx="2"/>
-  <text class="rt-ecran" x="299" y="112" style="text-anchor:middle">40</text>
-  <text class="rt-s" x="299" y="125" style="text-anchor:middle">cm/s</text>
-  <circle class="r-touche" cx="299" cy="134" r="4"/>
+  <!-- RAV-TRACK, d'après le dessin de la documentation COMETEC (retourné : la colonne face au radar) -->
+  <g transform="translate(273.56 95.04) scale(-0.52 0.52)" stroke-linejoin="round">
+    <rect x="66" y="142" width="17" height="6" fill="#111"/><rect x="187" y="142" width="16" height="6" fill="#111"/>
+    <rect x="71" y="137" width="128" height="5.5" fill="#E2231A" stroke="#111" stroke-width="1.6"/>
+    <rect x="74" y="64" width="4" height="73" fill="#C8CDCE" stroke="#111" stroke-width="1.2"/>
+    <rect x="83" y="98" width="67" height="39.5" fill="#DDE8E3" stroke="#111" stroke-width="1.6"/>
+    <rect x="82" y="103" width="69" height="5" fill="#DDE8E3" stroke="#111" stroke-width="1.6"/>
+    <circle cx="173" cy="52" r="25" fill="#E2231A" stroke="#111" stroke-width="1.6"/>
+    <path d="M153 138V78L160 70H190V138Z" fill="#E2231A" stroke="#111" stroke-width="1.6"/>
+    <path d="M153 110H190" stroke="#111" stroke-width="1.4"/>
+    <path d="M124 64L138 77H152V64Z" fill="#E2231A" stroke="#111" stroke-width="1.4"/>
+    <path d="M27 37H173A15 15 0 0 1 173 67H27A15 15 0 0 1 27 37Z" fill="#E2231A" stroke="#111" stroke-width="5"/>
+    <circle cx="173" cy="52" r="11" fill="#AEB6B8" stroke="#111" stroke-width="1.6"/>
+    <circle cx="173" cy="52" r="2.2" fill="#444"/>
+    <path d="M19 52.4H33" stroke="#111" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="27" cy="52.4" r="2.6" fill="#8A9294" stroke="#111" stroke-width="1"/>
+    <g transform="rotate(18 166 79)"><rect x="151" y="74" width="30" height="10" rx="1.5" fill="#E2231A" stroke="#111" stroke-width="1.6"/>
+      <rect x="157" y="77" width="16" height="4" rx="2" fill="none" stroke="#111" stroke-width="1.2"/></g>
+    <path d="M175 81V110" stroke="#111" stroke-width="1.2"/>
+    <circle cx="175" cy="81" r="2.6" fill="#111"/>
+  </g>
+  <path class="rt-fleche" d="M242 104H198M205 99L198 104L205 109"/>
+  <text class="rt-l rt-r" x="220" y="95">bande : 0,40 m/s</text>
+  <text class="rt-s rt-dt" x="247" y="107.5">V = D / T</text>
+  <text class="rt-t" x="222" y="190" style="text-anchor:middle">RAV-TRACK</text>
+  <path class="tf" d="M170 152C162 152 158 150 152 146"/>
+  <rect class="appc" x="122" y="122" width="30" height="46" rx="4"/>
+  <rect class="app" x="126" y="127" width="22" height="14" rx="2"/>
+  <text class="rt-ecran" x="137" y="138" style="text-anchor:middle">40</text>
+  <text class="rt-s" x="137" y="151" style="text-anchor:middle">cm/s</text>
+  <circle class="r-touche" cx="137" cy="160" r="4"/>
 </svg></figure>
       <dl>
         <div><dt>Périodicité</dt><dd>Tous les ans ou tous les deux ans</dd></div>
@@ -506,7 +523,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/donnees.js?v=20261205102222"></script>
-<script src="../assets/js/site.js?v=20261205102222"></script>
+<script src="../assets/js/donnees.js?v=20261205102951"></script>
+<script src="../assets/js/site.js?v=20261205102951"></script>
 </body>
 </html>
