@@ -1909,3 +1909,9 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .formule{grid-template-columns:minmax(140px,205px) minmax(0,1fr)}
 @media (max-width:560px){.formule{grid-template-columns:1fr}.formule svg{max-width:250px;justify-self:center}}
 .sch .rt-dt{font-style:italic;font-weight:600;fill:var(--ardoise)}
+
+/* Applications en volets (BELUGA A/V) */
+.usages-fiche.volets li ul{list-style:none;margin:8px 0 0;padding:0}
+.usages-fiche.volets li li{padding:3px 0 3px 16px;border:0;position:relative;font-size:15px;line-height:1.5;color:var(--encre-2)}
+.usages-fiche.volets li li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--rouge,#E2231A)}
+.usages-fiche.volets li li:nth-child(2n){padding-left:16px;border-left:0}
