@@ -1915,3 +1915,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .usages-fiche.volets li li{padding:3px 0 3px 16px;border:0;position:relative;font-size:15px;line-height:1.5;color:var(--encre-2)}
 .usages-fiche.volets li li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--rouge,#E2231A)}
 .usages-fiche.volets li li:nth-child(2n){padding-left:16px;border-left:0}
+/* Raccordement en 4 cartes (BELUGA A/V) : 2 × 2 */
+@media (min-width:901px){.raccords.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.raccord b a{color:var(--rouge);text-decoration:underline;text-underline-offset:2px}
+.raccord-sch svg a text:hover{fill:var(--ardoise)}
