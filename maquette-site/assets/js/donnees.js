@@ -19,7 +19,6 @@ window.FAMILLES = [
         ["RAVEN-EYE", "Débitmètre hauteur-vitesse radar sans contact", "appareils/raven-eye.html"],
         ["BELUGA A/V", "Débitmètre Doppler hauteur-vitesse", "appareils/beluga-av.html"],
         ["LOG’R", "Débitmètre hauteur-vitesse portable autonome", "appareils/logr.html"],
-        ["Solutions autonomes", "Hauteur-vitesse sur enregistreur autonome", "appareils/solutions-autonomes.html"],
         ["PHOENIX", "Débitmètre radar pour rivière", "appareils/phoenix.html"] ] },
       { nom: "Canal de comptage", items: [
         ["DEBULLE", "Débitmètre bulle à bulle, poste fixe", "appareils/debulle.html"],
@@ -108,7 +107,7 @@ window.TERRAINS = [
   { id: "reseaux", nom: "Réseaux d’assainissement", court: "Réseaux", badge: "Cœur de métier", page: "applications/reseaux-assainissement.html",
     photo: "photo-1551516116-27394c95a55f",
     texte: "Points d’autosurveillance, déversoirs d’orage, diagnostic permanent : mesurer le débit là où il n’y a ni place ni alimentation.",
-    appareils: ["RAVEN-EYE", "BELUGA A/V", "LOG’R", "Solutions autonomes", "DTS01", "TP5 P"] },
+    appareils: ["RAVEN-EYE", "BELUGA A/V", "LOG’R", "DTS01", "TP5 P"] },
   { id: "step", nom: "Station d’épuration", court: "Station",
     photo: "photo-1622322977767-2c71d1787205",
     texte: "Comptage en entrée et en sortie, bilans 24 h asservis au débit, voile de boue et paramètres de traitement.",
@@ -189,8 +188,7 @@ window.PRINCIPES = {
   "famille": "debitmetres",
   "appareils": [
    "BELUGA A/V",
-   "LOG’R",
-   "Solutions autonomes"
+   "LOG’R"
   ]
  },
  "bulle": {
