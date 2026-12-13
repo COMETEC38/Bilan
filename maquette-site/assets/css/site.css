@@ -1934,23 +1934,3 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .principe.compact .pc-texte p:last-child{margin-bottom:0}
 .principe.compact .pc-points{margin:0}
 @media (max-width:900px){.principe.compact .pc-haut,.principe.compact .pc-bas{grid-template-columns:1fr}}
-/* Sous-navigation des fiches, version plus visible (test sur PHOENIX : classe onglets-v2) */
-.onglets.onglets-v2{background:transparent;border-bottom:0;padding:8px 0 10px;margin-bottom:10px;backdrop-filter:none;-webkit-backdrop-filter:none}
-.onglets.onglets-v2::before{content:"";position:absolute;inset:0 0 2px;background:rgba(246,248,248,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:-1}
-.onglets.onglets-v2 ul{gap:6px;padding:5px;border-radius:14px;background:#2F6968;box-shadow:0 8px 22px -14px rgba(10,40,40,.45)}
-.onglets.onglets-v2 a{display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:10px;border:0;font-size:14px;font-weight:600;color:rgba(255,255,255,.9);transition:background .2s,color .2s}
-.onglets.onglets-v2 li:first-child a{padding-left:12px}
-.onglets.onglets-v2 a::after{display:none}
-.onglets.onglets-v2 .oi{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-.onglets.onglets-v2 a:hover{background:rgba(255,255,255,.14);color:#fff}
-.onglets.onglets-v2 a.actif{background:#fff;color:var(--abysse)}
-.onglets.onglets-v2 a.actif .oi{stroke:var(--rouge);opacity:1}
-@media (min-width:1100px){.onglets.onglets-v2 ul{justify-content:space-between}.onglets.onglets-v2 a{padding:9px 10px}}
-@media (max-width:900px){.onglets.onglets-v2 ul{border-radius:12px}.onglets.onglets-v2 a{padding:8px 11px;font-size:13.5px}}
-@media (min-width:1100px){.onglets.onglets-v2 ul{gap:2px}.onglets.onglets-v2 a{padding:9px 9px;gap:6px;font-size:13.6px}.onglets.onglets-v2 li:first-child a{padding-left:10px}}
-@media (min-width:1100px) and (max-width:1399px){.onglets.onglets-v2 a{padding:9px 7px;gap:5px;font-size:13px}.onglets.onglets-v2 li:first-child a{padding-left:9px}}
-@media (min-width:901px) and (max-width:1319px){.onglets.onglets-v2 a .oi{display:none}}
-/* Fiches à 8 rubriques ou plus : pictos masqués sur ordinateur pour que tout tienne sur une ligne */
-@media (min-width:901px){.onglets.onglets-v2.dense a .oi{display:none}.onglets.onglets-v2.dense ul{gap:2px}.onglets.onglets-v2.dense a{padding:9px 8px}}
-@media (min-width:901px) and (max-width:1399px){.onglets.onglets-v2.dense a{padding:9px 5px;font-size:12.6px}.onglets.onglets-v2.dense li:first-child a{padding-left:8px}}
-@media (min-width:901px) and (max-width:1239px){.onglets.onglets-v2.dense a{padding:9px 4px;font-size:12px}.onglets.onglets-v2.dense ul{gap:0}}
