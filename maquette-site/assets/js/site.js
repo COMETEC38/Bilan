@@ -696,6 +696,18 @@
     Object.keys(parId).forEach(function (id) { var s = doc.getElementById(id); if (s) ioNav.observe(s); });
     finir(function () { ioNav.disconnect(); });
   }
+  /* Clic dans la barre des rubriques d'une fiche : le titre de la rubrique arrive juste sous la barre */
+  $$(".sous-nav-fiche a[href^='#']").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href").slice(1), sec = doc.getElementById(id); if (!sec) return;
+      var titre = sec.querySelector("h2") || sec, barre = a.closest(".sous-nav-fiche");
+      var entete = parseFloat(getComputedStyle(doc.documentElement).getPropertyValue("--entete")) || 70;
+      var haut = titre.getBoundingClientRect().top + win.pageYOffset - entete - (barre ? barre.offsetHeight : 0) - 18;
+      e.preventDefault();
+      win.scrollTo({ top: Math.max(0, haut), behavior: calme ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", "#" + id);
+    });
+  });
 
   /* ---------- Demande de devis ---------- */
   var voile = $(".voile:not(.voile-demande):not(.voile-acces)");
