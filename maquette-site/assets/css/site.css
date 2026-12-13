@@ -1924,3 +1924,13 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .formule svg{max-width:230px}
 .page-fiche .principe .formule p.f-eq,.principe .formule p.f-eq{font-size:clamp(1.35rem,8.2cqi,2.3rem);justify-self:end;padding-right:2px}
 @media (max-width:560px){.formule{grid-template-columns:1fr}.page-fiche .principe .formule p.f-eq,.principe .formule p.f-eq{justify-self:center;font-size:clamp(1.6rem,11cqi,2.3rem)}}
+/* Principe de mesure compact (PHOENIX, BELUGA A/V) : formule et schéma côte à côte, texte et points dessous */
+.principe.compact{display:block}
+.principe.compact .pc-haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:stretch;margin-top:6px}
+.principe.compact .pc-haut .formule{margin:0;align-content:center}
+.principe.compact .pc-haut .schema-carte{display:flex;flex-direction:column;justify-content:center}
+.principe.compact .pc-bas{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);margin-top:clamp(18px,2.4vw,28px);align-items:start}
+.principe.compact .pc-texte p{margin:0 0 12px}
+.principe.compact .pc-texte p:last-child{margin-bottom:0}
+.principe.compact .pc-points{margin:0}
+@media (max-width:900px){.principe.compact .pc-haut,.principe.compact .pc-bas{grid-template-columns:1fr}}
