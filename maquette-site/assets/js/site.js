@@ -112,7 +112,8 @@
       return '<div class="mega-fam' + (large ? " mega-large" : "") + '"><h3><a href="' + url(CATALOGUE, f.id) + '">' + echap(f.nom) + "</a></h3>" +
         (large ? '<div class="mega-groupes">' : "") + f.groupes.map(function (g) {
         return '<div class="mega-groupe">' + (f.groupes.length > 1 ? "<h4>" + echap(g.nom) + "</h4>" : "") + "<ul>" + g.items.map(function (it) {
-          return '<li><a href="' + lienApp(it) + '">' + echap(it[0]) + "</a></li>";
+          var pr = (win.MENU_PRECISION || {})[it[0]];
+          return '<li><a href="' + lienApp(it) + '">' + echap(it[0]) + (pr ? '<small class="mega-pr">' + echap(pr) + "</small>" : "") + "</a></li>";
         }).join("") + "</ul></div>";
       }).join("") + (large ? "</div>" : "") + "</div>";
     };

@@ -101,6 +101,20 @@ window.FAMILLES = [
   }
 ];
 
+/* Précision grisée affichée derrière le nom dans le méga-menu Appareils (choix de Hugo, 14/12/2026) */
+window.MENU_PRECISION = {
+  "RAVEN-EYE": "radar sans contact", "BELUGA A/V": "Doppler", "LOG’R": "Doppler portable", "PHOENIX": "radar, rivière",
+  "DEBULLE": "bulle à bulle", "BUL’R2": "bulle à bulle portable", "OC90": "ultrasons",
+  "TORPEE-MAG": "électromagnétique", "TORPEE-Z": "électromagnétique",
+  "KATFLOW 100": "ultrasons fixe", "KATFLOW 200": "ultrasons portable", "KATFLOW 210": "ultrasons autonome",
+  "FLUVIA": "courantomètre", "FloStick": "courantomètre", "RADAR-MATE 2": "radar de vitesse", "EASYFLOW": "dilution au sel",
+  "SP5 DK": "conduite en charge", "SP5 ATEX": "réfrigéré, ATEX", "SP5C": "réfrigéré", "SP5B": "réfrigéré, péristaltique", "TP5 W": "mural, monoflacon",
+  "MicroMAXX": "pompe", "MAXX P6": "compact", "TP5 P": "réfrigéré, à vide", "TP5 C": "réfrigéré, péristaltique",
+  "DTR01": "voile de boue", "DTR02": "voile de boue", "R812": "MES portable",
+  "ULS02": "ultrasons 4-20 mA", "ULS06": "ultrasons 4-20 mA", "R60": "radar", "DTS01": "surverse",
+  "LDI ROW": "sans contact", "EnviroFlu": "HAP dissous", "SOLINST 122": "interface"
+};
+
 /* Le cycle de l'eau : les pages Applications. Ordre de la frise = trajet de l'eau, à partir du réseau (choix de Hugo, 24/11/2026).
    Le menu Applications suit, lui, l'ordre de priorité : window.TERRAINS_MENU. */
 window.TERRAINS = [
