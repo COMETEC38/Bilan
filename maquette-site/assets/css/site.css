@@ -1949,3 +1949,17 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .principe.compact .pc-texte p:last-child{margin-bottom:0}
 .principe.compact .pc-points{margin:0}
 @media (max-width:900px){.principe.compact .pc-haut,.principe.compact .pc-bas{grid-template-columns:1fr}}
+
+/* Cas d'installation commenté (TORPEE-MAG) : chiffres clés et courbes d'essai */
+.cas-chiffres{list-style:none;margin:0 0 clamp(20px,2.6vw,30px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.cas-chiffres li{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:16px 18px}
+.cas-chiffres b{display:block;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:640;letter-spacing:-.02em;color:var(--ardoise);line-height:1.1;margin-bottom:6px}
+.cas-chiffres span{font-size:14px;line-height:1.45;color:var(--encre-2)}
+.cas-courbes{margin:0;background:#fff;border:1px solid var(--trait);border-radius:12px;padding:clamp(14px,2vw,22px)}
+.cas-courbe+.cas-courbe{margin-top:16px;padding-top:14px;border-top:1px solid var(--trait)}
+.cas-courbe img{display:block;width:100%;height:auto}
+.cc-titre{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--encre);margin:0 0 6px}
+.cc-pastille{width:18px;height:3px;border-radius:2px;display:inline-block}
+.cc-pastille.tm{background:#1A4D4D}.cc-pastille.tt{background:#969CA0}
+.cas-courbes figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--encre-2)}
+@media (max-width:760px){.cas-chiffres{grid-template-columns:1fr}}

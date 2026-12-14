@@ -13,7 +13,7 @@
 <meta property="og:description" content="Débitmètre électromagnétique multipoint à insertion pour conduites d’eau potable en charge, DN 100 à 2500 : 2 à 7 paires d’électrodes, sans coupure d’eau.">
 <link rel="icon" href="../assets/img/logo-cometec.png">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261214122257">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261214123140">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Product","name":"TORPEE-MAG","description":"Débitmètre électromagnétique multipoint à insertion pour conduites en charge DN 100 à DN 2500 : 2 à 7 paires d’électrodes réparties sur le diamètre. Pose sans coupure d’eau.","category":"Débitmètre électromagnétique à insertion",
@@ -248,15 +248,23 @@
         </table>
       </div>
     </div>
-</section><section class="rubrique" aria-labelledby="t-cas">
-    <div class="rubrique-tete" style="margin-bottom:clamp(28px,4vw,48px)">
-      <h2 id="t-cas">Cas d’installation</h2>
-      <p class="chapo">Des installations commentées : le contexte, la contrainte du site et la raison du choix.</p>
+</section><section class="rubrique cas-essai" id="cas" aria-labelledby="t-cas">
+    <div class="rubrique-tete" style="margin-bottom:clamp(24px,3.4vw,40px)">
+      <h2 id="t-cas">Cas d’installation : sortie de réservoir d’eau potable</h2>
+      <p class="chapo">Conduite DN 600 en fonte des années 1960, sous 0,5 bar, en galerie difficile d’accès. La couper aurait arrêté la distribution : la sonde a été posée en charge, sur un collier de prise en charge et une vanne à passage intégral.</p>
     </div>
-    <div class="a-venir">
-      <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="9" width="38" height="28" rx="3"/><circle cx="22" cy="23" r="7"/><path d="M15 9l3-5h8l3 5"/></svg>
-      <p><b style="color:var(--encre)">Emplacement des photos de terrain.</b><br>Chaque cas présentera une photo de l’installation, le diamètre, le convertisseur retenu et la raison de ce montage.</p>
-    </div>
+    <ul class="cas-chiffres">
+      <li class="leve"><b>0,76 %</b><span>d’écart sur 2 mois avec le débitmètre électromagnétique en entrée du réservoir (311 021 contre 313 381 m³)</span></li>
+      <li class="leve"><b>Quelques cm/s</b><span>le TORPEE-MAG suit tout le cycle, jusqu’aux faibles débits de nuit et aux inversions d’écoulement</span></li>
+      <li class="leve"><b>≈ 0,1 m/s</b><span>seuil sous lequel le débitmètre à temps de transit posé sur la même conduite ne mesure plus</span></li>
+    </ul>
+    <figure class="cas-courbes">
+      <div class="cas-courbe"><p class="cc-titre"><i class="cc-pastille tm"></i>TORPEE-MAG : vitesse instantanée (m/s)</p>
+        <img src="../assets/img/terrain/torpee-mag-essai-vitesse.webp" alt="Courbe de vitesse du TORPEE-MAG sur 20 jours : le cycle complet est mesuré, y compris les vitesses de quelques centimètres par seconde" width="2432" height="478" loading="lazy" decoding="async"></div>
+      <div class="cas-courbe"><p class="cc-titre"><i class="cc-pastille tt"></i>Débitmètre à temps de transit portable, même conduite : vitesse instantanée (m/s)</p>
+        <img src="../assets/img/terrain/torpee-mag-essai-temps-transit.webp" alt="Courbe de vitesse du débitmètre à temps de transit : la mesure retombe à zéro dès que la vitesse passe sous 0,1 m/s" width="2417" height="500" loading="lazy" decoding="async"></div>
+      <figcaption>Même tendance sur les débits élevés. Sous 0,1 m/s, le temps de transit décroche ; le TORPEE-MAG continue de mesurer, de façon répétable, d’un jour à l’autre.</figcaption>
+    </figure>
 </section><section class="rubrique" id="telechargements" aria-labelledby="t-telech">
     <div class="rubrique-tete"><h2 id="t-telech">Téléchargements</h2></div>
     <div class="telechargements"><div class="tel-ligne"><span class="ico" aria-hidden="true">PDF</span><div><b>Fiche technique TORPEE-MAG</b><span>Sonde et convertisseurs, dimensions, références · PDF · 2 pages · 0,4 Mo</span></div><a class="btn btn-plein" href="../assets/docs/torpee-mag-fiche-technique.pdf" download>Télécharger</a></div><div class="tel-ligne"><span class="ico" aria-hidden="true">PDF</span><div><b>Notice d’installation et d’utilisation</b><span>Insertion de la sonde, câblage, configuration du convertisseur</span></div><a class="btn btn-trait" href="#devis" data-devis>Sur demande</a></div><div class="tel-ligne attente"><span class="ico" aria-hidden="true">PDF</span><div><b>Texte descriptif pour CCTP</b><span>Adapté au diamètre, à copier dans vos pièces de marché</span></div><span class="etat">Bientôt</span></div></div>
@@ -351,7 +359,7 @@
 </footer>
 
 
-<script src="../assets/js/donnees.js?v=20261214122257"></script>
-<script src="../assets/js/site.js?v=20261214122257"></script>
+<script src="../assets/js/donnees.js?v=20261214123140"></script>
+<script src="../assets/js/site.js?v=20261214123140"></script>
 </body>
 </html>
