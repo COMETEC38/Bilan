@@ -2000,3 +2000,4 @@ body.page-fiche{font-size:16px;line-height:1.55}
   .tableau.comparatif-kf thead th,.tableau.comparatif-kf tbody th{width:auto}
   .tableau.comparatif-kf tbody th{grid-column:1/-1;border-bottom:0}
 }
+.composeur .ch-aide{margin:-4px 0 2px;font-size:12.5px;color:var(--encre-2)}
