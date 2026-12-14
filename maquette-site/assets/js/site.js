@@ -985,17 +985,15 @@
       $("#o-a", outil).textContent = fmt(A, 3) + "\u00a0m²";
       $("#o-q", outil).textContent = fmt(Q * 1000, 1) + "\u00a0l/s";
       $("#o-qh", outil).textContent = fmt(Q * 3600, 0) + "\u00a0m³/h";
-      /* dessin : segment d'eau dans le cercle */
-      var y = CY + R - ratio * 2 * R, dx = Math.sqrt(Math.max(0, R * R - (y - CY) * (y - CY)));
-      var grand = ratio > .5 ? 1 : 0;
-      eau.setAttribute("d", ratio <= 0 ? "" : ratio >= 1 ? "M" + (CX - R) + " " + CY + "a" + R + " " + R + " 0 1 0 " + 2 * R + " 0a" + R + " " + R + " 0 1 0 -" + 2 * R + " 0Z"
-        : "M" + (CX - dx) + " " + y + "A" + R + " " + R + " 0 " + grand + " 0 " + (CX + dx) + " " + y + "Z");
-      surf.setAttribute("x1", CX - dx); surf.setAttribute("x2", CX + dx); surf.setAttribute("y1", y); surf.setAttribute("y2", y);
-      cotH.setAttribute("y1", y); txtH.setAttribute("y", (y + CY + R) / 2 + 4);
-      var faisceau = $(".faisceau", outil);
-      /* faisceau fixe de 10° (± 5°) depuis la face antenne, coupé à la surface de l'eau */
-      var YA = 76, demi = Math.min(dx, (y - YA) * Math.tan(5 * Math.PI / 180));
-      faisceau.setAttribute("points", (CX - 1.5) + "," + YA + " " + (CX + 1.5) + "," + YA + " " + (CX + demi) + "," + y + " " + (CX - demi) + "," + y);
+      /* dessin : vue de côté du collecteur, le RAVEN-EYE incliné à 35° dans la cheminée du regard */
+      var CR = 132, INV = 312, y = INV - ratio * (INV - CR);
+      eau.setAttribute("d", ratio <= 0 ? "" : "M0 " + y + "H400V" + INV + "H0Z");
+      surf.setAttribute("x1", 0); surf.setAttribute("x2", 400); surf.setAttribute("y1", y); surf.setAttribute("y2", y);
+      cotH.setAttribute("y1", y); txtH.setAttribute("y", (y + INV) / 2 + 4);
+      var sens = $(".sens", outil); if (sens) sens.setAttribute("transform", "translate(0," + Math.min(INV - 10, (y + INV) / 2) + ")");
+      var faisceau = $(".faisceau", outil), AX = 104, AY = 114, rad = Math.PI / 180;
+      var pts = [30, 40].map(function (d) { var x = AX + (y - AY) / Math.tan(d * rad); return Math.min(398, x); });
+      faisceau.setAttribute("points", (AX - 1) + "," + (AY - 1) + " " + (AX + 1) + "," + (AY + 1) + " " + pts[0] + "," + y + " " + pts[1] + "," + y);
       var plein = ratio >= .9;
       outil.classList.toggle("en-charge", plein); coupe.classList.toggle("en-charge", plein);
     }
