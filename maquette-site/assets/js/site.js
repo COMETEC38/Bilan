@@ -991,7 +991,7 @@
       surf.setAttribute("x1", 0); surf.setAttribute("x2", 400); surf.setAttribute("y1", y); surf.setAttribute("y2", y);
       cotH.setAttribute("y1", y); txtH.setAttribute("y", (y + INV) / 2 + 4);
       var sens = $(".sens", outil); if (sens) sens.setAttribute("transform", "translate(0," + Math.min(INV - 10, (y + INV) / 2) + ")");
-      var faisceau = $(".faisceau", outil), AX = 104, AY = 114, rad = Math.PI / 180;
+      var faisceau = $(".faisceau", outil), AX = 104, AY = 126, rad = Math.PI / 180;
       var pts = [30, 40].map(function (d) { var x = AX + (y - AY) / Math.tan(d * rad); return Math.min(398, x); });
       faisceau.setAttribute("points", (AX - 1) + "," + (AY - 1) + " " + (AX + 1) + "," + (AY + 1) + " " + pts[0] + "," + y + " " + pts[1] + "," + y);
       var plein = ratio >= .9;
