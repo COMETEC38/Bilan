@@ -787,27 +787,31 @@
     var res = $("#dn-res"), val = $("#dn-val");
     function paires15(dn) { return dn <= 150 ? 2 : dn <= 250 ? 3 : dn <= 1500 ? 5 : 0; }
     function paires2(dn) { return dn < 1000 ? 0 : dn <= 1450 ? 5 : 7; }
+    var tete = $(".tete", svgDn);
     function majDn() {
       var dn = +curseur.value, p15 = paires15(dn), p2 = paires2(dn);
-      var r = 46 + 124 * Math.log(dn / 100) / Math.log(25);
+      var r = 40 + 92 * Math.log(dn / 100) / Math.log(25), cy = -95 + r;   /* la tête de sonde (≈ 100 u) tient au-dessus */
       val.textContent = dn;
       curseur.style.setProperty("--p", ((dn - 100) / 2400 * 100) + "%");
-      tuyau.setAttribute("r", r);
-      isos.forEach(function (c, i) { c.setAttribute("r", r * (0.75 - i * 0.25)); });
-      canne.setAttribute("y", -r - 36); canne.setAttribute("height", 2 * r + 36 - r * 0.06);
-      cote.setAttribute("x1", -r); cote.setAttribute("x2", r); cote.setAttribute("y1", r + 22); cote.setAttribute("y2", r + 22);
-      txt.setAttribute("y", r + 42); txt.textContent = "DN " + dn;
+      tuyau.setAttribute("r", r); tuyau.setAttribute("cy", cy);
+      isos.forEach(function (c, i) { c.setAttribute("r", r * (0.75 - i * 0.25)); c.setAttribute("cy", cy); });
+      canne.setAttribute("y", cy - r - 2); canne.setAttribute("height", 2 * r - r * 0.06 + 2);
+      if (tete) tete.setAttribute("transform", "translate(0," + (cy - r) + ")");
+      cote.setAttribute("x1", -r); cote.setAttribute("x2", r); cote.setAttribute("y1", cy + r + 20); cote.setAttribute("y2", cy + r + 20);
+      txt.setAttribute("y", cy + r + 40); txt.textContent = "DN " + dn;
       var n = dn > 1000 && dn <= 1500 ? p15 : (p15 || p2), lignes = "";
       var html = "";
       for (var i = 0; i < n; i++) {
-        var y = -r * 0.84 + (1.68 * r) * (i + .5) / n;
-        html += '<circle class="elec" cx="0" cy="' + y.toFixed(1) + '" r="5.5"/>';
+        var y = cy - r * 0.84 + (1.68 * r) * (i + .5) / n;
+        html += '<circle class="elec" cx="-5.5" cy="' + y.toFixed(1) + '" r="4.2"/><circle class="elec" cx="5.5" cy="' + y.toFixed(1) + '" r="4.2"/>';
       }
       groupe.innerHTML = html;
-      if (dn <= 1000) {
+      if (dn <= 300) {
+        lignes += "<div><dt>Sonde</dt><dd>1″ ou 1½″</dd></div><div><dt>Paires d’électrodes</dt><dd>" + p15 + "</dd></div><div><dt>Vanne</dt><dd>1″ ou 1½″ selon la sonde, sur piquage</dd></div>";
+      } else if (dn < 1000) {
         lignes += "<div><dt>Sonde</dt><dd>1½″</dd></div><div><dt>Paires d’électrodes</dt><dd>" + p15 + "</dd></div><div><dt>Vanne</dt><dd>1½″, sur piquage</dd></div>";
       } else if (dn <= 1500) {
-        lignes += "<div><dt>Sonde</dt><dd>1½″<em>2″ si les vitesses sont élevées</em></dd></div><div><dt>Paires d’électrodes</dt><dd>" + p15 + " en 1½″<em>" + p2 + " en 2″</em></dd></div><div><dt>Vanne</dt><dd>1½″ ou 2″ selon la sonde, sur piquage</dd></div>";
+        lignes += "<div><dt>Sonde</dt><dd>1½″ ou 2″</dd></div><div><dt>Paires d’électrodes</dt><dd>" + p15 + " en 1½″<em>" + p2 + " en 2″</em></dd></div><div><dt>Vanne</dt><dd>1½″ ou 2″ selon la sonde, sur piquage</dd></div>";
       } else {
         lignes += "<div><dt>Sonde</dt><dd>2″</dd></div><div><dt>Paires d’électrodes</dt><dd>" + p2 + "</dd></div><div><dt>Vanne</dt><dd>2″, sur piquage</dd></div>";
       }
