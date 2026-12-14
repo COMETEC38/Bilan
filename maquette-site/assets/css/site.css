@@ -1977,3 +1977,29 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .dn-coupe .canne{fill:#2E3A3D;stroke:#8EC3BF;stroke-width:.8;stroke-opacity:.5}
 .dn-coupe .tete{transition:transform .6s var(--doux)}
 .dn-coupe .elec{fill:#F3E6B5;stroke:#E3000B;stroke-width:2}
+
+/* Lien vers la vidéo YouTube (fiche TORPEE-MAG) */
+.video-lien{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px;border:1px solid var(--trait);border-radius:12px;background:#fff;text-decoration:none;color:var(--encre);transition:border-color .2s,box-shadow .2s}
+.video-lien:hover{border-color:var(--ardoise);box-shadow:0 8px 20px -14px rgba(10,40,40,.5)}
+.vl-vignette{position:relative;flex:0 0 132px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#E9EEEE}
+.vl-vignette img{width:100%;height:100%;object-fit:cover;display:block}
+.vl-yt{position:absolute;left:50%;top:50%;width:38px;height:27px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.vl-txt b{display:block;font-size:15px;font-weight:650}
+.vl-txt small{font-size:13px;color:var(--encre-2)}
+
+/* Aperçu : scène animée des applications (TORPEE-MAG) */
+.appli-scene{position:relative;aspect-ratio:960/420;background:#fff;border:1px solid var(--trait);border-radius:14px;overflow:hidden;margin-bottom:6px}
+.appli-scene .as-fond{position:absolute;inset:0;width:100%;height:100%}
+.as-point{position:absolute;left:var(--x);top:var(--y);width:7.8%;transform:translate(-14.7%,-100%);opacity:0}
+.as-point img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 6px rgba(10,40,40,.18))}
+.as-nom{position:absolute;left:14.7%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-size:clamp(11px,1.15vw,14px);font-weight:650;color:var(--encre);background:rgba(255,255,255,.92);border:1px solid var(--trait);border-left:3px solid var(--rouge);border-radius:6px;padding:3px 8px;opacity:0}
+.as-g .as-nom{left:auto;right:calc(100% - 8px);bottom:28%;transform:none}
+.appli-scene.go .as-point{animation:as-pose .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i) * .5s)}
+.appli-scene.go .as-nom{animation:as-nom .4s ease both;animation-delay:calc(.65s + var(--i) * .5s)}
+.appli-scene.go .as-flux{animation:as-flux 1.2s linear infinite}
+@keyframes as-pose{0%{opacity:0;transform:translate(-14.7%,-160%)}70%{opacity:1;transform:translate(-14.7%,-96%)}100%{opacity:1;transform:translate(-14.7%,-100%)}}
+@keyframes as-nom{from{opacity:0;margin-bottom:-4px}to{opacity:1;margin-bottom:0}}
+@keyframes as-flux{to{stroke-dashoffset:-40}}
+@media (prefers-reduced-motion:reduce){.as-point,.as-nom{opacity:1!important;animation:none!important}}
+@media (min-width:761px){.appli-scene+.appli-tuiles{display:none}}
+@media (max-width:760px){.appli-scene{display:none}}

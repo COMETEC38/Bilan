@@ -780,6 +780,13 @@
   }
 
 
+  /* ---------- TORPEE-MAG : scène des applications, lancée quand elle arrive à l'écran ---------- */
+  $$(".appli-scene").forEach(function (sc) {
+    if (!("IntersectionObserver" in win)) { sc.classList.add("go"); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sc.classList.add("go"); io.disconnect(); } }); }, { threshold: .45 });
+    io.observe(sc);
+  });
+
   /* ---------- Fiche TORPEE-MAG : votre conduite ---------- */
   var curseur = $("#dn");
   if (curseur) {
