@@ -1987,3 +1987,16 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .vl-txt b{display:block;font-size:15px;font-weight:650}
 .vl-txt small{font-size:13px;color:var(--encre-2)}
 
+
+/* Fiches KF : comparatif KF200 / KF210 */
+.comparatif-kf tbody th{width:26%}
+.comparatif-kf thead th{width:37%}
+.comparatif-lien{margin:14px 0 0;font-size:15px}
+.comparatif-lien a{color:var(--ardoise);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .comparatif-kf,.comparatif-kf thead,.comparatif-kf tbody{display:block;width:100%}
+  .comparatif-kf tr{display:grid;grid-template-columns:1fr 1fr}
+  .comparatif-kf thead th:first-child{display:none}
+  .tableau.comparatif-kf thead th,.tableau.comparatif-kf tbody th{width:auto}
+  .tableau.comparatif-kf tbody th{grid-column:1/-1;border-bottom:0}
+}
