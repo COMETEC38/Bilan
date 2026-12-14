@@ -993,7 +993,9 @@
       surf.setAttribute("x1", CX - dx); surf.setAttribute("x2", CX + dx); surf.setAttribute("y1", y); surf.setAttribute("y2", y);
       cotH.setAttribute("y1", y); txtH.setAttribute("y", (y + CY + R) / 2 + 4);
       var faisceau = $(".faisceau", outil);
-      faisceau.setAttribute("points", "184,58 216,58 " + (CX + Math.min(dx, 60)) + "," + y + " " + (CX - Math.min(dx, 60)) + "," + y);
+      /* faisceau fixe de 10° (± 5°) depuis la face antenne, coupé à la surface de l'eau */
+      var YA = 76, demi = Math.min(dx, (y - YA) * Math.tan(5 * Math.PI / 180));
+      faisceau.setAttribute("points", (CX - 1.5) + "," + YA + " " + (CX + 1.5) + "," + YA + " " + (CX + demi) + "," + y + " " + (CX - demi) + "," + y);
       var plein = ratio >= .9;
       outil.classList.toggle("en-charge", plein); coupe.classList.toggle("en-charge", plein);
     }
