@@ -29,9 +29,9 @@ window.FAMILLES = [
       { nom: "Conduite en charge", items: [
         ["TORPEE-MAG", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 2500", "appareils/torpee-mag.html"],
         ["TORPEE-Z", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 300"],
-        ["KF100", "Débitmètre à ultrasons à temps de transit, poste fixe", "appareils/kf100.html"],
-        ["KF200", "Débitmètre à ultrasons à temps de transit, portable", "appareils/kf200.html"],
-        ["KF210", "Débitmètre à ultrasons à temps de transit, en mallette", "appareils/kf210.html"] ] },
+        ["KATFLOW 100", "Débitmètre à ultrasons à temps de transit, poste fixe", "appareils/kf100.html"],
+        ["KATFLOW 200", "Débitmètre à ultrasons à temps de transit, portable", "appareils/kf200.html"],
+        ["KATFLOW 210", "Débitmètre à ultrasons à temps de transit, en mallette", "appareils/kf210.html"] ] },
       { nom: "Mesure ponctuelle", items: [
         ["FLUVIA", "Courantomètre électromagnétique", "appareils/fluvia.html"],
         ["FloStick", "Courantomètre compact", "appareils/flostick.html"],
@@ -123,11 +123,11 @@ window.TERRAINS = [
   { id: "eau-potable", nom: "Eau potable", court: "Eau potable",
     photo: "photo-1495647688236-ed6ef40cb28b",
     texte: "Comptage sur les conduites en charge, du DN 100 au DN 2500, posé sans coupure d’eau.",
-    appareils: ["TORPEE-MAG", "TORPEE-Z", "KF100", "KF200", "KF210", "Sondes et transmetteurs"] },
+    appareils: ["TORPEE-MAG", "TORPEE-Z", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210", "Sondes et transmetteurs"] },
   { id: "industrie", nom: "Industrie et process", court: "Industrie",
     photo: "photo-1765218933298-dc55fdfb517a",
     texte: "Détection d’hydrocarbures avant rejet, débit en conduite de process, contrôle des effluents.",
-    appareils: ["LDI ROW", "EnviroFlu", "KF200", "TORPEE-MAG", "SP5 ATEX"] }
+    appareils: ["LDI ROW", "EnviroFlu", "KATFLOW 200", "TORPEE-MAG", "SP5 ATEX"] }
 ];
 window.TERRAINS_MENU = ["reseaux", "step", "eau-potable", "rivieres", "souterraines", "industrie"];
 
@@ -163,7 +163,7 @@ window.LEASING = {
 window.VISUELS = {
   "RAVEN-EYE": ["raven-eye", 1], "BELUGA A/V": ["beluga-av", 1], "LOG’R": ["logr", 1],
   "DEBULLE": ["debulle", 1], "BUL’R2": ["bulr2", 1], "Canal Venturi AMV": ["venturi-amv", 1], "Canal Palmer-Bowlus": ["palmer-bowlus", 1],
-  "TORPEE-MAG": ["torpee-mag", 1, "", "plein"], "KF100": ["kf100", 1, "Le kit complet"], "KF200": ["kf200", 1, "En mesure"], "KF210": ["kf210", 1],
+  "TORPEE-MAG": ["torpee-mag", 1, "", "plein"], "KATFLOW 100": ["kf100", 1, "Le kit complet"], "KATFLOW 200": ["kf200", 1, "En mesure"], "KATFLOW 210": ["kf210", 1],
   "FLUVIA": ["fluvia", 1], "FloStick": ["flostick", 1], "RADAR-MATE 2": ["radar-mate-2", 1], "PHOENIX": ["phoenix", 1], "EASYFLOW": ["easyflow", 1],
   "SP5C": ["sp5c", 0], "TP5 W": ["tp5-w", 0], "MAXX P6": ["maxx-p6", 0], "TP5 P": ["tp5-p", 0], "TP5 C": ["tp5-c", 0],
   "SP5 DK": ["sp5-dk", 0], "SP5 ATEX": ["sp5-atex", 0],
@@ -220,9 +220,9 @@ window.PRINCIPES = {
   "nom": "Ultrasons à temps de transit",
   "famille": "debitmetres",
   "appareils": [
-   "KF100",
-   "KF200",
-   "KF210"
+   "KATFLOW 100",
+   "KATFLOW 200",
+   "KATFLOW 210"
   ]
  },
  "courantometre": {
