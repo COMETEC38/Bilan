@@ -1963,3 +1963,12 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .cc-pastille.tm{background:#1A4D4D}.cc-pastille.tt{background:#969CA0}
 .cas-courbes figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--encre-2)}
 @media (max-width:760px){.cas-chiffres{grid-template-columns:1fr}}
+
+/* TORPEE-MAG : grandes applications en tuiles, puis « Là où il fait la différence » */
+.appli-tuiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.appli-tuiles li{background:#fff;border:1px solid var(--trait);border-left:3px solid var(--ardoise);border-radius:10px;padding:14px 16px}
+.appli-tuiles b{display:block;font-size:16px;font-weight:620;color:var(--encre);margin-bottom:3px}
+.appli-tuiles span{font-size:14px;line-height:1.45;color:var(--encre-2)}
+.appli-plus{font-size:clamp(1.1rem,1.6vw,1.3rem);font-weight:620;margin:clamp(30px,4vw,44px) 0 clamp(12px,1.6vw,18px);color:var(--encre)}
+@media (max-width:900px){.appli-tuiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.appli-tuiles{grid-template-columns:1fr}}
