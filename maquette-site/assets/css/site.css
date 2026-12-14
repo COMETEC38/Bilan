@@ -93,7 +93,7 @@ button{font:inherit;color:inherit}
 .nav>li>a::after,.nav>li>button::after{content:"";position:absolute;left:11px;right:11px;bottom:22px;height:2px;background:var(--rouge);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--doux)}
 .nav>li>a:hover::after,.nav>li>button:hover::after,.nav>li>button[aria-expanded=true]::after,.nav>li>a[aria-current=page]::after{transform:scaleX(1)}
 .nav .chev{width:10px;height:10px;transition:transform .3s}
-.nav button[aria-expanded=true] .chev{transform:rotate(180deg)}
+.nav [aria-expanded=true] .chev{transform:rotate(180deg)}
 .entete-actions{display:flex;align-items:center;gap:14px;flex:none}
 .tel{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;color:var(--ardoise)}
 .entete .btn{min-height:44px;padding:0 18px;font-size:14.5px}
