@@ -29,9 +29,9 @@ window.FAMILLES = [
       { nom: "Conduite en charge", items: [
         ["TORPEE-MAG", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 2500", "appareils/torpee-mag.html"],
         ["TORPEE-Z", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 300"],
-        ["KATFLOW 100", "Débitmètre à ultrasons à temps de transit, poste fixe", "appareils/kf100.html"],
-        ["KATFLOW 200", "Débitmètre à ultrasons à temps de transit, portable", "appareils/kf200.html"],
-        ["KATFLOW 210", "Débitmètre à ultrasons à temps de transit, en mallette", "appareils/kf210.html"] ] },
+        ["KATFLOW 100", "Débitmètre à ultrasons, temps de transit, poste fixe", "appareils/kf100.html"],
+        ["KATFLOW 200", "Débitmètre portable à ultrasons, temps de transit", "appareils/kf200.html"],
+        ["KATFLOW 210", "Débitmètre portable à ultrasons, temps de transit, en mallette", "appareils/kf210.html"] ] },
       { nom: "Mesure ponctuelle", items: [
         ["FLUVIA", "Courantomètre électromagnétique", "appareils/fluvia.html"],
         ["FloStick", "Courantomètre compact", "appareils/flostick.html"],
