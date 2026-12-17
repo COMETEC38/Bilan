@@ -2005,3 +2005,8 @@ body.page-fiche{font-size:16px;line-height:1.55}
 /* Méga-menu Appareils : précision grisée derrière le nom */
 .mega .mega-pr{font-size:12px;font-weight:400;color:var(--encre-2);margin-left:6px;letter-spacing:0;text-transform:none}
 @media (max-width:1259px){.mega .mega-pr{display:none}}
+
+/* Devis : options à sous-choix (arborescence) */
+.composeur .sous-coches{display:grid;gap:5px;margin:1px 0 5px 7px;padding:4px 0 4px 16px;border-left:2px solid var(--trait)}
+.composeur .sous-coches[hidden]{display:none}
+.composeur .sous-coches label{font-size:13px;color:var(--encre-2)}

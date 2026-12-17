@@ -733,6 +733,13 @@
       }
       source.addEventListener("change", remplir); remplir();
     });
+    /* Options à sous-choix : la case ouvre la liste en retrait juste en dessous */
+    $$("input[data-sous]", composeur).forEach(function (c) {
+      var sous = doc.getElementById(c.getAttribute("data-sous"));
+      if (!sous) return;
+      function maj() { sous.hidden = !c.checked; c.setAttribute("aria-expanded", c.checked); }
+      c.addEventListener("change", maj); maj();
+    });
     var qte = $("#c-qte", composeur), retourC = $(".composeur-retour", composeur);
     $$("[data-qte]", composeur).forEach(function (b) {
       b.addEventListener("click", function () { qte.value = Math.max(1, (parseInt(qte.value, 10) || 1) + (+b.getAttribute("data-qte"))); });
@@ -742,7 +749,17 @@
       var vide = $$("select", composeur).filter(function (s) { return !s.value; })[0];
       if (vide) { retourC.textContent = "Choisissez : " + $("label[for=" + vide.id + "]", composeur).textContent.toLowerCase() + "."; vide.focus(); return; }
       var details = $$("select", composeur).map(function (s) { return /^(Oui|Non)$/.test(s.value) ? s.name + " : " + s.value.toLowerCase() : s.value; });
-      $$("input[type=checkbox]:checked", composeur).forEach(function (c) { details.push(c.value); });
+      $$("input[type=checkbox]:checked, input[type=radio]:checked", composeur).forEach(function (c) {
+        var sous = c.closest(".sous-coches");
+        if (!sous) {
+          var liee = c.getAttribute("data-sous") && doc.getElementById(c.getAttribute("data-sous"));
+          if (!(liee && $("input:checked", liee))) details.push(c.value);
+          return;
+        }
+        if (sous.hidden) return;
+        var parent = $("[data-sous=" + sous.id + "]", composeur);
+        details.push(parent ? parent.value + " : " + c.value.charAt(0).toLowerCase() + c.value.slice(1) : c.value);
+      });
       var l = lireDemande();
       l.push({ produit: composeur.getAttribute("data-produit"), details: details, qte: Math.max(1, parseInt(qte.value, 10) || 1) });
       ecrireDemande(l);
