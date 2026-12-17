@@ -176,7 +176,7 @@ window.LEASING = {
    Source : documentations des appareils. À remplacer par les photos HD quand elles arrivent. */
 window.VISUELS = {
   "RAVEN-EYE": ["raven-eye", 1], "BELUGA A/V": ["beluga-av", 1], "LOG’R": ["logr", 1],
-  "DEBULLE": ["debulle", 1], "BUL’R2": ["bulr2", 1], "Canal Venturi AMV": ["venturi-amv", 1], "Canal Palmer-Bowlus": ["palmer-bowlus", 1],
+  "DEBULLE": ["debulle", 0], "BUL’R2": ["bulr2", 1], "Canal Venturi AMV": ["venturi-amv", 1], "Canal Palmer-Bowlus": ["palmer-bowlus", 1],
   "TORPEE-MAG": ["torpee-mag", 1, "", "plein"], "KATFLOW 100": ["kf100", 1, "Le kit complet"], "KATFLOW 200": ["kf200", 1, "En mesure"], "KATFLOW 210": ["kf210", 1],
   "FLUVIA": ["fluvia", 1], "FloStick": ["flostick", 1], "RADAR-MATE 2": ["radar-mate-2", 1], "PHOENIX": ["phoenix", 1], "EASYFLOW": ["easyflow", 1],
   "SP5C": ["sp5c", 0], "TP5 W": ["tp5-w", 0], "MAXX P6": ["maxx-p6", 0], "TP5 P": ["tp5-p", 0], "TP5 C": ["tp5-c", 0],
