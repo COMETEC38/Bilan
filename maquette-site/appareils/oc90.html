@@ -13,7 +13,7 @@
 <meta property="og:description" content="Débitmètre à ultrasons pour déversoirs, seuils et canaux venturi : 2 voies de mesure, sorties 4-20 mA, 5 relais, enregistrement sur clé USB.">
 <link rel="icon" href="../assets/img/logo-cometec.png">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261218153341">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261218155022">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "OC90", "description": "Débitmètre à ultrasons pour déversoirs, seuils et canaux venturi : 2 voies de mesure, sorties 4-20 mA, 5 relais, enregistrement sur clé USB.", "category": "Débitmètre à ultrasons pour canal de comptage", "url": "https://www.cometec.fr/instruments/gamme/canaux-de-mesure-et-de-comptage/debitmetre-poste-fixe-a-ultrasons-oc90/", "image": "https://www.cometec.fr/assets/img/appareils/oc90.webp", "additionalProperty": [{"@type": "PropertyValue", "name": "Niveau", "value": "0,05 à 1,5 m"}, {"@type": "PropertyValue", "name": "Précision", "value": "± 0,2 % de la distance"}, {"@type": "PropertyValue", "name": "Voies", "value": "2 voies de débit"}, {"@type": "PropertyValue", "name": "Sorties", "value": "2 × 4-20 mA · 5 relais"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.cometec.fr/"}, {"@type": "ListItem", "position": 2, "name": "Appareils", "item": "https://www.cometec.fr/appareils/"}, {"@type": "ListItem", "position": 3, "name": "Débitmètres", "item": "https://www.cometec.fr/appareils/#debitmetres"}, {"@type": "ListItem", "position": 4, "name": "OC90", "item": "https://www.cometec.fr/instruments/gamme/canaux-de-mesure-et-de-comptage/debitmetre-poste-fixe-a-ultrasons-oc90/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Peut-on raccorder deux capteurs sur un même OC90 ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le transmetteur dispose de deux voies : deux capteurs à ultrasons et deux calculs de débit indépendants."}}, {"@type": "Question", "name": "Peut-il utiliser un capteur de niveau déjà en place ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, grâce à ses deux entrées 4-20 mA : capteur de pression, radar ou bulle à bulle."}}, {"@type": "Question", "name": "Comment enregistrer les mesures ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur une clé USB branchée près des raccordements. Le fichier texte s’ouvre dans un tableur."}}, {"@type": "Question", "name": "Avec quel canal l’utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec tout organe déprimogène à loi connue : canal Venturi, Palmer-Bowlus, déversoir ou seuil. Le capteur se place en amont de l’organe."}}]}]}
 </script>
@@ -99,70 +99,18 @@
     <section class="rubrique" id="palmer-bowlus" aria-labelledby="t-assoc">
       <div class="rubrique-tete"><h2 id="t-assoc">OC90 et canal Palmer-Bowlus</h2><p class="chapo">Les lois hauteur / débit de tous les canaux Palmer-Bowlus sont intégrées d’office dans l’OC90. Avec un capteur de niveau, ils forment un point de mesure de débit complet sur un collecteur gravitaire : le canal crée la contraction, le capteur mesure la hauteur en amont, l’OC90 calcule et transmet le débit.</p></div>
       <figure class="assoc">
-        <div class="assoc-cadre"><svg class="assoc-visuel" viewBox="0 0 900 740" role="img" aria-labelledby="assoc-desc">
-<defs>
- <pattern id="terre" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="16" stroke="#E4E7E3" stroke-width="5"/></pattern>
- <linearGradient id="g-eau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC3BF" stop-opacity=".9"/><stop offset="1" stop-color="#2E8B84" stop-opacity=".6"/></linearGradient>
- <marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
- <marker id="cote" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M5 0V10" stroke="#5B6869" stroke-width="1.6"/></marker>
-</defs>
-<rect x="0" y="196" width="900" height="544" fill="#F4F5F2"/>
-<rect x="0" y="196" width="900" height="544" fill="url(#terre)"/>
-<!-- vide du regard et des collecteurs -->
-<rect x="312" y="196" width="300" height="286" fill="#fff"/>
-<rect x="0" y="362" width="900" height="120" fill="#fff"/>
-<!-- parois du regard (ouvertes au passage du collecteur) -->
-<g fill="#DCE1DF" stroke="#A9B3B2">
- <rect x="290" y="196" width="22" height="154"/><rect x="612" y="196" width="22" height="154"/>
- <rect x="290" y="494" width="344" height="26"/>
-</g>
-<!-- tuyaux -->
-<g fill="#8C999A">
- <rect x="0" y="350" width="290" height="12"/><rect x="634" y="350" width="266" height="12"/>
- <rect x="0" y="482" width="900" height="12"/>
-</g>
-<line x1="0" y1="196" x2="900" y2="196" stroke="#6F7C7D" stroke-width="2"/>
-<line x1="290" y1="196" x2="634" y2="196" stroke="#fff" stroke-width="3"/>
-<!-- eau -->
-<path d="M0 414.8 H632 C 662 414.8 680 438.0 770 446.0 H900 V482 H0 Z" fill="url(#g-eau)"/>
-<path d="M0 414.8 H632 C 662 414.8 680 438.0 770 446.0 H900" stroke="#2E8B84" stroke-width="2" fill="none"/>
-<!-- canal Palmer-Bowlus : radier surélevé au col -->
-<path d="M636 482 H662 C 680 482 684 458 700 458 H724 C 740 458 744 482 762 482 H788 V485 H636 Z" fill="#E7DDAE" stroke="#B3A35E" stroke-width="1.5" stroke-linejoin="round"/>
-<!-- détail : photo du canal Palmer-Bowlus -->
-<line x1="712.0" y1="496" x2="712.0" y2="528" stroke="#B3A35E" stroke-width="1.6" stroke-dasharray="4 4"/>
-<circle cx="712.0" cy="468" r="4" fill="#B3A35E"/>
-<rect x="592.0" y="528" width="240" height="187.94014962593516" rx="12" fill="#fff" stroke="#B3A35E" stroke-width="1.6"/>
-<image href="../assets/img/appareils/raccord/palmer-bowlus.webp?v=1218b" x="608.0" y="558" width="208" height="143.9"/>
-<text class="assoc-carte" x="624.0" y="552">Canal Palmer-Bowlus</text>
-<!-- potence + capteur + faisceau -->
-<rect x="566" y="252" width="46" height="7" rx="2" fill="#6F7C7D"/>
-<rect x="606" y="238" width="6" height="36" fill="#6F7C7D"/>
-<line x1="580" y1="310.0" x2="580" y2="414.8" stroke="#2E8B84" stroke-width="1.6" stroke-dasharray="4 5"/>
-<path d="M571 322.0 Q 580 331.25 589 322.0" stroke="#2E8B84" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="1.00"/><path d="M566 340.0 Q 580 350.5 594 340.0" stroke="#2E8B84" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.75"/><path d="M561 358.0 Q 580 369.75 599 358.0" stroke="#2E8B84" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.50"/>
-<image href="../assets/img/appareils/raccord/r60.webp?v=1218b" x="563.1" y="210.0" width="33.8" height="100"/>
-<!-- cotes -->
-<line x1="580" y1="322" x2="640" y2="322" stroke="#5B6869" stroke-width="1.4" marker-start="url(#cote)" marker-end="url(#cote)"/>
-<line x1="640" y1="314" x2="640" y2="482" stroke="#5B6869" stroke-width="1" stroke-dasharray="3 4"/>
-<text class="assoc-cote" x="610.0" y="312" text-anchor="middle">≈ D/2</text>
-<line x1="190" y1="362" x2="190" y2="482" stroke="#5B6869" stroke-width="1.4" marker-start="url(#cote)" marker-end="url(#cote)"/>
-<text class="assoc-cote" x="202" y="386">D</text>
-<!-- sens d'écoulement -->
-<line x1="30" y1="458" x2="104" y2="458" stroke="#fff" stroke-width="2.6" marker-end="url(#pointe)"/>
-<text class="assoc-sens-b" x="30" y="446">Écoulement</text>
-<text class="assoc-etiq" x="326" y="224">Regard</text>
-<text class="assoc-etiq" x="30" y="522">Collecteur</text>
-<!-- câble, poteau, OC90 -->
-<path d="M580 214.0 C 580 126 650 166 700 166 S 660.7375 198 690.7375 168" stroke="#3A4446" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<rect x="694.0" y="162" width="12" height="34" fill="#9AA5A6"/>
-<image href="../assets/img/appareils/raccord/oc90-afficheur.webp?v=1218b" x="642.1" y="22" width="115.8" height="150"/>
-<path d="M757.890625 139.0 H 884" stroke="#3A4446" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
-<text class="assoc-etiq" x="884" y="129.0" text-anchor="end">vers supervision</text>
-<g class="repere"><circle cx="683.790625" cy="67.0" r="15" fill="#E3000B"/><text x="683.790625" y="72.5" text-anchor="middle">1</text></g>
-<g class="repere"><circle cx="541.1" cy="270" r="15" fill="#E3000B"/><text x="541.1" y="275.5" text-anchor="middle">2</text></g>
-<g class="repere"><circle cx="594.0" cy="530" r="15" fill="#E3000B"/><text x="594.0" y="535.5" text-anchor="middle">3</text></g>
-<g class="repere"><circle cx="783.890625" cy="165.0" r="15" fill="#E3000B"/><text x="783.890625" y="170.5" text-anchor="middle">4</text></g>
+        <div class="assoc-cadre"><svg class="assoc-visuel" viewBox="0 0 1180 1000" role="img" aria-labelledby="assoc-desc">
+<image href="../assets/img/appareils/raccord/oc90-palmer-bowlus.webp?v=1218d" x="0" y="0" width="1180" height="1000"/>
+<path d="M981 288.6 H 1160" stroke="#3A4446" stroke-width="2.6" stroke-dasharray="8 7" fill="none"/>
+<text class="assoc-etiq" x="1160" y="274.6" text-anchor="end">vers supervision</text>
+<text class="assoc-sens-d" x="96" y="980">Écoulement</text>
+<line x1="230" y1="972" x2="300" y2="972" stroke="#2E8B84" stroke-width="3"/><path d="M300 965 L314 972 L300 979 Z" fill="#2E8B84"/>
+<g class="repere"><circle cx="843.24" cy="159.0" r="20" fill="#E3000B"/><text x="843.24" y="166.4" text-anchor="middle" style="font-size:21.4px">1</text></g>
+<g class="repere"><circle cx="450" cy="650" r="20" fill="#E3000B"/><text x="450" y="657.4" text-anchor="middle" style="font-size:21.4px">2</text></g>
+<g class="repere"><circle cx="650" cy="772" r="20" fill="#E3000B"/><text x="650" y="779.4" text-anchor="middle" style="font-size:21.4px">3</text></g>
+<g class="repere"><circle cx="1011" cy="322.6" r="20" fill="#E3000B"/><text x="1011" y="330.0" text-anchor="middle" style="font-size:21.4px">4</text></g>
 </svg></div>
-        <p id="assoc-desc" class="raccord-desc">Coupe d’un regard sur un collecteur : canal Palmer-Bowlus posé dans la cunette, capteur de niveau radar fixé sur une potence à environ un demi-diamètre en amont de la contraction, relié par câble à l’afficheur-transmetteur OC90 installé sur un poteau en surface.</p>
+        <p id="assoc-desc" class="raccord-desc">Regard en béton vu en écorché : canal Palmer-Bowlus inséré dans le collecteur, capteur de niveau radar R60 fixé sur une potence juste en amont du canal, relié par câble à l’afficheur-transmetteur OC90 monté sur un mât avec casquette de protection.</p>
         <ol class="assoc-legende"><li><span class="num" aria-hidden="true">1</span><div><b>Lois Palmer-Bowlus intégrées</b><span>Les lois hauteur / débit de tous les canaux Palmer-Bowlus sont dans l’OC90 : on sélectionne le canal posé, sans table à saisir.</span></div></li><li><span class="num" aria-hidden="true">2</span><div><b>Capteur de niveau sans contact</b><span>Ultrasons PTU50 ou radar R60, au-dessus de l’eau, à environ un demi-diamètre en amont de la contraction.</span></div></li><li><span class="num" aria-hidden="true">3</span><div><b>Canal Palmer-Bowlus</b><span>Il se glisse dans le conduit existant depuis un regard, du DN 100 au DN 800, et fait monter le niveau en amont.</span></div></li><li><span class="num" aria-hidden="true">4</span><div><b>Débit transmis</b><span>Hauteur, débit et totalisation à l’écran ; 2 sorties analogiques 4-20 mA, 5 relais et enregistrement sur clé USB.</span></div></li></ol>
       </figure>
       <p class="assoc-note">Sur un autre ouvrage (canal Venturi, déversoir, seuil), le capteur se place de la même façon en amont de la contraction ; l’OC90 utilise alors la loi programmée de l’ouvrage, une table hauteur / débit ou une formule. <a href="canal-palmer-bowlus.html">Voir le canal Palmer-Bowlus</a></p>
@@ -241,7 +189,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/donnees.js?v=20261218153341"></script>
-<script src="../assets/js/site.js?v=20261218153341"></script>
+<script src="../assets/js/donnees.js?v=20261218155022"></script>
+<script src="../assets/js/site.js?v=20261218155022"></script>
 </body>
 </html>
