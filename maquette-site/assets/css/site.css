@@ -2085,3 +2085,42 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pb-construction{margin-top:22px;grid-template-columns:1fr}
 .principe .principe-oc90{margin-top:18px;padding:12px 16px;border-left:3px solid var(--rouge);background:#fff;color:var(--encre)}
 .pb-tableau tbody th[scope=row]{width:auto;white-space:nowrap}
+
+/* Canal Palmer-Bowlus : chaîne canal → niveau → calcul du débit */
+.chaine{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr) 46px minmax(0,1.35fr);align-items:stretch}
+.chaine-etape{display:flex;flex-direction:column}
+.chaine-titre{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ardoise)}
+.chaine-carte{flex:1;margin:0;padding:16px;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);list-style:none}
+.chaine-canal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.chaine-canal img{width:100%;max-width:220px;height:auto;margin:6px 0 8px}
+.chaine-canal b,.chaine-cibles b,.chaine-capteurs b{color:var(--encre);font-size:15px}
+.chaine-canal span,.chaine-cibles span{color:var(--encre-2);font-size:14px;line-height:1.45}
+.chaine-capteurs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;text-align:center}
+.chaine-capteurs li{display:flex;flex-direction:column;align-items:center;gap:8px}
+.chaine-capteurs img{height:110px;width:auto;max-width:100%;object-fit:contain}
+.chaine-capteurs b{font-size:13.5px}
+.chaine-note{margin:8px 0 0;font-size:13px;color:var(--encre-2);text-align:center;font-style:italic}
+.chaine-cibles{display:grid;gap:0;padding:6px 14px}
+.chaine-cibles li{border-bottom:1px solid var(--trait)}
+.chaine-cibles li:last-child{border-bottom:0}
+.chaine-cibles li,.chaine-cibles a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:9px 0;color:inherit;text-decoration:none}
+.chaine-cibles li:has(a){display:block;padding:0}
+.chaine-cibles a:hover b{color:var(--rouge)}
+.chaine-cibles img{width:44px;height:44px;object-fit:contain}
+.chaine-cibles i{display:grid;place-items:center;width:44px;height:44px;color:var(--ardoise)}
+.chaine-cibles i svg{width:34px;height:34px}
+.chaine-cibles div{display:flex;flex-direction:column;gap:1px}
+.chaine-fleche{position:relative;display:flex;align-items:center;justify-content:center}
+.chaine-fleche::before{content:"";position:absolute;left:6px;right:10px;top:50%;height:2px;background:var(--rouge)}
+.chaine-fleche::after{content:"";position:absolute;right:4px;top:calc(50% - 6px);border:6px solid transparent;border-left:9px solid var(--rouge);border-right:0}
+.chaine-fleche span{position:absolute;top:calc(50% + 8px);left:50%;transform:translateX(-50%);font-size:11px;color:var(--encre-2);white-space:nowrap;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);top:calc(50% + 14px)}
+@media (max-width:900px){
+ .chaine{grid-template-columns:1fr}
+ .chaine-fleche{height:46px}
+ .chaine-fleche::before{left:50%;right:auto;top:6px;bottom:12px;width:2px;height:auto}
+ .chaine-fleche::after{left:calc(50% - 6px);right:auto;top:auto;bottom:4px;border:6px solid transparent;border-top:9px solid var(--rouge);border-bottom:0}
+ .chaine-fleche span{writing-mode:horizontal-tb;transform:none;left:calc(50% + 14px);top:14px}
+}
+@media (min-width:901px){.chaine-fleche span{display:none}}
+@media (max-width:900px){.chaine-canal img{max-width:200px}}
+.chaine-capteurs b{white-space:nowrap}
