@@ -2133,11 +2133,31 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .chaine-cibles{display:flex}
 .chaine-canal img{margin:0 0 4px}
 #equipement{container-type:inline-size}
-@container (max-width:840px){
+@container (max-width:600px){
  .chaine{grid-template-columns:1fr}
  .chaine-fleche{height:46px}
  .chaine-fleche::before{left:50%;right:auto;top:6px;bottom:12px;width:2px;height:auto}
  .chaine-fleche::after{left:calc(50% - 6px);right:auto;top:auto;bottom:4px;border:6px solid transparent;border-top:9px solid var(--rouge);border-bottom:0}
  .chaine-fleche span{display:block;writing-mode:horizontal-tb;transform:none;left:calc(50% + 14px);top:14px}
  .chaine-canal img{max-width:200px}
+}
+/* chaîne horizontale sur PC, même en colonne étroite */
+@container (max-width:900px){
+ .chaine{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1.3fr)}
+ .chaine-carte{padding:12px}
+ .chaine-capteurs{gap:4px}
+ .chaine-capteurs b{white-space:normal;font-size:12.5px;line-height:1.25}
+ .chaine-capteurs img{height:96px}
+ .chaine-cibles{padding:4px 10px}
+ .chaine-cibles li,.chaine-cibles a{grid-template-columns:36px 1fr;gap:9px}
+ .chaine-cibles img,.chaine-cibles i{width:36px;height:36px}
+ .chaine-cibles i svg{width:28px;height:28px}
+ .chaine-canal span,.chaine-cibles span{font-size:13px}
+}
+@container (max-width:600px){
+ .chaine{grid-template-columns:1fr}
+ .chaine-carte{padding:16px}
+ .chaine-capteurs img{height:110px}
+ .chaine-cibles li,.chaine-cibles a{grid-template-columns:44px 1fr;gap:12px}
+ .chaine-cibles img,.chaine-cibles i{width:44px;height:44px}
 }
