@@ -2030,3 +2030,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .raccord-legende li{display:flex;align-items:center;gap:8px}
 .raccord-legende i{display:inline-block;width:22px;height:3px;border-radius:2px}
 .raccord-schema image{mix-blend-mode:multiply}
+.principe .principe-avantages{margin-top:26px;font-weight:600;color:var(--encre)}
+.principe .principe-avantages+ul{margin-top:6px}
+.principe .principe-avantages+ul li{padding:3px 0 3px 18px;border-top:0}
+.principe .principe-avantages+ul li::before{content:"–";top:3px;width:auto;height:auto;border-radius:0;background:none;color:var(--rouge);font-weight:600}
