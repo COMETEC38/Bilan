@@ -2055,3 +2055,5 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .assoc-visuel .assoc-etiq{font-family:var(--f);font-size:15px;fill:var(--encre-2)}
 .assoc-visuel .assoc-sens-b{font-family:var(--f);font-size:15px;font-weight:600;fill:#fff}
 @media (max-width:640px){.assoc-visuel .assoc-etiq{display:none}.assoc-visuel .assoc-cote{font-size:30px}.assoc-visuel .assoc-sens-b{font-size:28px}}
+.assoc-visuel .assoc-carte{font-family:var(--f);font-size:15px;font-weight:600;fill:#3A4446}
+@media (max-width:640px){.assoc-visuel .assoc-carte{font-size:24px}}
