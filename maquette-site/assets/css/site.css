@@ -2010,3 +2010,23 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .composeur .sous-coches{display:grid;gap:5px;margin:1px 0 5px 7px;padding:4px 0 4px 16px;border-left:2px solid var(--trait)}
 .composeur .sous-coches[hidden]{display:none}
 .composeur .sous-coches label{font-size:13px;color:var(--encre-2)}
+
+/* BUL'R2 : schéma des raccordements */
+.raccord-schema{margin:0 0 28px;padding:clamp(16px,3vw,32px);background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);container-type:inline-size}
+.raccord-schema svg{display:block;width:100%;height:auto;margin:0 auto}
+.raccord-schema .raccord-large{max-width:900px}
+.raccord-schema .raccord-mobile{display:none;max-width:420px}
+@container (max-width:640px){.raccord-schema .raccord-large{display:none}.raccord-schema .raccord-mobile{display:block}}
+.raccord-schema text{font-family:var(--f);fill:var(--encre)}
+.raccord-schema .nom{font-size:30px;font-weight:700;fill:var(--rouge);letter-spacing:.01em}
+.raccord-schema .titre{font-size:16px;font-weight:600}
+.raccord-schema .sous{font-size:14px;fill:var(--encre-2)}
+.raccord-schema .discret{font-size:14px;fill:var(--encre-2);font-style:italic}
+.raccord-mobile .nom{font-size:24px}
+.raccord-mobile .titre{font-size:15px}
+.raccord-mobile .sous,.raccord-mobile .discret{font-size:13px}
+.raccord-desc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.raccord-legende{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--trait);list-style:none;font-size:13px;color:var(--encre-2)}
+.raccord-legende li{display:flex;align-items:center;gap:8px}
+.raccord-legende i{display:inline-block;width:22px;height:3px;border-radius:2px}
+.raccord-schema image{mix-blend-mode:multiply}
