@@ -2059,3 +2059,11 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (max-width:640px){.assoc-visuel .assoc-carte{font-size:24px}}
 .assoc-visuel .assoc-sens-d{font-family:var(--f);font-size:20px;font-weight:600;fill:#2E8B84}
 @media (max-width:640px){.assoc-visuel .assoc-sens-d{font-size:36px}}
+/* OC90 : visuel réduit, légende à côté */
+.assoc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.assoc .assoc-legende{grid-template-columns:1fr;gap:16px}
+@media (max-width:900px){.assoc{grid-template-columns:1fr}.assoc-cadre{max-width:560px;width:100%;margin:0 auto}}
+.assoc-visuel .assoc-etiq-g{font-family:var(--f);font-size:28px;fill:var(--encre-2)}
+.assoc-visuel .assoc-sens-d{font-size:34px}
+@media (max-width:640px){.assoc-visuel .assoc-etiq-g{display:none}.assoc-visuel .assoc-sens-d{font-size:40px}}
+@media (max-width:640px){.assoc-visuel .repere{transform:scale(1.15)}.assoc-visuel .assoc-sens-d{font-size:32px}}
