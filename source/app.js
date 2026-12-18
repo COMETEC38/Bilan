@@ -506,6 +506,7 @@ document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>setView("home"
 $("actLevels").onclick=()=>setView("levels");
 $("actLaw").onclick=()=>setView("law");
 $("actLoads").onclick=()=>setView("loads");
+$("actB24").onclick=()=>showB24();
 $("actDiag").onclick=()=>setView("diag");
 document.addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g){ setView(g.dataset.goto); $("t-mods").scrollIntoView({block:"nearest",behavior:"smooth"}) } });
 
@@ -1070,7 +1071,7 @@ $("btnReset").onclick=()=>chart&&chart.dispatchAction({type:"dataZoom",start:0,e
 /* ---------- Ouverture ---------- */
 const emptyMode=()=>!S.ds;
 /* Sans enregistrement ouvert : l'interface de travail est affichée, la carte de la courbe sert de zone de dépôt, le reste est inactif. */
-const NEED_DATA=["btnReport","btnExport","stepSelect","actLevels","actLaw","actLoads","actDiag"];
+const NEED_DATA=["btnReport","btnExport","stepSelect","actLevels","actLaw","actLoads","actDiag","actB24"];
 function setNoData(on){
   document.body.classList.toggle("nodata",on); $("dropzone").hidden=!on;
   for(const id of NEED_DATA) $(id).disabled=on;
@@ -1607,14 +1608,14 @@ document.body.dataset.mtab=document.body.dataset.mtab||"bilan";
 /* ---------- Accueil COMETEC : page d'ouverture avec logo animé ---------- */
 function hubOn(){ return document.body.classList.contains("onhub") }
 function showHub(anim){
-  const h=$("hub"), lg=$("hubLogo"); document.body.classList.remove("onsim","onprod","onctrl","onhydro"); document.body.classList.add("onhub"); h.classList.remove("hub-anim"); window.scrollTo({top:0});
+  const h=$("hub"), lg=$("hubLogo"); document.body.classList.remove("onsim","onprod","onctrl","onhydro","onb24"); document.body.classList.add("onhub"); h.classList.remove("hub-anim"); window.scrollTo({top:0});
   if(anim&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
     lg.style.setProperty("--hub-dy","0px"); const r=lg.getBoundingClientRect();
     lg.style.setProperty("--hub-dy",Math.max(0,innerHeight/2-(r.top+r.height/2))+"px"); void h.offsetWidth; h.classList.add("hub-anim") }
   document.body.classList.remove("hub-pre");
 }
 function simOn(){ return document.body.classList.contains("onsim") }
-function enterApp(push){ if(!hubOn()&&!simOn()&&!document.body.classList.contains("onprod")&&!document.body.classList.contains("onctrl")&&!document.body.classList.contains("onhydro")) return; document.body.classList.remove("onhub","onsim","onprod","onctrl","onhydro","hub-pre"); $("hub").classList.remove("hub-anim"); if(push!==false) try{ history.pushState({app:1},"") }catch(e){} window.scrollTo({top:0}) }
+function enterApp(push){ if(!hubOn()&&!simOn()&&!document.body.classList.contains("onprod")&&!document.body.classList.contains("onctrl")&&!document.body.classList.contains("onhydro")&&!document.body.classList.contains("onb24")) return; document.body.classList.remove("onhub","onsim","onprod","onctrl","onhydro","onb24","hub-pre"); $("hub").classList.remove("hub-anim"); if(push!==false) try{ history.pushState({app:1},"") }catch(e){} window.scrollTo({top:0}) }
 $("hubOpen").onclick=()=>{ enterApp(); if(S.isExample) quitDemo() };  /* on repart de l'ouverture d'un fichier, pas de la démo */
 $("bilanHome").onclick=()=>{ if(history.state&&history.state.app) history.back(); else showHub(false) };
 $("hubDemo").onclick=()=>{ enterApp(); startDemo() };
@@ -1627,7 +1628,9 @@ addEventListener("popstate",()=>{ const st=history.state;
   else if(st&&st.sim){ if(!simOn()) showSim(false) }
   else if(st&&st.ctrl){ if(!ctrlOn()) showCtrl(false) }
   else if(st&&st.hydro){ if(!hydroOn()) showHydro(false) }
-  else if(st&&(st.app||st.mview)){ if(hubOn()||simOn()||prodOn()||ctrlOn()||hydroOn()) enterApp(false) }
+  else if(st&&st.b24){ if(!b24On()&&S.ds) showB24(false) }
+  else if(st&&(st.app||st.mview)){ if(hubOn()||simOn()||prodOn()||ctrlOn()||hydroOn()||b24On()) enterApp(false) }
+  else if(b24On()) enterApp(false);
   else if(!hubOn()) showHub(false) });
 { const ld=loadDataset; loadDataset=function(){ if(hubOn()) enterApp(); return ld.apply(this,arguments) } }
 
@@ -1708,7 +1711,7 @@ const PF={cat:null,sel:{},q:""};
 function prodOn(){ return document.body.classList.contains("onprod") }
 function curCat(){ return PROD_CATS.find(x=>x.id===PF.cat) }
 function showProd(cat,push){
-  document.body.classList.remove("onhub","onsim","onctrl","onhydro"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onprod");
+  document.body.classList.remove("onhub","onsim","onctrl","onhydro","onb24"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onprod");
   if(push!==false) try{ history.pushState({prod:cat||1},"") }catch(e){}
   const changed=PF.cat!==(cat||null); PF.cat=cat||null; $("prodCats").hidden=!!cat; $("prodList").hidden=!cat;
   const c=curCat(); $("prodTitle").textContent=c?c.name:"Nos produits"; $("prodBackLab").textContent=c?"Nos produits":"Accueil";
@@ -1791,7 +1794,7 @@ function wetted(sh,D,H){ // D, H en mm → S (m²), P (m)
     const th=2*Math.acos((r-h)/r); return {S:r*r/2*(th-Math.sin(th)),P:r*th} }
   const L=D/1000, h=Math.max(0,H)/1000; return {S:L*h,P:L+2*h} }
 function strickler(w,Ks,I){ if(!(w.S>0)) return 0; return Ks*Math.pow(w.S/w.P,2/3)*Math.sqrt(I) } // V en m/s
-function showSim(push){ document.body.classList.remove("onhub","onprod","onctrl","onhydro"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onsim"); if(push!==false) try{ history.pushState({sim:1},"") }catch(e){} window.scrollTo({top:0}); simDraw() }
+function showSim(push){ document.body.classList.remove("onhub","onprod","onctrl","onhydro","onb24"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onsim"); if(push!==false) try{ history.pushState({sim:1},"") }catch(e){} window.scrollTo({top:0}); simDraw() }
 $("hubSim").onclick=()=>showSim();
 $("simBack").onclick=()=>{ if(history.state&&history.state.sim) history.back(); else showHub(false) };
 function radio(sel,attr,val){ document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===val)) }
@@ -1984,7 +1987,7 @@ function cvNewDraft(){ const p=cvPrefs.get(); const d={f:Object.assign({date:cvT
 let cvT=null;
 function cvSave(){ clearTimeout(cvT); cvT=setTimeout(()=>{ if(CV.d){ CV.d.t=Date.now(); CV.d.step=CV.step; cvDB.set("draft",CV.d) } },300) }
 function ctrlOn(){ return document.body.classList.contains("onctrl") }
-function showCtrl(push){ document.body.classList.remove("onhub","onprod","onsim","onhydro"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onctrl");
+function showCtrl(push){ document.body.classList.remove("onhub","onprod","onsim","onhydro","onb24"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onctrl");
   if(push!==false) try{ history.pushState({ctrl:1},"") }catch(e){} window.scrollTo({top:0}); cvStartScreen() }
 async function cvStartScreen(){ $("cvWiz").hidden=true; $("cvStart").hidden=false; $("ctrlTitle").textContent="Rapport de contrôle RAVEN-EYE";
   const d=await cvDB.get("draft"); const has=d&&d.f&&(d.f.devis||d.f.societe||d.f.vt1);
@@ -1995,7 +1998,7 @@ function cvOpen(d,step){ CV.d=d; $("cvStart").hidden=true; $("cvWiz").hidden=fal
   document.querySelectorAll("#cvForm [data-k]").forEach(el=>{ const v=d.f[el.dataset.k]; el.value=v==null?(el.tagName==="SELECT"?el.options[0].value:""):v });
   ["site","cap1","cap2","cap3"].forEach(cvShowImg); $("cvSigMem").checked=!!cvPrefs.get().sig; cvSigDraw(); cvGo(step||1) }
 $("hubCtrl").onclick=()=>showCtrl();
-try{ if(history.state&&(history.state.ctrl||history.state.sim||history.state.prod||history.state.hydro)&&hubOn()) history.replaceState(null,"") }catch(e){}  // après un rechargement, l'appli repart de l'accueil
+try{ if(history.state&&(history.state.ctrl||history.state.sim||history.state.prod||history.state.hydro||history.state.b24)&&hubOn()) history.replaceState(null,"") }catch(e){}  // après un rechargement, l'appli repart de l'accueil
 $("ctrlBack").onclick=()=>{ if(history.state&&history.state.ctrl) history.back(); else showHub(false) };
 $("cvNew").onclick=async()=>{ const d=await cvDB.get("draft"); if(d&&d.f&&(d.f.devis||d.f.societe||d.f.vt1)&&!d.example&&!confirmCv()) return; const n=cvNewDraft(); cvDB.set("draft",n); cvOpen(n,1) };
 function confirmCv(){ return window.confirm("Un rapport est en cours sur cet appareil. Le remplacer par un nouveau rapport vierge ?") }
@@ -2223,7 +2226,7 @@ addEventListener("popstate",()=>{ if($("contact").open&&!(history.state&&history
 const HY_DEMO=%%HYDEMO%%;
 const HY={qu:(()=>{ try{ return localStorage.getItem("cometecHydroUnit") }catch(e){ return null } })(),J:null,M:null,hover:null,show:{V:true,P:true,I:true},demo:false,geo:null};
 function hydroOn(){ return document.body.classList.contains("onhydro") }
-function showHydro(push){ document.body.classList.remove("onhub","onprod","onsim","onctrl"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onhydro");
+function showHydro(push){ document.body.classList.remove("onhub","onprod","onsim","onctrl","onb24"); $("hub").classList.remove("hub-anim"); document.body.classList.add("onhydro");
   if(push!==false) try{ history.pushState({hydro:1},"") }catch(e){} window.scrollTo({top:0}); if(HY.M) requestAnimationFrame(hyRender) }
 function hyReset(){ HY.usbRaw=null; $("hyUsbSave2").hidden=true; HY.J=null; HY.M=null; HY.demo=false; HY.hover=null; $("hyTip").hidden=true; $("hyErr").hidden=true; $("hyErr2").hidden=true; $("hyView").hidden=true; $("hyEmpty").hidden=false }
 $("hubHydro").onclick=()=>{ if(HY.demo) hyReset(); showHydro() };
