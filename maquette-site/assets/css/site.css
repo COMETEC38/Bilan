@@ -2034,3 +2034,20 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .principe .principe-avantages+ul{margin-top:6px}
 .principe .principe-avantages+ul li{padding:3px 0 3px 18px;border-top:0}
 .principe .principe-avantages+ul li::before{content:"–";top:3px;width:auto;height:auto;border-radius:0;background:none;color:var(--rouge);font-weight:600}
+
+/* OC90 : association avec le canal Palmer-Bowlus */
+.assoc{display:grid;grid-template-columns:1fr;gap:clamp(18px,3vw,30px);margin:0}
+.assoc-cadre{background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);padding:clamp(10px,2vw,22px)}
+.assoc-visuel{display:block;width:100%;height:auto}
+.assoc-visuel image{mix-blend-mode:multiply}
+.assoc-visuel .repere text{font-family:var(--f);font-size:16px;font-weight:700;fill:#fff}
+.assoc-visuel .assoc-sens{font-family:var(--f);font-size:15px;font-weight:600;fill:#2E8B84}
+.assoc-legende{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.assoc-legende li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.assoc-legende .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rouge);color:#fff;font-weight:700;font-size:14px;margin-top:1px}
+.assoc-legende b{display:block;margin-bottom:2px;color:var(--encre)}
+.assoc-legende span:not(.num){color:var(--encre-2);font-size:15px;line-height:1.5}
+.assoc-note{margin:22px 0 0;color:var(--encre-2);max-width:72ch}
+@media (max-width:640px){.assoc-legende{grid-template-columns:1fr}}
+.assoc-visuel .repere{transform-box:fill-box;transform-origin:center}
+@media (max-width:640px){.assoc-visuel .repere{transform:scale(1.7)}.assoc-cadre{padding:6px}}

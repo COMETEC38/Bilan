@@ -13,7 +13,7 @@
 <meta property="og:description" content="Débitmètre à ultrasons pour déversoirs, seuils et canaux venturi : 2 voies de mesure, sorties 4-20 mA, 5 relais, enregistrement sur clé USB.">
 <link rel="icon" href="../assets/img/logo-cometec.png">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261218103248">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261218142928">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "OC90", "description": "Débitmètre à ultrasons pour déversoirs, seuils et canaux venturi : 2 voies de mesure, sorties 4-20 mA, 5 relais, enregistrement sur clé USB.", "category": "Débitmètre à ultrasons pour canal de comptage", "url": "https://www.cometec.fr/instruments/gamme/canaux-de-mesure-et-de-comptage/debitmetre-poste-fixe-a-ultrasons-oc90/", "image": "https://www.cometec.fr/assets/img/appareils/oc90.webp", "additionalProperty": [{"@type": "PropertyValue", "name": "Niveau", "value": "0,05 à 1,5 m"}, {"@type": "PropertyValue", "name": "Précision", "value": "± 0,2 % de la distance"}, {"@type": "PropertyValue", "name": "Voies", "value": "2 voies de débit"}, {"@type": "PropertyValue", "name": "Sorties", "value": "2 × 4-20 mA · 5 relais"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.cometec.fr/"}, {"@type": "ListItem", "position": 2, "name": "Appareils", "item": "https://www.cometec.fr/appareils/"}, {"@type": "ListItem", "position": 3, "name": "Débitmètres", "item": "https://www.cometec.fr/appareils/#debitmetres"}, {"@type": "ListItem", "position": 4, "name": "OC90", "item": "https://www.cometec.fr/instruments/gamme/canaux-de-mesure-et-de-comptage/debitmetre-poste-fixe-a-ultrasons-oc90/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Peut-on raccorder deux capteurs sur un même OC90 ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le transmetteur dispose de deux voies : deux capteurs à ultrasons et deux calculs de débit indépendants."}}, {"@type": "Question", "name": "Peut-il utiliser un capteur de niveau déjà en place ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, grâce à ses deux entrées 4-20 mA : capteur de pression, radar ou bulle à bulle."}}, {"@type": "Question", "name": "Comment enregistrer les mesures ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur une clé USB branchée près des raccordements. Le fichier texte s’ouvre dans un tableur."}}, {"@type": "Question", "name": "Avec quel canal l’utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec tout organe déprimogène à loi connue : canal Venturi, Palmer-Bowlus, déversoir ou seuil. Le capteur se place en amont de l’organe."}}]}]}
 </script>
@@ -90,18 +90,35 @@
         <p class="mention-leasing"><span class="pastille-leasing">Leasing</span>Disponible à l’achat ou en leasing, par mensualités. <a href="../services/leasing.html">Comment ça marche</a></p>
       </div>
     </section>
-    <nav class="onglets sous-nav-fiche" aria-label="Sections de la fiche"><ul><li><a href="#points-forts">Points forts</a></li><li><a href="#principe">Principe</a></li><li><a href="#applications">Applications</a></li><li><a href="#caracteristiques">Caractéristiques</a></li><li><a href="#telechargements">Téléchargements</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+    <nav class="onglets sous-nav-fiche" aria-label="Sections de la fiche"><ul><li><a href="#points-forts">Points forts</a></li><li><a href="#palmer-bowlus">Palmer-Bowlus</a></li><li><a href="#applications">Applications</a></li><li><a href="#caracteristiques">Caractéristiques</a></li><li><a href="#telechargements">Téléchargements</a></li><li><a href="#questions">Questions</a></li></ul></nav>
     
     <section class="rubrique" id="points-forts" aria-labelledby="t-forts">
       <div class="rubrique-tete"><h2 id="t-forts">Points forts</h2><p class="chapo">La mesure de hauteur sans contact et sans entretien, convertie en débit par un transmetteur complet.</p></div>
       <ul class="forts"><li class="leve"><b>Sans contact</b><span>Capteur à ultrasons au-dessus de l’eau : aucun entretien.</span></li><li class="leve"><b>Deux voies</b><span>Deux capteurs et deux calculs de débit indépendants sur un même transmetteur.</span></li><li class="leve"><b>Lois intégrées</b><span>Déversoirs et canaux normalisés programmés, table hauteur / débit ou formule.</span></li><li class="leve"><b>Capteurs existants</b><span>2 entrées 4-20 mA pour une mesure déjà en place : pression, radar, bulle à bulle.</span></li><li class="leve"><b>Enregistrement</b><span>Sur clé USB, fichier texte lisible dans un tableur.</span></li><li class="leve"><b>Câble jusqu’à 1 000 m</b><span>Communication numérique Modbus RTU entre capteur et transmetteur.</span></li></ul>
     </section>
-    <section class="rubrique" id="principe" aria-labelledby="t-principe">
-      <div class="principe">
-        <div><h2 id="t-principe" class="titre-rubrique">Principe de mesure</h2><p>Le capteur à ultrasons, placé au-dessus de l’écoulement en amont de l’organe déprimogène, mesure la distance à la surface de l’eau. Le transmetteur en déduit la hauteur d’eau.</p><p>La hauteur est convertie en débit par la loi hydraulique de l’ouvrage : formule d’un déversoir ou d’un canal normalisé, table hauteur / débit ou formule saisie.</p><ul><li>Compensation numérique en température</li><li>Résolution 1 mm</li><li>Hauteur, débit et totalisation sur le même écran</li></ul></div>
-        <figure class="schema-carte anim" style="margin:0"><svg class="sch" viewBox="0 0 200 120" role="img" aria-label="Schéma de principe : Capteur à ultrasons en amont du col d’un canal jaugeur"><path class="eau" d="M14 30H62C78 30 84 46 96 46H112C124 46 130 30 146 30H186V90H146C130 90 124 74 112 74H96C84 74 78 90 62 90H14Z"/><path class="t" d="M14 30H62C78 30 84 46 96 46H112C124 46 130 30 146 30H186M14 90H62C78 90 84 74 96 74H112C124 74 130 90 146 90H186"/><path class="flux" d="M14 44H62C78 44 84 54 96 54H112C124 54 130 44 146 44H186M14 60H186M14 76H62C78 76 84 66 96 66H112C124 66 130 76 146 76H186"/><path class="t" d="M36 30V55"/><circle class="app" cx="36" cy="60" r="5"/><circle class="sig a-rond" style="animation-delay:0.0s" cx="36" cy="60" r="6"/><circle class="sig a-rond" style="animation-delay:-1.1s" cx="36" cy="60" r="6"/><text class="txt" x="86" y="108">h → Q</text><text class="txt" x="94" y="22">col</text></svg><figcaption>Capteur à ultrasons en amont du col d’un canal jaugeur</figcaption></figure>
-      </div>
-      
+    <section class="rubrique" id="palmer-bowlus" aria-labelledby="t-assoc">
+      <div class="rubrique-tete"><h2 id="t-assoc">OC90 et canal Palmer-Bowlus</h2><p class="chapo">Les lois hauteur / débit de tous les canaux Palmer-Bowlus sont intégrées d’office dans l’OC90. Avec un capteur de niveau, ils forment un point de mesure de débit complet sur un collecteur gravitaire : le canal crée la contraction, le capteur mesure la hauteur en amont, l’OC90 calcule et transmet le débit.</p></div>
+      <figure class="assoc">
+        <div class="assoc-cadre"><svg class="assoc-visuel" viewBox="0 0 900 620" role="img" aria-labelledby="assoc-desc">
+<path d="M178 174 C 178 80 478 60 508 260 S 708.981875 412 718.981875 342" stroke="#3A4446" stroke-width="3" fill="none" stroke-linecap="round"/>
+<image href="../assets/img/appareils/raccord/palmer-bowlus.webp?v=1218b" x="20" y="200" width="560" height="387.5"/>
+<line x1="178" y1="334" x2="178" y2="468" stroke="#2E8B84" stroke-width="1.6" stroke-dasharray="4 5"/>
+<path d="M164.0 344.0 Q 178 357.5 192.0 344.0" stroke="#2E8B84" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="1.00"/><path d="M158.0 370.0 Q 178 385.0 198.0 370.0" stroke="#2E8B84" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.78"/><path d="M152.0 396.0 Q 178 412.5 204.0 396.0" stroke="#2E8B84" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.56"/>
+<ellipse cx="178" cy="468" rx="20" ry="5" fill="#2E8B84" opacity=".35"/>
+<image href="../assets/img/appareils/raccord/r60.webp?v=1218b" x="151.0" y="170" width="54.1" height="160"/>
+<image href="../assets/img/appareils/raccord/oc90-afficheur.webp?v=1218b" x="612" y="18" width="254.7" height="330"/>
+<defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2E8B84"/></marker></defs>
+<line x1="300" y1="604" x2="440" y2="544" stroke="#2E8B84" stroke-width="2.6" marker-end="url(#pointe)"/>
+<text class="assoc-sens" x="384.0" y="596.0">Écoulement</text>
+<g class="repere"><circle cx="703.69875" cy="117.0" r="15" fill="#E3000B"/><text x="703.69875" y="122.5" text-anchor="middle">1</text></g>
+<g class="repere"><circle cx="227.04" cy="269.2" r="15" fill="#E3000B"/><text x="227.04" y="274.7" text-anchor="middle">2</text></g>
+<g class="repere"><circle cx="486" cy="452" r="15" fill="#E3000B"/><text x="486" y="457.5" text-anchor="middle">3</text></g>
+<g class="repere"><circle cx="788.981875" cy="346" r="15" fill="#E3000B"/><text x="788.981875" y="351.5" text-anchor="middle">4</text></g>
+</svg></div>
+        <p id="assoc-desc" class="raccord-desc">Canal Palmer-Bowlus posé dans un collecteur, capteur de niveau radar au-dessus de l’eau en amont de la contraction, relié par câble à l’afficheur-transmetteur OC90.</p>
+        <ol class="assoc-legende"><li><span class="num" aria-hidden="true">1</span><div><b>Lois Palmer-Bowlus intégrées</b><span>Les lois hauteur / débit de tous les canaux Palmer-Bowlus sont dans l’OC90 : on sélectionne le canal posé, sans table à saisir.</span></div></li><li><span class="num" aria-hidden="true">2</span><div><b>Capteur de niveau sans contact</b><span>Ultrasons PTU50 ou radar R60, au-dessus de l’eau, à environ un demi-diamètre en amont de la contraction.</span></div></li><li><span class="num" aria-hidden="true">3</span><div><b>Canal Palmer-Bowlus</b><span>Il se glisse dans le conduit existant depuis un regard, du DN 100 au DN 800, et fait monter le niveau en amont.</span></div></li><li><span class="num" aria-hidden="true">4</span><div><b>Débit transmis</b><span>Hauteur, débit et totalisation à l’écran ; 2 sorties analogiques 4-20 mA, 5 relais et enregistrement sur clé USB.</span></div></li></ol>
+      </figure>
+      <p class="assoc-note">Sur un autre ouvrage (canal Venturi, déversoir, seuil), le capteur se place de la même façon en amont de la contraction ; l’OC90 utilise alors la loi programmée de l’ouvrage, une table hauteur / débit ou une formule. <a href="canal-palmer-bowlus.html">Voir le canal Palmer-Bowlus</a></p>
     </section>
     <section class="rubrique" id="applications" aria-labelledby="t-applis">
       <div class="rubrique-tete"><h2 id="t-applis">Applications</h2><p class="chapo">Pour tous les canaux de comptage dont la loi hauteur / débit est connue.</p></div>
@@ -110,7 +127,6 @@
     <section class="rubrique" id="caracteristiques" aria-labelledby="t-carac">
       <div class="rubrique-tete"><h2 id="t-carac">Caractéristiques</h2><p class="chapo">Transmetteur et capteur à ultrasons ; fixations au choix.</p></div>
       <div class="tableaux"><div class="defile"><table class="tableau"><caption>Capteur à ultrasons</caption><tbody><tr><th scope="row">Gamme de mesure</th><td>0,05 à 1,5 m</td></tr><tr><th scope="row">Précision</th><td>± 0,2 % de la distance, 1 mm au mieux</td></tr><tr><th scope="row">Résolution</th><td>1 mm</td></tr><tr><th scope="row">Montage</th><td>Corps fileté 1″ gaz, bride DN 100 en option</td></tr><tr><th scope="row">Protection</th><td>IP68, corps en PP</td></tr><tr><th scope="row">Câble</th><td>5, 10, 15 ou 20 m, jusqu’à 1 000 m</td></tr><tr><th scope="row">Communication</th><td>Modbus RTU</td></tr><tr><th scope="row">Température</th><td>− 25 à 75 °C</td></tr></tbody></table></div><div class="defile"><table class="tableau"><caption>Transmetteur</caption><tbody><tr><th scope="row">Boîtier</th><td>ABS IP66, mural ou sur rail DIN</td></tr><tr><th scope="row">Afficheur</th><td>LCD couleur 320 × 240, 5 touches</td></tr><tr><th scope="row">Alimentation</th><td>85 à 230 Vac ou 24 Vdc, 10 W au maximum</td></tr><tr><th scope="row">Sorties analogiques</th><td>2 × 4-20 mA isolées</td></tr><tr><th scope="row">Relais</th><td>5 relais, seuils ou totalisation</td></tr><tr><th scope="row">Entrées</th><td>2 × 4-20 mA</td></tr><tr><th scope="row">Enregistreur</th><td>Clé USB 1 à 32 Go, fichier .txt</td></tr><tr><th scope="row">Température</th><td>− 20 à 60 °C</td></tr></tbody></table></div></div>
-      <div class="fourniture"><h3>Fourniture</h3><ul><li>Transmetteur et capteur à ultrasons</li><li>Potence de fixation murale, potence en bordure de canal ou pied avec platine</li></ul></div>
     </section>
     <section class="rubrique" id="telechargements" aria-labelledby="t-telech">
       <div class="rubrique-tete"><h2 id="t-telech">Téléchargements</h2></div>
@@ -178,7 +194,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/donnees.js?v=20261218103248"></script>
-<script src="../assets/js/site.js?v=20261218103248"></script>
+<script src="../assets/js/donnees.js?v=20261218142928"></script>
+<script src="../assets/js/site.js?v=20261218142928"></script>
 </body>
 </html>
