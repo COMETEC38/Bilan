@@ -2124,3 +2124,20 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (min-width:901px){.chaine-fleche span{display:none}}
 @media (max-width:900px){.chaine-canal img{max-width:200px}}
 .chaine-capteurs b{white-space:nowrap}
+/* chaîne : contenus centrés verticalement dans chaque carte */
+.chaine-carte{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.chaine-niveau{align-items:stretch}
+.chaine-capteurs{list-style:none;margin:0;padding:0;align-items:center}
+.chaine-capteurs li{justify-content:center}
+.chaine-niveau .chaine-note{margin:14px 0 0}
+.chaine-cibles{display:flex}
+.chaine-canal img{margin:0 0 4px}
+#equipement{container-type:inline-size}
+@container (max-width:840px){
+ .chaine{grid-template-columns:1fr}
+ .chaine-fleche{height:46px}
+ .chaine-fleche::before{left:50%;right:auto;top:6px;bottom:12px;width:2px;height:auto}
+ .chaine-fleche::after{left:calc(50% - 6px);right:auto;top:auto;bottom:4px;border:6px solid transparent;border-top:9px solid var(--rouge);border-bottom:0}
+ .chaine-fleche span{display:block;writing-mode:horizontal-tb;transform:none;left:calc(50% + 14px);top:14px}
+ .chaine-canal img{max-width:200px}
+}
