@@ -46,7 +46,7 @@ window.FAMILLES = [
       { nom: "Fixes", items: [
         ["SP5 DK", "Préleveur pour conduites en charge", "appareils/sp5-dk.html"],
         ["SP5 ATEX", "Préleveur fixe réfrigéré ATEX"],
-        ["SP5C", "Préleveur fixe réfrigéré compact", "appareils/sp5c.html"],
+        ["ECCOMAXX SP5C", "Préleveur fixe réfrigéré compact", "appareils/sp5c.html"],
         ["SP5B", "Préleveur fixe réfrigéré péristaltique", "appareils/sp5b.html"],
         ["TP5 W", "Préleveur mural monoflacon", "appareils/tp5-w.html"] ] },
       { nom: "Portables", items: [
@@ -108,7 +108,7 @@ window.MENU_PRECISION = {
   "TORPEE-MAG": "électromagnétique", "TORPEE-Z": "électromagnétique",
   "KATFLOW 100": "ultrasons fixe", "KATFLOW 200": "ultrasons portable", "KATFLOW 210": "ultrasons autonome",
   "FLUVIA": "courantomètre", "FloStick": "courantomètre", "RADAR-MATE 2": "radar de vitesse", "EASYFLOW": "dilution au sel",
-  "SP5 DK": "conduite en charge", "SP5 ATEX": "réfrigéré, ATEX", "SP5C": "réfrigéré", "SP5B": "réfrigéré, péristaltique", "TP5 W": "mural, monoflacon",
+  "SP5 DK": "conduite en charge", "SP5 ATEX": "réfrigéré, ATEX", "ECCOMAXX SP5C": "réfrigéré", "SP5B": "réfrigéré, péristaltique", "TP5 W": "mural, monoflacon",
   "MicroMAXX": "pompe", "MAXX P6": "compact", "TP5 P": "réfrigéré, à vide", "TP5 C": "réfrigéré, péristaltique",
   "DTR01": "voile de boue", "DTR02": "voile de boue", "R812": "MES portable",
   "ULS02": "ultrasons 4-20 mA", "ULS06": "ultrasons 4-20 mA", "R60": "radar", "DTS01": "surverse",
@@ -179,7 +179,7 @@ window.VISUELS = {
   "DEBULLE": ["debulle", 0], "BUL’R2": ["bulr2", 1], "OC90": ["oc90", 1], "Canal Venturi AMV": ["venturi-amv", 1], "Canal Palmer-Bowlus": ["palmer-bowlus", 1],
   "TORPEE-MAG": ["torpee-mag", 1, "", "plein"], "KATFLOW 100": ["kf100", 1, "Le kit complet"], "KATFLOW 200": ["kf200", 1, "En mesure"], "KATFLOW 210": ["kf210", 1],
   "FLUVIA": ["fluvia", 1], "FloStick": ["flostick", 1], "RADAR-MATE 2": ["radar-mate-2", 1], "PHOENIX": ["phoenix", 1], "EASYFLOW": ["easyflow", 1],
-  "SP5C": ["sp5c", 0], "TP5 W": ["tp5-w", 0], "MAXX P6": ["maxx-p6", 0], "TP5 P": ["tp5-p", 0], "TP5 C": ["tp5-c", 0],
+  "ECCOMAXX SP5C": ["sp5c", 0], "TP5 W": ["tp5-w", 0], "MAXX P6": ["maxx-p6", 0], "TP5 P": ["tp5-p", 0], "TP5 C": ["tp5-c", 0],
   "SP5 DK": ["sp5-dk", 0], "SP5 ATEX": ["sp5-atex", 0],
   "Sondes et transmetteurs": ["sondes-transmetteurs", 1], "R812": ["r812", 0], "DTR01": ["dtr01", 0],
   "DTS01": ["dts01", 0], "Sondes lumineuses BF": ["sondes-bf", 1],
@@ -265,7 +265,7 @@ window.PRINCIPES = {
   "nom": "Préleveur fixe",
   "famille": "preleveurs",
   "appareils": [
-   "SP5C",
+   "ECCOMAXX SP5C",
    "SP5B",
    "TP5 W"
   ]
