@@ -45,7 +45,7 @@ window.FAMILLES = [
     groupes: [
       { nom: "Fixes", items: [
         ["SP5 DK", "Préleveur pour conduites en charge", "appareils/sp5-dk.html"],
-        ["SP5 ATEX", "Préleveur fixe réfrigéré ATEX"],
+        ["SP5 ATEX", "Préleveur fixe réfrigéré ATEX zone 2", "appareils/sp5-atex.html"],
         ["ECCOMAXX SP5C", "Préleveur fixe réfrigéré compact", "appareils/sp5c.html"],
         ["SP5B", "Préleveur fixe réfrigéré péristaltique", "appareils/sp5b.html"],
         ["TP5 W", "Préleveur mural monoflacon", "appareils/tp5-w.html"] ] },
