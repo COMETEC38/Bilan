@@ -2175,3 +2175,10 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .acces-photos img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon)}
 .acces-photos figcaption{grid-column:1/-1;font-size:13.5px;color:var(--gris-logo)}
 @container (max-width:640px){.acces-texte{grid-template-columns:1fr}.acces-texte ul{margin-top:16px}.acces-photos{gap:8px}}
+
+/* Menu Appareils : les noms de préleveurs (ex. ECCOMAXX SP5C + type) tiennent sur une ligne */
+@media (min-width:1260px){
+  #mega-appareils .mega-in{grid-template-columns:minmax(0,2.1fr) minmax(max-content,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .mega-in > .mega-col:nth-child(2) .mega-groupe a{white-space:nowrap}
+}
+@media (min-width:1260px) and (max-width:1359px){#mega-appareils .mega-col{padding:0 22px}#mega-appareils .mega-col:first-child{padding-left:0}#mega-appareils .mega-col:last-child{padding-right:0}}
