@@ -2161,3 +2161,17 @@ body.page-fiche{font-size:16px;line-height:1.55}
  .chaine-cibles li,.chaine-cibles a{grid-template-columns:44px 1fr;gap:12px}
  .chaine-cibles img,.chaine-cibles i{width:44px;height:44px}
 }
+
+/* ECCOMAXX SP5C — accès aux raccordements par le capot */
+.acces-capot{margin-top:44px;container-type:inline-size}
+.acces-texte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;align-items:start}
+.acces-texte h3{font-size:1.3rem;font-weight:600;line-height:1.25;color:var(--encre)}
+.acces-texte p{margin-top:12px;font-size:15.5px;line-height:1.6}
+.acces-texte ul{list-style:none;margin:0;padding:0}
+.acces-texte li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--trait);font-size:15px;line-height:1.5}
+.acces-texte li:last-child{border-bottom:1px solid var(--trait)}
+.acces-texte li::before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;background:var(--rouge)}
+.acces-photos{margin:26px 0 0;display:grid;grid-template-columns:0.6525fr 1.0997fr;gap:14px;align-items:start}
+.acces-photos img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon)}
+.acces-photos figcaption{grid-column:1/-1;font-size:13.5px;color:var(--gris-logo)}
+@container (max-width:640px){.acces-texte{grid-template-columns:1fr}.acces-texte ul{margin-top:16px}.acces-photos{gap:8px}}
