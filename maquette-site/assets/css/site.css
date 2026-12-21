@@ -2202,3 +2202,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .jg-perche-photos img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--trait);border-radius:calc(var(--rayon) - 4px)}
 .jg-perche-photos figcaption{margin-top:5px;font-size:12.5px;color:var(--gris-logo);text-align:center}
 @container (max-width:700px){.jg{grid-template-columns:1fr}.jg-inverse .jg-photos{order:0}}
+
+/* Applications en 3 cartes photo (RADAR-MATE 2) */
+.usages.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.usages.trois{grid-template-columns:1fr}}
