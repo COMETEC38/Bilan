@@ -67,7 +67,14 @@
 <div class="conteneur fiche">
   <div class="fiche-principal">
     <section class="fiche-tete" aria-labelledby="titre-produit">
-      <figure class="vitrine"><img src="../assets/img/appareils/sp5-dk.webp" alt="SP5 DK, préleveur d’échantillons sur conduite en charge" width="1600" height="943"></figure>
+      <div class="galerie">
+      <figure class="galerie-scene" style="margin:0">
+        <img class="detoure vu" src="../assets/img/appareils/sp5-dk.webp?v=1221" alt="SP5 DK, préleveur d’échantillons sur conduite en charge : système de dosage à deux vannes et coffret mural de commande" width="1600" height="1338" srcset="../assets/img/appareils/sp5-dk-800w.webp?v=1221 800w, ../assets/img/appareils/sp5-dk.webp?v=1221 1600w" sizes="auto, 100vw"><img class="detoure" src="../assets/img/appareils/sp5-dk-armoire.webp?v=1221" alt="SP5 DK : version en armoire inox réfrigérée, avec ses vues cotées" loading="lazy" width="2000" height="918" srcset="../assets/img/appareils/sp5-dk-armoire-1000w.webp?v=1221 1000w, ../assets/img/appareils/sp5-dk-armoire.webp?v=1221 2000w" sizes="auto, 100vw" decoding="async">
+      </figure>
+      <div class="galerie-vignettes" aria-label="Photos SP5 DK">
+        <button type="button" class="detoure" aria-pressed="true" data-legende="Système de dosage à deux vannes et coffret mural de commande"><img src="../assets/img/appareils/sp5-dk-800w.webp?v=1221" alt="Vue 1 : système de dosage à deux vannes et coffret mural de commande" width="1600" height="1338" decoding="async"></button><button type="button" class="detoure" aria-pressed="false" data-legende="Version en armoire inox réfrigérée, avec ses vues cotées"><img src="../assets/img/appareils/sp5-dk-armoire-1000w.webp?v=1221" alt="Vue 2 : version en armoire inox réfrigérée, avec ses vues cotées" loading="lazy" width="2000" height="918" decoding="async"></button>
+      </div>
+    </div>
       <div class="resume">
         <p class="sur-titre">Préleveurs · Fixes</p>
         <h1 id="titre-produit">SP5 DK<span>Préleveur d’échantillons sur conduite en charge</span></h1>
@@ -117,8 +124,8 @@
   <div class="devis-carte">
     <div class="devis-entete"><p>Composer votre devis</p><h2 id="t-devis">SP5 DK</h2></div>
     <form class="composeur" data-produit="SP5 DK">
-      <div class="ch"><label for="c-version">Version</label><select id="c-version" name="Version"><option>Coffret mural et bidon de 25 l</option><option>Armoire inox réfrigérée</option><option>À définir</option></select></div>
-      
+      <div class="ch"><label for="c-version">Version</label><select id="c-version" name="Version"><option>Coffret mural et bidon de 25 l</option><option>Armoire inox réfrigérée, mono-flacon 1 × 25 l</option><option>Armoire inox réfrigérée, 4 × 14 l</option><option>À définir</option></select></div>
+      <fieldset><legend>Options</legend><div class="coches"><label><input type="checkbox" name="Options" value="Fonction purge de rinçage">Fonction purge de rinçage</label></div></fieldset>
       <div class="financement-zone" data-financement="composeur"></div>
       <div class="ligne-qte">
         <div class="ch"><label for="c-qte">Quantité</label><div class="qte"><button type="button" data-qte="-1" aria-label="Moins">−</button><input id="c-qte" name="Quantité" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-qte="1" aria-label="Plus">+</button></div></div>
