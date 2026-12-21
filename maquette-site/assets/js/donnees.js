@@ -32,7 +32,7 @@ window.FAMILLES = [
         ["KATFLOW 100", "Débitmètre à ultrasons, temps de transit, poste fixe", "appareils/kf100.html"],
         ["KATFLOW 200", "Débitmètre portable à ultrasons, temps de transit", "appareils/kf200.html"],
         ["KATFLOW 210", "Débitmètre portable à ultrasons, temps de transit, en mallette", "appareils/kf210.html"] ] },
-      { nom: "Mesure ponctuelle", items: [
+      { nom: "Mesure ponctuelle / hydrométrie", items: [
         ["FLUVIA", "Courantomètre électromagnétique", "appareils/fluvia.html"],
         ["FloStick", "Courantomètre compact", "appareils/flostick.html"],
         ["RADAR-MATE 2", "Radar de vitesse portable", "appareils/radar-mate-2.html"],
