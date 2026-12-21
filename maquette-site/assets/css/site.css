@@ -2184,21 +2184,21 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (min-width:1260px) and (max-width:1359px){#mega-appareils .mega-col{padding:0 22px}#mega-appareils .mega-col:first-child{padding-left:0}#mega-appareils .mega-col:last-child{padding-right:0}}
 
 /* FLUVIA — applications : deux terrains, une perche pour chacun */
-.terrains{display:grid;gap:22px;container-type:inline-size}
-.terrain{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:start;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);padding:clamp(14px,2vw,20px)}
-.terrain-inverse .terrain-photos{order:2}
-.terrain-photos img{display:block;width:100%;height:auto;border-radius:calc(var(--rayon) - 4px)}
-.terrain-photos.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.terrain-texte h3{font-size:1.25rem;font-weight:600;line-height:1.25;color:var(--encre)}
-.terrain-texte>p{margin-top:10px;font-size:15px;line-height:1.6}
-.terrain-texte ul{list-style:none;margin:12px 0 0;padding:0}
-.terrain-texte li{position:relative;padding:5px 0 5px 20px;font-size:14.5px;line-height:1.45}
-.terrain-texte li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--rouge)}
-.perche{margin-top:16px;padding-top:14px;border-top:1px solid var(--trait)}
-.perche-titre b{display:block;font-size:15px;font-weight:600}
-.perche-titre span{display:block;margin-top:3px;font-size:13.5px;color:var(--encre-2);line-height:1.45}
-.perche-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.perche-photos figure{margin:0}
-.perche-photos img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--trait);border-radius:calc(var(--rayon) - 4px)}
-.perche-photos figcaption{margin-top:5px;font-size:12.5px;color:var(--gris-logo);text-align:center}
-@container (max-width:700px){.terrain{grid-template-columns:1fr}.terrain-inverse .terrain-photos{order:0}}
+.jaugeages{display:grid;gap:22px;container-type:inline-size}
+.jg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:start;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);padding:clamp(14px,2vw,20px)}
+.jg-inverse .jg-photos{order:2}
+.jg-photos img{display:block;width:100%;height:auto;border-radius:calc(var(--rayon) - 4px)}
+.jg-photos.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jg-texte h3{font-size:1.25rem;font-weight:600;line-height:1.25;color:var(--encre)}
+.jg-texte>p{margin-top:10px;font-size:15px;line-height:1.6}
+.jg-texte ul{list-style:none;margin:12px 0 0;padding:0}
+.jg-texte li{position:relative;padding:5px 0 5px 20px;font-size:14.5px;line-height:1.45}
+.jg-texte li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--rouge)}
+.jg-perche{margin-top:16px;padding-top:14px;border-top:1px solid var(--trait)}
+.jg-perche-titre b{display:block;font-size:15px;font-weight:600}
+.jg-perche-titre span{display:block;margin-top:3px;font-size:13.5px;color:var(--encre-2);line-height:1.45}
+.jg-perche-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.jg-perche-photos figure{margin:0}
+.jg-perche-photos img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--trait);border-radius:calc(var(--rayon) - 4px)}
+.jg-perche-photos figcaption{margin-top:5px;font-size:12.5px;color:var(--gris-logo);text-align:center}
+@container (max-width:700px){.jg{grid-template-columns:1fr}.jg-inverse .jg-photos{order:0}}
