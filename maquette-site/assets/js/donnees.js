@@ -46,12 +46,12 @@ window.FAMILLES = [
       { nom: "Fixes", items: [
         ["SP5 DK", "Préleveur pour conduites en charge", "appareils/sp5-dk.html"],
         ["SP5 ATEX", "Préleveur fixe réfrigéré ATEX zone 2", "appareils/sp5-atex.html"],
-        ["ECCOMAXX SP5C", "Préleveur fixe réfrigéré compact", "appareils/sp5c.html"],
-        ["SP5B", "Préleveur fixe réfrigéré péristaltique", "appareils/sp5b.html"],
+        ["ECCOMAXX SP5 C", "Préleveur fixe réfrigéré compact", "appareils/sp5c.html"],
+        ["SP5 B", "Préleveur fixe réfrigéré péristaltique", "appareils/sp5b.html"],
         ["TP5 W", "Préleveur mural monoflacon", "appareils/tp5-w.html"] ] },
       { nom: "Portables", items: [
         ["MicroMAXX", "Pompe de prélèvement"],
-        ["MAXX P6", "Préleveur portable compact", "appareils/maxx-p6.html"],
+        ["P6", "Préleveur portable compact", "appareils/maxx-p6.html"],
         ["TP5 P", "Préleveur portable réfrigéré", "appareils/tp5-p.html"],
         ["TP5 C", "Préleveur portable réfrigéré péristaltique", "appareils/tp5-c.html"] ] }
     ]
@@ -108,8 +108,8 @@ window.MENU_PRECISION = {
   "TORPEE-MAG": "électromagnétique", "TORPEE-Z": "électromagnétique",
   "KATFLOW 100": "ultrasons fixe", "KATFLOW 200": "ultrasons portable", "KATFLOW 210": "ultrasons autonome",
   "FLUVIA": "courantomètre", "FloStick": "courantomètre", "RADAR-MATE 2": "radar de vitesse", "EASYFLOW": "dilution au sel",
-  "SP5 DK": "conduite en charge", "SP5 ATEX": "réfrigéré, ATEX", "ECCOMAXX SP5C": "réfrigéré", "SP5B": "réfrigéré, péristaltique", "TP5 W": "mural, monoflacon",
-  "MicroMAXX": "pompe", "MAXX P6": "compact", "TP5 P": "réfrigéré, à vide", "TP5 C": "réfrigéré, péristaltique",
+  "SP5 DK": "conduite en charge", "SP5 ATEX": "réfrigéré, ATEX", "ECCOMAXX SP5 C": "réfrigéré", "SP5 B": "réfrigéré, péristaltique", "TP5 W": "mural, monoflacon",
+  "MicroMAXX": "pompe", "P6": "compact", "TP5 P": "réfrigéré, à vide", "TP5 C": "réfrigéré, péristaltique",
   "DTR01": "voile de boue", "DTR02": "voile de boue", "R812": "MES portable",
   "ULS02": "ultrasons 4-20 mA", "ULS06": "ultrasons 4-20 mA", "R60": "radar", "DTS01": "surverse",
   "LDI ROW": "sans contact", "EnviroFlu": "HAP dissous", "SOLINST 122": "interface"
@@ -125,7 +125,7 @@ window.TERRAINS = [
   { id: "step", nom: "Station d’épuration", court: "Station",
     photo: "photo-1622322977767-2c71d1787205",
     texte: "Comptage en entrée et en sortie, bilans 24 h asservis au débit, voile de boue et paramètres de traitement.",
-    appareils: ["DEBULLE", "OC90", "Canal Venturi AMV", "SP5B", "DTR02", "Sondes et transmetteurs"] },
+    appareils: ["DEBULLE", "OC90", "Canal Venturi AMV", "SP5 B", "DTR02", "Sondes et transmetteurs"] },
   { id: "rivieres", nom: "Rivières et milieu naturel", court: "Rivières",
     photo: "photo-1543503484-ba590cb1f903",
     texte: "Jaugeage, hauteur d’eau et débit en cours d’eau, pluie sur le bassin versant. Des appareils portables pour les campagnes, fixes pour les stations.",
@@ -179,8 +179,8 @@ window.VISUELS = {
   "DEBULLE": ["debulle", 0], "BUL’R2": ["bulr2", 1], "OC90": ["oc90", 1], "Canal Venturi AMV": ["venturi-amv", 1], "Canal Palmer-Bowlus": ["palmer-bowlus", 1],
   "TORPEE-MAG": ["torpee-mag", 1, "", "plein"], "KATFLOW 100": ["kf100", 1, "Le kit complet"], "KATFLOW 200": ["kf200", 1, "En mesure"], "KATFLOW 210": ["kf210", 1],
   "FLUVIA": ["fluvia", 1], "FloStick": ["flostick", 1], "RADAR-MATE 2": ["radar-mate-2", 1], "PHOENIX": ["phoenix", 1], "EASYFLOW": ["easyflow", 1],
-  "ECCOMAXX SP5C": ["sp5c", 0], "TP5 W": ["tp5-w", 0], "MAXX P6": ["maxx-p6", 0], "TP5 P": ["tp5-p", 0], "TP5 C": ["tp5-c", 0],
-  "SP5 DK": ["sp5-dk", 0], "SP5 ATEX": ["sp5-atex", 0],
+  "ECCOMAXX SP5 C": ["sp5c", 0], "TP5 W": ["tp5-w", 0], "P6": ["maxx-p6", 0], "TP5 P": ["tp5-p", 0], "TP5 C": ["tp5-c", 0],
+  "SP5 DK": ["sp5-dk", 0], "SP5 ATEX": ["sp5-atex", 0], "SP5 B": ["sp5b", 0],
   "Sondes et transmetteurs": ["sondes-transmetteurs", 1], "R812": ["r812", 0], "DTR01": ["dtr01", 0],
   "DTS01": ["dts01", 0], "Sondes lumineuses BF": ["sondes-bf", 1],
   "LDI ROW": ["ldi-row", 1], "EnviroFlu": ["enviroflu", 1],
@@ -265,8 +265,8 @@ window.PRINCIPES = {
   "nom": "Préleveur fixe",
   "famille": "preleveurs",
   "appareils": [
-   "ECCOMAXX SP5C",
-   "SP5B",
+   "ECCOMAXX SP5 C",
+   "SP5 B",
    "TP5 W"
   ]
  },
@@ -276,7 +276,7 @@ window.PRINCIPES = {
   "appareils": [
    "TP5 P",
    "TP5 C",
-   "MAXX P6",
+   "P6",
    "MicroMAXX"
   ]
  },
@@ -395,4 +395,4 @@ window.MEGA_COLONNES = [["debitmetres"], ["preleveurs"], ["qualite", "pluviometr
 window.LINKEDIN = "";
 
 /* Ajouté à la publication par optimise.py : photos disponibles en demi-taille */
-window.VARIANTES = {"appareils/beluga-av-situ":[450,900],"appareils/beluga-av":[450,900],"appareils/bulr2-situ":[450,900],"appareils/bulr2":[450,900],"appareils/debulle-situ":[450,900],"appareils/debulle":[450,900],"appareils/dtr01":[450,900],"appareils/dts01":[450,900],"appareils/easyflow-situ":[450,900],"appareils/easyflow":[450,900],"appareils/enviroflu-situ":[450,900],"appareils/enviroflu":[450,900],"appareils/flostick-situ":[450,900],"appareils/flostick":[450,900],"appareils/fluvia-situ":[450,900],"appareils/fluvia":[450,900],"appareils/kf100-situ":[500,1000],"appareils/kf100":[550,1100],"appareils/kf200-situ":[500,1000],"appareils/kf200-situ2":[500,1000],"appareils/kf210-situ":[500,1000],"appareils/kf210":[457,914],"appareils/ldi-row-situ":[450,900],"appareils/ldi-row":[450,900],"appareils/logr-situ":[450,900],"appareils/logr":[450,900],"appareils/maxx-p6-3":[595,1190],"appareils/maxx-p6-4":[536,1073],"appareils/maxx-p6":[657,1315],"appareils/oc90-situ":[450,1400],"appareils/oc90":[450,1400],"appareils/palmer-bowlus-situ":[450,1200],"appareils/palmer-bowlus":[450,900],"appareils/phoenix-schema":[820,1640],"appareils/phoenix-situ":[450,900],"appareils/phoenix":[450,900],"appareils/pluvio-meteo-situ":[450,900],"appareils/pluvio-meteo":[450,900],"appareils/pluvio-pro-situ":[450,900],"appareils/pluvio-pro":[450,900],"appareils/r812":[450,900],"appareils/radar-mate-2-situ":[450,900],"appareils/radar-mate-2":[450,900],"appareils/raven-eye/avec-niveau":[450,900],"appareils/raven-eye-schema":[451,903],"appareils/raven-eye-situ":[450,900],"appareils/raven-eye":[450,900],"appareils/sondes-bf-situ":[450,900],"appareils/sondes-bf":[450,900],"appareils/sondes-transmetteurs-situ":[450,900],"appareils/sondes-transmetteurs":[450,900],"appareils/sp5-atex":[452,904],"appareils/sp5-dk":[800,1600],"appareils/sp5c-2":[599,1198],"appareils/sp5c-3":[757,1515],"appareils/sp5c":[684,1369],"appareils/torpee-mag-situ":[750,1500],"appareils/torpee-mag":[1000,2000],"appareils/tp5-c-3":[800,1600],"appareils/tp5-p-2":[535,1070],"appareils/tp5-p-3":[752,1504],"appareils/tp5-p":[792,1584],"appareils/tp5-w-2":[725,1450],"appareils/tp5-w-3":[601,1202],"appareils/tp5-w":[528,1057],"appareils/venturi-amv-situ":[450,900],"appareils/venturi-amv":[450,900],"application/pc-accueil":[640,1280],"application/pc-bilan":[640,1280],"application/pc-hydro":[640,1280],"terrain/beluga-av-collecteur":[750,1500],"terrain/beluga-av-eau-brute":[750,1500],"terrain/beluga-av-rejet":[766,1532],"terrain/beluga-av-source":[450,900],"terrain/phoenix-canal":[750,1500],"terrain/phoenix-fleuve":[600,1200],"terrain/phoenix-ouvrage":[750,1500],"terrain/phoenix-pont":[750,1500],"terrain/phoenix-riviere":[666,1333],"terrain/raven-eye-collecteur":[720,1440],"terrain/raven-eye-diagnostic":[663,1326],"terrain/raven-eye-do":[586,1172],"terrain/raven-eye-process":[800,1600],"terrain/raven-eye-reseau-1":[750,1500],"terrain/raven-eye-reseau-2":[550,1101],"terrain/raven-eye-reseau-3":[550,1100],"terrain/raven-eye-sofrel":[562,1125],"terrain/raven-eye-step-2":[597,1194],"terrain/torpee-mag-chambre":[750,1500],"terrain/torpee-mag-eau-brute":[800,1600],"terrain/torpee-mag-pompage":[562,1125],"terrain/torpee-mag-reservoir-1":[600,1200],"terrain/torpee-mag-sectorisation":[562,1125]};
+window.VARIANTES = {"appareils/beluga-av-situ":[450,900],"appareils/beluga-av":[450,900],"appareils/bulr2-situ":[450,900],"appareils/bulr2":[450,900],"appareils/debulle-situ":[450,900],"appareils/debulle":[450,900],"appareils/dtr01":[450,900],"appareils/dts01":[450,900],"appareils/easyflow-situ":[450,900],"appareils/easyflow":[450,900],"appareils/enviroflu-situ":[450,900],"appareils/enviroflu":[450,900],"appareils/flostick-situ":[450,900],"appareils/flostick":[450,900],"appareils/fluvia-situ":[450,900],"appareils/fluvia":[450,900],"appareils/kf100-situ":[500,1000],"appareils/kf100":[550,1100],"appareils/kf200-situ":[500,1000],"appareils/kf200-situ2":[500,1000],"appareils/kf210-situ":[500,1000],"appareils/kf210":[457,914],"appareils/ldi-row-situ":[450,900],"appareils/ldi-row":[450,900],"appareils/logr-situ":[450,900],"appareils/logr":[450,900],"appareils/maxx-p6-3":[595,1190],"appareils/maxx-p6-4":[536,1073],"appareils/maxx-p6":[657,1315],"appareils/oc90-situ":[450,1400],"appareils/oc90":[450,1400],"appareils/palmer-bowlus-situ":[450,1200],"appareils/palmer-bowlus":[450,900],"appareils/phoenix-schema":[820,1640],"appareils/phoenix-situ":[450,900],"appareils/phoenix":[450,900],"appareils/pluvio-meteo-situ":[450,900],"appareils/pluvio-meteo":[450,900],"appareils/pluvio-pro-situ":[450,900],"appareils/pluvio-pro":[450,900],"appareils/r812":[450,900],"appareils/radar-mate-2-situ":[450,900],"appareils/radar-mate-2":[450,900],"appareils/raven-eye/avec-niveau":[450,900],"appareils/raven-eye-schema":[451,903],"appareils/raven-eye-situ":[450,900],"appareils/raven-eye":[450,900],"appareils/sondes-bf-situ":[450,900],"appareils/sondes-bf":[450,900],"appareils/sondes-transmetteurs-situ":[450,900],"appareils/sondes-transmetteurs":[450,900],"appareils/sp5-atex":[452,904],"appareils/sp5-dk":[800,1600],"appareils/sp5c-2":[599,1198],"appareils/sp5c-3":[757,1515],"appareils/sp5c":[684,1369],"appareils/sp5b":[483,966],"appareils/torpee-mag-situ":[750,1500],"appareils/torpee-mag":[1000,2000],"appareils/tp5-c-3":[800,1600],"appareils/tp5-p-2":[535,1070],"appareils/tp5-p-3":[752,1504],"appareils/tp5-p":[792,1584],"appareils/tp5-w-2":[725,1450],"appareils/tp5-w-3":[601,1202],"appareils/tp5-w":[528,1057],"appareils/venturi-amv-situ":[450,900],"appareils/venturi-amv":[450,900],"application/pc-accueil":[640,1280],"application/pc-bilan":[640,1280],"application/pc-hydro":[640,1280],"terrain/beluga-av-collecteur":[750,1500],"terrain/beluga-av-eau-brute":[750,1500],"terrain/beluga-av-rejet":[766,1532],"terrain/beluga-av-source":[450,900],"terrain/phoenix-canal":[750,1500],"terrain/phoenix-fleuve":[600,1200],"terrain/phoenix-ouvrage":[750,1500],"terrain/phoenix-pont":[750,1500],"terrain/phoenix-riviere":[666,1333],"terrain/raven-eye-collecteur":[720,1440],"terrain/raven-eye-diagnostic":[663,1326],"terrain/raven-eye-do":[586,1172],"terrain/raven-eye-process":[800,1600],"terrain/raven-eye-reseau-1":[750,1500],"terrain/raven-eye-reseau-2":[550,1101],"terrain/raven-eye-reseau-3":[550,1100],"terrain/raven-eye-sofrel":[562,1125],"terrain/raven-eye-step-2":[597,1194],"terrain/torpee-mag-chambre":[750,1500],"terrain/torpee-mag-eau-brute":[800,1600],"terrain/torpee-mag-pompage":[562,1125],"terrain/torpee-mag-reservoir-1":[600,1200],"terrain/torpee-mag-sectorisation":[562,1125]};
