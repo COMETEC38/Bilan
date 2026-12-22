@@ -50,10 +50,10 @@ window.FAMILLES = [
         ["SP5 B", "Préleveur fixe réfrigéré péristaltique", "appareils/sp5b.html"],
         ["TP5 W", "Préleveur mural monoflacon", "appareils/tp5-w.html"] ] },
       { nom: "Portables", items: [
-        ["MicroMAXX", "Pompe de prélèvement"],
         ["P6", "Préleveur portable compact", "appareils/maxx-p6.html"],
         ["TP5 P", "Préleveur portable réfrigéré", "appareils/tp5-p.html"],
-        ["TP5 C", "Préleveur portable réfrigéré péristaltique", "appareils/tp5-c.html"] ] }
+        ["TP5 C", "Préleveur portable réfrigéré péristaltique", "appareils/tp5-c.html"],
+        ["MicroMAXX", "Pompe de prélèvement"] ] }
     ]
   },
   {
