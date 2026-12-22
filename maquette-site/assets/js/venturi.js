@@ -31,10 +31,10 @@
   function compo(x, c) {
     var n = k(x);
     if (c === "long") return x.n === "AMV 6" ? "AMV 6 monobloc : approche, canal de mesure et Venturi en un seul élément"
-      : x.n === "AMV 15" ? "Canal d’approche A 15 + MV 15 (Venturi avec canal de mesure intégré)"
-      : "Canal d’approche A " + n + " + canal de mesure M " + n + " + Venturi V " + n + ", boulonnés";
-    if (c === "court") return x.n === "AMV 15" ? "MV 15 : Venturi avec canal de mesure, puits et échelle intégrés"
-      : "Canal de mesure M " + n + " (puits et échelle graduée) + Venturi V " + n;
+      : x.n === "AMV 15" ? "MV 15 (Venturi prolongé par son canal de mesure, avec puits et échelle graduée) + canal d’approche A 15"
+      : "Venturi V " + n + " + approche complète de " + m(10 * x.B) + " en deux tronçons boulonnés : canal d’approche A " + n + " et canal de mesure M " + n + ", équipé du puits de mesure et de l’échelle graduée";
+    if (c === "court") return x.n === "AMV 15" ? "MV 15 : Venturi prolongé en amont par son canal de mesure, un tronçon d’approche équipé du puits de mesure et de l’échelle graduée"
+      : "Venturi V " + n + " + canal de mesure M " + n + " : un tronçon d’approche de " + m(x.m) + " (5 B), équipé du puits de mesure et de l’échelle graduée";
     return x.n === "AMV 3000" ? "Entrée de contraction VP 3000 : col et décharge à réaliser en béton" : "Venturi V " + n + " (la contraction)";
   }
   function devisCfg(x, c) {
