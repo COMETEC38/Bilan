@@ -102,23 +102,53 @@
     }
     if (x.n === "AMV 6" || x.n === "AMV 15") notes.push("Géométrie issue de la norme ISO 4359, avec une largeur de col inférieure aux 100 mm qu’elle impose.");
 
-    var pc = function (q) { return Math.max(0, Math.min(100, q / x.qmax * 100)); };
-    var marque = function (q, t, cl) { if ((cl === "min" && pc(q) < 12) || (cl === "max" && pc(q) < 28)) cl += " g"; return '<span class="cfg-m ' + cl + '" style="left:' + pc(q).toFixed(1) + '%"><i></i><b>' + t + '</b></span>'; };
-    var barre = '<div class="cfg-barre"><span class="pl-barre"><i class="z0" style="width:' + Math.max(pc(x.qmin), .6).toFixed(2) + '%"></i><i class="z1" style="width:' + (pc(x.qnom) - pc(x.qmin)).toFixed(2) + '%"></i><i class="z2" style="width:' + (100 - pc(x.qnom)).toFixed(2) + '%"></i></span>' +
-      marque(qmax, "Votre Qmax", "max") + (qmin != null && qmin <= qmax ? marque(qmin, "Votre Qmin", "min") : "") +
-      '<span class="cfg-ech"><span>0 m³/h</span><span>' + x.t[2] + ' m³/h</span></span></div>';
+    /* Frise de 0 à Qmax : zones de précision (hors échelle), valeurs aux bornes, débits du client */
+    var Z = [26, 44, 30];
+    var pos = function (q) {
+      if (q <= x.qmin) return q / x.qmin * Z[0];
+      if (q <= x.qnom) return Z[0] + (q - x.qmin) / (x.qnom - x.qmin) * Z[1];
+      return Math.min(100, Z[0] + Z[1] + (q - x.qnom) / (x.qmax - x.qnom) * Z[2]);
+    };
+    var borne = function (p, nom, val, cl) { return '<span class="fr-b ' + cl + '" style="left:' + p + '%"><small>' + nom + '</small>' + val + '</span>'; };
+    var client = function (q, t, cl) {
+      var p = pos(q); if (p < 14) cl += " g"; else if (p > 86) cl += " d";
+      return '<span class="fr-c ' + cl + '" style="left:' + p.toFixed(1) + '%"><b>' + t + ' ' + nb(q) + '</b><i></i></span>';
+    };
+    var barre = '<div class="frise">' +
+      '<div class="fr-clients">' + (qmin != null && qmin <= qmax ? client(qmin, "Votre Qmin", "min") : "") + client(Math.min(qmax, x.qmax), "Votre Qmax", "max") + '</div>' +
+      '<div class="fr-bornes">' + borne(0, "&nbsp;", "0", "g") + borne(Z[0], "Qmin", x.t[0], "") + borne(Z[0] + Z[1], "Qnom", x.t[1], "") + borne(100, "Qmax", x.t[2], "d") + '</div>' +
+      '<div class="fr-barre"><i class="z0" style="width:' + Z[0] + '%"></i><i class="z1" style="width:' + Z[1] + '%"></i><i class="z2" style="width:' + Z[2] + '%"></i></div>' +
+      '<div class="fr-prec"><span style="width:' + Z[0] + '%">3 à 1 %</span><span style="width:' + Z[1] + '%">1 %</span><span style="width:' + Z[2] + '%">1,2 %</span></div>' +
+      '<p class="fr-note">Débits en m³/h · précision du canal par zone, frise hors échelle</p></div>';
 
     res.innerHTML = '<div class="cfg-carte"><p class="cfg-sur">Référence à commander</p><p class="cfg-ref">' + x.n + '-' + NOM[c] + '</p>' +
-      '<p class="cfg-compo">' + compo(x, c) + '</p>' + barre +
-      '<dl class="cfg-dl"><div><dt>Qmin</dt><dd>' + x.t[0] + ' m³/h</dd></div><div><dt>Qnom</dt><dd>' + x.t[1] + ' m³/h</dd></div><div><dt>Qmax</dt><dd>' + x.t[2] + ' m³/h</dd></div><div><dt>Largeur B</dt><dd>' + x.B + ' mm</dd></div></dl>' +
+      '<p class="cfg-compo">' + compo(x, c) + '. Largeur du canal B : ' + x.B + ' mm.</p>' + barre +
       '<p class="cfg-app">' + approche(x, c) + '</p>' +
       (notes.length ? '<ul class="cfg-notes">' + notes.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" : "") +
-      '<div class="cfg-actions"><button type="button" class="btn btn-rouge" data-cfg-devis="' + x.n + '" data-cfg-config="' + devisCfg(x, c) + '">Ajouter au devis</button><a class="btn btn-trait" href="#caracteristiques">Voir les dimensions</a></div>' +
+      '<div class="cfg-actions"><button type="button" class="btn btn-rouge" data-cfg-devis="' + x.n + '" data-cfg-config="' + devisCfg(x, c) + '">Ajouter au devis</button><a class="btn btn-trait" href="#enc-' + x.n.toLowerCase().replace(" ", "-") + '" data-cfg-dim>Voir les dimensions</a></div>' +
       '<p class="cfg-retour" aria-live="polite"></p></div>';
     brancher();
   }
 
+  function allerA(cible) {
+    var entete = document.querySelector(".entete"), onglets = document.querySelector(".sous-nav-fiche");
+    var haut = (entete ? entete.getBoundingClientRect().height : 0) + (onglets && getComputedStyle(onglets).position === "sticky" ? onglets.getBoundingClientRect().height : 0) + 14;
+    var table = cible.closest("table"), y = window.pageYOffset;
+    var tTop = table.getBoundingClientRect().top + y, rB = cible.getBoundingClientRect().bottom + y, rT = cible.getBoundingClientRect().top + y;
+    var dest = tTop - haut;
+    if (rB - dest > window.innerHeight - 24) dest = rT - haut - 70;
+    window.scrollTo({ top: Math.max(0, dest), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    document.querySelectorAll(".vt-cible").forEach(function (e) { e.classList.remove("vt-cible"); });
+    cible.classList.add("vt-cible");
+    setTimeout(function () { cible.classList.remove("vt-cible"); }, 2600);
+  }
   function brancher() {
+    var d = res.querySelector("[data-cfg-dim]");
+    if (d) d.addEventListener("click", function (e) {
+      var cible = document.getElementById(d.getAttribute("href").slice(1));
+      if (!cible) return;
+      e.preventDefault(); allerA(cible);
+    });
     var b = res.querySelector("[data-cfg-devis]");
     if (!b) return;
     b.addEventListener("click", function () {
