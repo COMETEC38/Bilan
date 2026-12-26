@@ -2439,4 +2439,9 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .ul-r2{stroke:var(--ardoise);stroke-width:.6;stroke-opacity:.45;fill:none}
 .ul-t{font-family:var(--f);font-size:12px;font-weight:600;fill:var(--abysse)}
 @media (max-width:640px){.ul-dims{grid-template-columns:1fr}.tableau.comparatif-kf td[colspan]{grid-column:1/-1}}
+.r6-dims{grid-template-columns:1.05fr 1fr 1fr}
+.r6-dims .ul-dim{display:flex;flex-direction:column;justify-content:space-between}
+.r6-dims .ul-dim svg{max-width:240px;margin:auto}
+.r6-dims .ul-dim img{display:block;width:100%;height:auto;margin:auto}
+@media (max-width:760px){.r6-dims{grid-template-columns:1fr}}
 /* fin ULS */
