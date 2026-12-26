@@ -64,7 +64,6 @@ window.FAMILLES = [
         ["Sondes et transmetteurs", "pH, oxygène dissous, redox, température, conductivité, MES, turbidité, chlore", "appareils/sondes-transmetteurs.html"] ] },
       { nom: "Boues et MES", items: [
         ["DTR01", "Détecteur de niveau de boue", "appareils/dtr01.html"],
-        ["DTR02", "Détecteur de niveau de boue"],
         ["R812", "MESmètre portable", "appareils/r812.html"] ] }
     ]
   },
@@ -110,7 +109,7 @@ window.MENU_PRECISION = {
   "FLUVIA": "courantomètre", "FloStick": "courantomètre", "RADAR-MATE 2": "radar de vitesse", "EASYFLOW": "dilution au sel",
   "SP5 DK": "conduite en charge", "SP5 ATEX": "réfrigéré, ATEX", "ECCOMAXX SP5 C": "réfrigéré", "SP5 B": "réfrigéré, péristaltique", "TP5 W": "mural, monoflacon",
   "MicroMAXX": "manuel", "P6": "compact", "TP5 P": "réfrigéré, à vide", "TP5 C": "réfrigéré, péristaltique",
-  "DTR01": "voile de boue", "DTR02": "voile de boue", "R812": "MES portable",
+  "DTR01": "voile de boue", "R812": "MES portable",
   "ULS02": "ultrasons 4-20 mA", "ULS06": "ultrasons 4-20 mA", "R60": "radar", "DTS01": "surverse",
   "LDI ROW": "sans contact", "EnviroFlu": "HAP dissous", "SOLINST 122": "interface"
 };
@@ -125,7 +124,7 @@ window.TERRAINS = [
   { id: "step", nom: "Station d’épuration", court: "Station",
     photo: "photo-1622322977767-2c71d1787205",
     texte: "Comptage en entrée et en sortie, bilans 24 h asservis au débit, voile de boue et paramètres de traitement.",
-    appareils: ["DEBULLE", "OC90", "Canal Venturi AMV", "SP5 B", "DTR02", "Sondes et transmetteurs"] },
+    appareils: ["DEBULLE", "OC90", "Canal Venturi AMV", "SP5 B", "DTR01", "Sondes et transmetteurs"] },
   { id: "rivieres", nom: "Rivières et milieu naturel", court: "Rivières",
     photo: "photo-1543503484-ba590cb1f903",
     texte: "Jaugeage, hauteur d’eau et débit en cours d’eau, pluie sur le bassin versant. Des appareils portables pour les campagnes, fixes pour les stations.",
@@ -316,8 +315,7 @@ window.PRINCIPES = {
   "appareils": [
    "Sondes et transmetteurs",
    "R812",
-   "DTR01",
-   "DTR02"
+   "DTR01"
   ]
  },
  "chlore": {
