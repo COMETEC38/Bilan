@@ -752,6 +752,7 @@
       $$("input[type=checkbox]:checked, input[type=radio]:checked", composeur).forEach(function (c) {
         if (c.closest(".financement")) return; /* le financement est choisi une fois pour toute la demande */
         var sous = c.closest(".sous-coches");
+        if (c.hasAttribute("data-premier")) { details.unshift(c.value); return; } /* modèle en tête de la ligne de devis */
         if (!sous) {
           var liee = c.getAttribute("data-sous") && doc.getElementById(c.getAttribute("data-sous"));
           if (!(liee && $("input:checked", liee))) details.push(c.value);

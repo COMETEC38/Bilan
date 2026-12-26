@@ -2417,3 +2417,26 @@ body.page-fiche{font-size:16px;line-height:1.55}
 /* Photo montrée en entier, sans recadrage */
 .fiche-tete .galerie.nommee .galerie-scene img.entiere{padding:0 14px 34px}
 /* Pluviomètre fin */
+
+/* ULS02 / ULS06 */
+.sch .ul-n{transform:translateY(44px)}
+.anim .ul-n{animation:ul-niveau 9s ease-in-out infinite}
+.sch .ul-e,.sch .ul-r{opacity:0}
+.anim .ul-e{animation:ul-emis 1.8s linear infinite}
+.anim .ul-r{animation:ul-echo 1.8s linear infinite}
+@keyframes ul-niveau{0%,8%,100%{transform:translateY(94px)}48%,60%{transform:translateY(0)}}
+@keyframes ul-emis{0%{transform:translateY(0) scale(.8);opacity:0}10%{opacity:.85}100%{transform:translateY(112px) scale(1.7);opacity:.35}}
+@keyframes ul-echo{0%{transform:translateY(0) scale(1.4);opacity:0}15%{opacity:.9}100%{transform:translateY(-62px) scale(.9);opacity:0}}
+.ul-dims{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ul-dim{margin:0;padding:18px;background:var(--blanc);border:1px solid var(--trait);border-radius:10px;text-align:center}
+.ul-dim svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.ul-dim figcaption{margin-top:6px;font-size:13.5px;color:var(--encre-2)}
+.ul-corps{fill:#37474A;stroke:#5F7073;stroke-width:.8}
+.ul-l{stroke:#728286;stroke-width:.7;fill:none}
+.ul-pe{fill:#F3F6F6;stroke:var(--ardoise);stroke-width:1}
+.ul-lp{stroke:var(--ardoise);stroke-width:.8;fill:none}
+.ul-cote{stroke:var(--ardoise);stroke-width:1;fill:none}
+.ul-r2{stroke:var(--ardoise);stroke-width:.6;stroke-opacity:.45;fill:none}
+.ul-t{font-family:var(--f);font-size:12px;font-weight:600;fill:var(--abysse)}
+@media (max-width:640px){.ul-dims{grid-template-columns:1fr}.tableau.comparatif-kf td[colspan]{grid-column:1/-1}}
+/* fin ULS */
