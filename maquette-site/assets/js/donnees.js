@@ -79,13 +79,12 @@ window.FAMILLES = [
     ]
   },
   {
-    id: "hydrocarbures", nom: "Hydrocarbures", desc: "Détection sans contact, HAP dissous et contrôle manuel d’interface.",
+    id: "hydrocarbures", nom: "Hydrocarbures", desc: "Détection sans contact et mesure des HAP dissous.",
     photo: "photo-1767274714714-dda4c25c6376",
     groupes: [
       { nom: "Hydrocarbures", items: [
         ["LDI ROW", "Détecteur d’hydrocarbures sans contact", "appareils/ldi-row.html"],
-        ["EnviroFlu", "Sonde HAP dissous", "appareils/enviroflu.html"],
-        ["SOLINST 122", "Détecteur manuel d’interface"] ] }
+        ["EnviroFlu", "Sonde HAP dissous", "appareils/enviroflu.html"] ] }
     ]
   },
   {
@@ -110,7 +109,7 @@ window.MENU_PRECISION = {
   "MicroMAXX": "manuel", "P6": "compact", "TP5 P": "réfrigéré, à vide", "TP5 C": "réfrigéré, péristaltique",
   "DTR01": "voile de boue", "R812": "MES portable",
   "ULS02 / ULS06": "ultrasons", "R60": "radar", "DTS01": "surverse",
-  "LDI ROW": "sans contact", "EnviroFlu": "HAP dissous", "SOLINST 122": "interface"
+  "LDI ROW": "sans contact", "EnviroFlu": "HAP dissous"
 };
 
 /* Mots reconnus par la recherche du site en plus du nom et du type (anciens appareils, termes des clients) */
@@ -377,13 +376,6 @@ window.PRINCIPES = {
   "famille": "hydrocarbures",
   "appareils": [
    "EnviroFlu"
-  ]
- },
- "interface": {
-  "nom": "Interface hydrocarbure / eau",
-  "famille": "hydrocarbures",
-  "appareils": [
-   "SOLINST 122"
   ]
  },
  "auget": {
