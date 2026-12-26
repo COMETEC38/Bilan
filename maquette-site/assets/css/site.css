@@ -2391,3 +2391,10 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .anim .dt-mr{animation:dt-vire 10s infinite}
 @keyframes dt-vire{0%,46%{fill:#fff}48%,79%{fill:var(--rouge)}81%,to{fill:#fff}}
 @keyframes dt-file{to{stroke-dashoffset:-7}}
+
+/* R812 : même mécanique que le DTR01 ; la valeur affichée monte dans le voile de boue. */
+.sch .r8-lcd{font:650 6px var(--f);fill:#3B3524}.sch .r8-t{fill:#F1EFE9;stroke:#33528C;stroke-width:.6}.sch .r8-tt{font:700 2.6px var(--f);fill:#26262A;text-anchor:middle}
+.sch .r8-barre{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.86)}
+.anim .r8-barre{animation:r8-barre 10s infinite}
+@keyframes r8-barre{0%,36%{transform:scaleX(.07)}46%,80%{transform:scaleX(.86)}88%,to{transform:scaleX(.07)}}
+/* R812 fin */
