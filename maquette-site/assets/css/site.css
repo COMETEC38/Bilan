@@ -2443,5 +2443,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .r6-dims .ul-dim{display:flex;flex-direction:column;justify-content:space-between}
 .r6-dims .ul-dim svg{max-width:240px;margin:auto}
 .r6-dims .ul-dim img{display:block;width:100%;height:auto;margin:auto}
+.r6-note{margin:16px 0 0;font-size:14px;color:var(--encre-2)}
+.usages-fiche.volets li li a{color:var(--ardoise);font-weight:600}
 @media (max-width:760px){.r6-dims{grid-template-columns:1fr}}
 /* fin ULS */
