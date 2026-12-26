@@ -1005,6 +1005,17 @@
     });
   });
 
+  /* LDI ROW : sensibilité de la détection (exemple de signal, seuil déplacé) */
+  $$(".row-sens").forEach(function (bloc) {
+    $$("[data-niv]", bloc).forEach(function (b) {
+      b.addEventListener("click", function () {
+        bloc.setAttribute("data-niveau", b.getAttribute("data-niv"));
+        $$("[data-niv]", bloc).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        $(".rs-retour", bloc).textContent = b.getAttribute("data-texte");
+      });
+    });
+  });
+
   /* ---------- Fiche RAVEN-EYE : section mouillée et débit ---------- */
   var outil = $("#outil-section");
   if (outil) {

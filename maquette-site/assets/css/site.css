@@ -2502,3 +2502,31 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @keyframes r-monte{to{stroke-dashoffset:-8}}
 @keyframes r-courbe{0%{stroke-dashoffset:100}30%{stroke-dashoffset:84}37%{stroke-dashoffset:52}60%{stroke-dashoffset:42}69%{stroke-dashoffset:9}80%,100%{stroke-dashoffset:0}}
 @keyframes r-actif{0%,35%{opacity:0}37%,63%{opacity:1}65%,100%{opacity:0}}
+
+/* LDI ROW : valeur continue et sensibilité réglable */
+.row-sens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(22px,3vw,40px);align-items:center;background:var(--abysse);color:#fff;border-radius:14px;padding:clamp(22px,3vw,38px)}
+.row-sens h2{font-size:clamp(1.55rem,2.3vw,2rem);font-weight:340;font-stretch:86%;letter-spacing:-.015em;line-height:1.12;color:#fff}
+.row-sens .rs-texte p{margin-top:13px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.8)}
+.row-sens .rs-texte b{color:#fff;font-weight:600}
+.row-sens .rs-texte .rs-mes{margin-top:18px;padding-left:14px;border-left:2px solid var(--rouge)}
+.rs-visuel{min-width:0;background:var(--abysse-2);border-radius:10px;padding:16px 16px 15px}
+.rs-visuel svg{display:block;width:100%;height:auto;overflow:visible}
+.rs-visuel text{font-family:inherit;font-size:11.5px;fill:rgba(255,255,255,.72)}
+.rs-cadre{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.2}
+.rs-courbe{fill:none;stroke:var(--eau);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.rs-seuil{transform:translateY(106px);transition:transform .5s var(--doux)}
+.rs-seuil path{stroke:#FF6A70;stroke-width:1.6;stroke-dasharray:6 4}
+.rs-visuel .rs-seuil text{fill:#FF8A8F;font-weight:600}
+.row-sens[data-niveau="1"] .rs-seuil{transform:translateY(153px)}.row-sens[data-niveau="3"] .rs-seuil{transform:translateY(57px)}
+.rs-pic circle{fill:rgba(255,255,255,.4);transition:fill .3s}.rs-pic .halo{fill:transparent}
+.row-sens[data-niveau="1"] .rs-pic circle,.row-sens[data-niveau="2"] :is(.p2,.p3) circle,.row-sens .p3 circle{fill:#FF4B53}
+.row-sens[data-niveau="1"] .rs-pic .halo,.row-sens[data-niveau="2"] :is(.p2,.p3) .halo,.row-sens .p3 .halo{fill:rgba(255,75,83,.25)}
+.rs-choix{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px}
+.rs-choix span{font-size:12.5px;color:rgba(255,255,255,.72);margin-right:3px}
+.rs-choix button{min-height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:560;cursor:pointer;transition:background .25s,color .25s}
+.rs-choix button:hover{border-color:#fff}.rs-choix button[aria-pressed=true]{background:#fff;color:var(--abysse);border-color:#fff}
+.rs-choix button:focus-visible{outline:2px solid var(--eau);outline-offset:2px}
+.rs-retour{margin-top:10px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.86);min-height:1.45em}
+@media (max-width:1180px){.row-sens{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.rs-visuel{padding:14px 12px}.rs-visuel text{font-size:13px}.rs-choix span{flex:0 0 100%}.rs-choix button{min-height:38px;flex:1 1 auto;padding:0 9px}.rs-retour{min-height:2.9em}}
+@media (prefers-reduced-motion:reduce){.rs-seuil,.rs-pic circle{transition:none}}
