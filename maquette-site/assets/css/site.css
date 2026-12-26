@@ -2447,3 +2447,14 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .usages-fiche.volets li li a{color:var(--ardoise);font-weight:600}
 @media (max-width:760px){.r6-dims{grid-template-columns:1fr}}
 /* fin ULS */
+
+/* Sondes lumineuses BF : tableau des quatre modèles */
+.page-fiche .tableau.bf-modeles tbody th{width:20%}.page-fiche .tableau.bf-modeles td{width:20%}
+.page-fiche .tableau.bf-longueurs tbody th{width:22%}
+@media (max-width:640px){
+  .bf-modeles thead{display:none}.bf-modeles,.bf-modeles tbody{display:block}
+  .bf-modeles tr{display:grid;grid-template-columns:1fr 1fr}
+  .page-fiche .tableau.bf-modeles tbody th{grid-column:1/-1;width:auto;border-bottom:0}.page-fiche .tableau.bf-modeles td{width:auto}
+  .bf-modeles td::before{content:attr(data-m);display:block;font-size:12px;font-weight:600;color:var(--ardoise)}
+  .page-fiche .tableau.bf-longueurs th,.page-fiche .tableau.bf-longueurs td{padding:8px 7px;font-size:13px}
+}

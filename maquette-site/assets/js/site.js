@@ -744,6 +744,18 @@
     $$("[data-qte]", composeur).forEach(function (b) {
       b.addEventListener("click", function () { qte.value = Math.max(1, (parseInt(qte.value, 10) || 1) + (+b.getAttribute("data-qte"))); });
     });
+    /* Options retirées selon le modèle coché (ex. sondes BFM : pas de 30, 400 ni 500 m) */
+    if ($("option[data-sauf]", composeur)) {
+      var filtrer = function () {
+        var r = $("input[data-choix]:checked", composeur), m = r ? r.getAttribute("data-choix") : "";
+        $$("option[data-sauf]", composeur).forEach(function (o) {
+          var non = !!m && o.getAttribute("data-sauf") === m;
+          o.disabled = o.hidden = non;
+          if (non && o.selected) o.parentNode.selectedIndex = $$("option", o.parentNode).findIndex(function (x) { return x.getAttribute("data-sauf") !== m; });
+        });
+      };
+      composeur.addEventListener("change", filtrer); filtrer();
+    }
     composeur.addEventListener("submit", function (e) {
       e.preventDefault();
       var vide = $$("select", composeur).filter(function (s) { return !s.value; })[0];
