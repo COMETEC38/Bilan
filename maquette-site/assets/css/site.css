@@ -1741,6 +1741,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .versions.trois .version{padding:11px 11px 12px}
 .versions.trois .version>b{font-size:14.5px;white-space:nowrap}
 @media (min-width:521px) and (max-width:1180px){.versions.trois .version{padding:11px 9px 12px}.versions.trois .version>b{font-size:13.5px;letter-spacing:-.015em}}
+@media (min-width:521px){.versions.deux .versions-grille{gap:0 1px}.versions.deux .version{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;row-gap:3px}}
 /* Nom du modèle dans le coin de la photo : la photo s'arrête au-dessus */
 .galerie.nommee .galerie-scene img.detoure{padding:4% 4% 46px}
 .galerie.nommee .galerie-scene figcaption{left:12px;bottom:10px;padding:5px 11px;background:var(--brume,#EEF3F3);color:var(--abysse);font-size:12.5px;font-weight:600}
