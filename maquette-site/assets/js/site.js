@@ -855,6 +855,34 @@
   if (choixDn) { for (var d = 100; d <= 2500; d += 50) choixDn.insertAdjacentHTML("beforeend", "<option>DN " + d + "</option>"); choixDn.insertAdjacentHTML("beforeend", "<option>Au-delà du DN 2500</option>"); }
 
 
+  /* ---------- Pages Applications : coupe animée du terrain, points de mesure cliquables ---------- */
+  var coupe = $("#rz-coupe");
+  if (coupe) {
+    var defile = coupe.parentNode, meteo = $$("[data-meteo]");
+    var temps = function (pluie) {
+      coupe.classList.toggle("pluie", pluie);
+      meteo.forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-meteo") === "pluie") === pluie ? "true" : "false"); });
+    };
+    var centrer = function (id, doux) {
+      var r = $(".rz-repere[data-point='" + id + "']"); if (!r || defile.scrollWidth <= defile.clientWidth) return;
+      defile.scrollTo({ left: r.offsetLeft - defile.clientWidth / 2, behavior: doux && !calme ? "smooth" : "auto" });
+    };
+    meteo.forEach(function (b) { b.addEventListener("click", function () { temps(b.getAttribute("data-meteo") === "pluie"); }); });
+    $$("[data-point]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-point");
+        $$("[data-point]").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-point") === id ? "true" : "false"); });
+        $$(".rz-panneau").forEach(function (p) { p.hidden = p.id !== "pt-" + id; p.classList.toggle("vient", !p.hidden); });
+        if (b.getAttribute("data-pluie") === "1") temps(true); else if (id === "ecp") temps(false);
+        centrer(id, true);
+        /* Les appareils du point choisi doivent se voir sans chercher : on descend juste ce qu'il faut */
+        var r = doc.getElementById("pt-" + id).getBoundingClientRect(), manque = Math.min(r.bottom, r.top + win.innerHeight * .62) + 22 - win.innerHeight;
+        if (manque > 0) win.scrollBy({ top: manque, behavior: calme ? "auto" : "smooth" });
+      });
+    });
+    centrer("do", false);
+  }
+
   /* ---------- Page Application (terrain) : filtre poste fixe / portable / sans alimentation ---------- */
   var filtresTerrain = $(".terrain-filtres");
   if (filtresTerrain) {
