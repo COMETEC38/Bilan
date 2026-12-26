@@ -115,6 +115,7 @@ window.MENU_PRECISION = {
 
 /* Mots reconnus par la recherche du site en plus du nom et du type (anciens appareils, termes des clients) */
 window.MOTS_RECHERCHE = {
+  "DTS01": "surverse déversoir trop-plein débordement mise en charge inondation présence d’eau détecteur contact autonome",
   "R60": "radar niveau 60 GHz sans contact sonde transmetteur 4-20 mA analogique RS485 Modbus RTU hauteur eau réseau assainissement poste de relevage déversoir bassin réservoir",
   "ULS02 / ULS06": "ULS 02 ULS-02 ULS 06 ULS-06 ultrason ultrasonique 4-20 mA analogique 2 fils hauteur",
   "Pluviomètre METEO": "météo météorologique WMO OMM réchauffeur chauffant neige pluie précipitations",
