@@ -75,7 +75,7 @@ window.FAMILLES = [
         ["ULS02 / ULS06", "Capteur de niveau à ultrasons", "appareils/uls02-uls06.html"],
         ["R60", "Capteur de niveau radar", "appareils/r60.html"],
         ["DTS01", "Détecteur de surverse", "appareils/dts01.html"],
-        ["Sondes lumineuses BF", "Sondes piézométriques", "appareils/sondes-lumineuses-bf.html"] ] }
+        ["Sondes piézométriques BF", "Sondes lumineuses de niveau d’eau", "appareils/sondes-lumineuses-bf.html"] ] }
     ]
   },
   {
@@ -115,7 +115,7 @@ window.MENU_PRECISION = {
 /* Mots reconnus par la recherche du site en plus du nom et du type (anciens appareils, termes des clients) */
 window.MOTS_RECHERCHE = {
   "LDI ROW": "O-2311A O-2311S O-4501S O-4500S O-2301E O-4501E O-4500E ROW hydrocarbure huile pétrole gazole fioul kérosène BTEX pollution déversement film surface fluorescence UV ATEX inox",
-  "Sondes lumineuses BF": "BFK BFK-FF BFM WMS-02 WMS sonde piézométrique lumineuse sonore ruban nappe puits forage piézomètre température fond",
+  "Sondes piézométriques BF": "BFK BFK-FF BFM WMS-02 WMS piézo sonde lumineuse piézométrique sonore ruban nappe puits forage piézomètre température fond",
   "DTS01": "surverse déversoir trop-plein débordement mise en charge inondation présence d’eau détecteur contact autonome",
   "R60": "radar niveau 60 GHz sans contact sonde transmetteur 4-20 mA analogique RS485 Modbus RTU hauteur eau réseau assainissement poste de relevage déversoir bassin réservoir",
   "ULS02 / ULS06": "ULS 02 ULS-02 ULS 06 ULS-06 ultrason ultrasonique 4-20 mA analogique 2 fils hauteur",
@@ -143,7 +143,7 @@ window.TERRAINS = [
   { id: "souterraines", nom: "Eaux souterraines", court: "Nappes",
     photo: "photo-1786327319386-762e16cf32f1",
     texte: "Suivi du niveau des nappes et de leur qualité, en poste fixe ou en campagne de relevés.",
-    appareils: ["Sondes lumineuses BF", "Sondes et transmetteurs", "MicroMAXX"] },
+    appareils: ["Sondes piézométriques BF", "Sondes et transmetteurs", "MicroMAXX"] },
   { id: "eau-potable", nom: "Eau potable", court: "Eau potable",
     photo: "photo-1495647688236-ed6ef40cb28b",
     texte: "Comptage sur les conduites en charge, du DN 100 au DN 2500, posé sans coupure d’eau.",
@@ -192,7 +192,7 @@ window.VISUELS = {
   "ECCOMAXX SP5 C": ["sp5c", 0], "TP5 W": ["tp5-w", 0], "P6": ["maxx-p6", 0], "TP5 P": ["tp5-p", 0], "TP5 C": ["tp5-c", 0], "MicroMAXX": ["micromaxx", 0],
   "SP5 DK": ["sp5-dk", 0], "SP5 ATEX": ["sp5-atex", 0], "SP5 B": ["sp5b", 0],
   "Sondes et transmetteurs": ["sondes-transmetteurs", 1], "R812": ["r812", 0], "DTR01": ["dtr01", 0],
-  "ULS02 / ULS06": ["uls", 0], "R60": ["r60", 0], "DTS01": ["dts01-boitier", 0], "Sondes lumineuses BF": ["sondes-bf", 0],
+  "ULS02 / ULS06": ["uls", 0], "R60": ["r60", 0], "DTS01": ["dts01-boitier", 0], "Sondes piézométriques BF": ["sondes-bf", 0],
   "LDI ROW": ["ldi-row", 0], "EnviroFlu": ["enviroflu", 0],
   "Pluviomètre PRO": ["pluvio-pro", 1], "Pluviomètre METEO": ["pluvio-meteo", 1]
 };
@@ -361,7 +361,7 @@ window.PRINCIPES = {
   "nom": "Piézométrie",
   "famille": "niveau",
   "appareils": [
-   "Sondes lumineuses BF"
+   "Sondes piézométriques BF"
   ]
  },
  "film": {
