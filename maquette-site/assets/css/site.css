@@ -2414,4 +2414,6 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @keyframes pl-jet{0%,74%{opacity:0;stroke-dashoffset:0}76%{opacity:1}80%{opacity:1}84%,to{opacity:0;stroke-dashoffset:-14}}
 @keyframes pl-contact{0%,72%{opacity:.25}74%,81%{opacity:1}86%,to{opacity:.25}}
 @keyframes pl-imp{to{transform:translateX(60px)}}
+/* Photo montrée en entier, sans recadrage */
+.fiche-tete .galerie.nommee .galerie-scene img.entiere{padding:0 14px 34px}
 /* Pluviomètre fin */
