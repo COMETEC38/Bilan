@@ -750,6 +750,7 @@
       if (vide) { retourC.textContent = "Choisissez : " + $("label[for=" + vide.id + "]", composeur).textContent.toLowerCase() + "."; vide.focus(); return; }
       var details = $$("select", composeur).map(function (s) { return /^(Oui|Non)$/.test(s.value) ? s.name + " : " + s.value.toLowerCase() : s.value; });
       $$("input[type=checkbox]:checked, input[type=radio]:checked", composeur).forEach(function (c) {
+        if (c.closest(".financement")) return; /* le financement est choisi une fois pour toute la demande */
         var sous = c.closest(".sous-coches");
         if (!sous) {
           var liee = c.getAttribute("data-sous") && doc.getElementById(c.getAttribute("data-sous"));
