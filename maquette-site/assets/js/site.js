@@ -462,7 +462,7 @@
         '<div class="terrain-photo"><img src="' + win.PHOTO(t.photo, 1400) + '" srcset="' + win.PHOTO(t.photo, 700) + " 700w, " + win.PHOTO(t.photo, 1400) + ' 1400w" sizes="' + (i < 2 ? "100vw" : "auto, 100vw") + '" alt="" loading="' + (i < 2 ? "eager" : "lazy") + '"></div>' +
         '<div class="terrain-texte">' + (t.badge ? '<p class="terrain-badge">' + echap(t.badge) + "</p>" : "") + "<h3>" + echap(t.nom) + "</h3><p>" + echap(t.texte) + "</p><ul>" +
         t.appareils.map(function (n) { var a = parNom[n]; return '<li><a href="' + (a ? a.url : "#") + '">' + echap(n) + "</a></li>"; }).join("") +
-        '</ul>' + (t.page ? '<a class="lien" href="' + url(t.page) + '">Mesurer en ' + echap(t.nom.toLowerCase().replace("réseaux", "réseau")) + "</a> " : "") + '<a class="lien" href="' + url(CATALOGUE) + '">Tous les appareils</a></div></article>';
+        '</ul>' + (t.page ? '<a class="lien" href="' + url(t.page) + '">' + echap(t.lien) + "</a> " : "") + '<a class="lien" href="' + url(CATALOGUE) + '">Tous les appareils</a></div></article>';
     }).join("") + '<div class="piste-fin" aria-hidden="true"></div>';
     var etapes = $(".etapes-eau", parcours);
     etapes.innerHTML = win.TERRAINS.map(function (t, i) { return '<button type="button" data-i="' + i + '">' + echap(t.court) + "</button>"; }).join("") +
@@ -873,14 +873,14 @@
         var id = b.getAttribute("data-point");
         $$("[data-point]").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-point") === id ? "true" : "false"); });
         $$(".rz-panneau").forEach(function (p) { p.hidden = p.id !== "pt-" + id; p.classList.toggle("vient", !p.hidden); });
-        if (b.getAttribute("data-pluie") === "1") temps(true); else if (id === "ecp") temps(false);
+        var etat = b.getAttribute("data-pluie"); if (etat === "1") temps(true); else if (etat === "-1") temps(false);
         centrer(id, true);
         /* Les appareils du point choisi doivent se voir sans chercher : on descend juste ce qu'il faut */
         var r = doc.getElementById("pt-" + id).getBoundingClientRect(), manque = Math.min(r.bottom, r.top + win.innerHeight * .62) + 22 - win.innerHeight;
         if (manque > 0) win.scrollBy({ top: manque, behavior: calme ? "auto" : "smooth" });
       });
     });
-    centrer("do", false);
+    var depart = $(".rz-repere[aria-pressed=true]"); if (depart) centrer(depart.getAttribute("data-point"), false);
   }
 
   /* ---------- Page Application (terrain) : filtre poste fixe / portable / sans alimentation ---------- */
