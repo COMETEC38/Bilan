@@ -2398,3 +2398,20 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .anim .r8-barre{animation:r8-barre 10s infinite}
 @keyframes r8-barre{0%,36%{transform:scaleX(.07)}46%,80%{transform:scaleX(.86)}88%,to{transform:scaleX(.07)}}
 /* R812 fin */
+
+/* Pluviomètre : auget unique, il bascule à droite et revient en position */
+.sch .pl-carte{fill:#3F7C4A}.sch .pl-eau{fill:#5E9C98;transform:translateY(5px)}
+.sch .pl-goutte,.sch .pl-jet{opacity:0}.sch .pl-jet{fill:none;stroke:#5E9C98;stroke-width:3;stroke-linecap:round;stroke-dasharray:4 3}
+.sch .pl-contact,.sch .pl-recu{fill:var(--rouge);opacity:.25}
+.sch .pl-auget{transform-box:view-box;transform-origin:0 0}
+.anim .pl-auget{animation:pl-auget 4s infinite}.anim .pl-eau{animation:pl-eau 4s linear infinite}
+.anim .pl-goutte{animation:pl-goutte .8s ease-in infinite}.anim .pl-jet{animation:pl-jet 4s linear infinite}
+.anim .pl-contact{animation:pl-contact 4s linear infinite}.anim .pl-recu{animation:pl-contact 4s linear infinite}
+.anim .pl-imp{animation:pl-imp 4s linear infinite}
+@keyframes pl-auget{0%,71%{transform:rotate(0);animation-timing-function:ease-in}75%,81%{transform:rotate(30deg);animation-timing-function:ease-out}87%{transform:rotate(-1.5deg)}89%,to{transform:rotate(0)}}
+@keyframes pl-eau{0%{transform:translateY(12px)}72%{transform:translateY(-1px)}78%{transform:translateY(16px)}89%{transform:translateY(16px)}to{transform:translateY(12px)}}
+@keyframes pl-goutte{0%{transform:none;opacity:0}15%{opacity:1}80%{transform:translateY(9px);opacity:1}to{transform:translateY(10px);opacity:0}}
+@keyframes pl-jet{0%,74%{opacity:0;stroke-dashoffset:0}76%{opacity:1}80%{opacity:1}84%,to{opacity:0;stroke-dashoffset:-14}}
+@keyframes pl-contact{0%,72%{opacity:.25}74%,81%{opacity:1}86%,to{opacity:.25}}
+@keyframes pl-imp{to{transform:translateX(60px)}}
+/* Pluviomètre fin */
