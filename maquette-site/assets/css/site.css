@@ -1736,6 +1736,21 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (prefers-reduced-motion:reduce){.version .v-pompes button{transition:none}}
 .version .v-pompes{align-items:center}
 .version .v-pompes>span{font-size:12.5px;font-weight:520;color:var(--encre-2);margin-right:2px}
+/* Trois modèles côte à côte (P6) */
+.versions.trois .versions-grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+.versions.trois .version{padding:11px 11px 12px}
+.versions.trois .version>b{font-size:14.5px;white-space:nowrap}
+@media (min-width:521px) and (max-width:1180px){.versions.trois .version{padding:11px 9px 12px}.versions.trois .version>b{font-size:13.5px;letter-spacing:-.015em}}
+/* Nom du modèle dans le coin de la photo : la photo s'arrête au-dessus */
+.galerie.nommee .galerie-scene img.detoure{padding:4% 4% 46px}
+.galerie.nommee .galerie-scene figcaption{left:12px;bottom:10px;padding:5px 11px;background:var(--brume,#EEF3F3);color:var(--abysse);font-size:12.5px;font-weight:600}
+.versions.trois .v-type{font-size:12px;line-height:1.35}
+@media (min-width:521px){.versions.trois .versions-grille{gap:0 1px}.versions.trois .version{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;row-gap:3px}}
+.versions.trois .v-pompes{gap:5px;margin:7px 0 6px}
+.versions.trois .v-pompes>span{flex:0 0 100%;font-size:12px}
+.versions.trois .v-pompes button{flex:1 1 auto;min-height:28px;padding:0 8px;font-size:12px}
+.versions.trois .v-flacons,.versions.trois .v-poids{font-size:12px;line-height:1.42}
+@media (max-width:520px){.versions.trois .versions-grille{grid-template-columns:1fr}.versions.trois .v-pompes>span{flex:0 0 auto}.versions.trois .v-pompes button{flex:0 0 auto;min-height:32px;padding:0 12px;font-size:12.5px}.versions.trois .version>b{font-size:16px}.versions.trois .v-type,.versions.trois .v-flacons,.versions.trois .v-poids{font-size:13px}}
 .lien-principe{margin-top:14px;font-weight:560}
 .lien-principe a{color:var(--abysse);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .lien-principe a:hover{color:var(--rouge)}

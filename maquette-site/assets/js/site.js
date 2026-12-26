@@ -974,7 +974,8 @@
         images.forEach(function (im, k) { im.classList.toggle("vu", k === i); });
         $$(".galerie-vignettes button", gal).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
         if (legende) legende.textContent = b.getAttribute("data-legende") || "";
-        $$(".versions [data-vue]").forEach(function (x) { x.setAttribute("aria-pressed", +x.getAttribute("data-vue") === i); });
+        /* Photo commune à deux pompes (P6R) : aucune n'est cochée tant que le client n'a pas choisi */
+        $$(".versions [data-vue]").forEach(function (x) { x.setAttribute("aria-pressed", +x.getAttribute("data-vue") === i && $$('.versions [data-vue="' + i + '"]').length === 1); });
       });
     });
   });
@@ -984,6 +985,7 @@
       var vign = $$(".fiche-tete .galerie-vignettes button"), v = vign[+b.getAttribute("data-vue")];
       if (!v) return;
       v.click();
+      b.setAttribute("aria-pressed", "true");
       var gal = $(".fiche-tete .galerie");
       if (gal && gal.getBoundingClientRect().top < 0) gal.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
