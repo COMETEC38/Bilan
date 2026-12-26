@@ -2388,4 +2388,6 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @keyframes dt-hors{0%,37%{opacity:var(--o)}42%,83%{opacity:0}88%,to{opacity:var(--o)}}
 @keyframes dt-rayon{0%,38%{opacity:1}46%,80%{opacity:.35}86%,to{opacity:1}}
 @keyframes dt-lire{0%,49%{opacity:0}53%,79%{opacity:1}82%,to{opacity:0}}
+.anim .dt-mr{animation:dt-vire 10s infinite}
+@keyframes dt-vire{0%,46%{fill:#fff}48%,79%{fill:var(--rouge)}81%,to{fill:#fff}}
 @keyframes dt-file{to{stroke-dashoffset:-7}}
