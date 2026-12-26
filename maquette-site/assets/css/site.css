@@ -2362,3 +2362,30 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .fr-prec span{text-align:center;font-size:13px;font-weight:650;color:var(--ardoise)}
 .fr-note{font-size:11.5px;color:var(--encre-2);margin-top:4px}
 .vt-num tr.vt-cible th,.vt-num tr.vt-cible td{background:#FFF1D6;transition:background .3s}
+
+/* DTR01 : la sonde descend, touche la boue, l’aiguille bouge, la graduation se lit. État sans animation = boue détectée. */
+.sch .dt-sol{fill:var(--givre);fill-opacity:.7}.sch .dt-eau{fill:#A9D8E6;fill-opacity:.55}
+.sch .dt-cable{fill:none;stroke:#5F6E7C;stroke-width:2.8;stroke-linecap:round}
+.sch .dt-m{fill:#fff;stroke:#2B3638;stroke-width:.8}.sch .dt-mr{fill:var(--rouge);stroke:#2B3638;stroke-width:.8}
+.sch .dt-noir{fill:#1D2425}.sch .dt-boitier{fill:#3C4648;stroke:#1D2425;stroke-width:1}
+.sch .dt-arc{fill:none;stroke:#3F7C4A;stroke-width:2.4}
+.sch .dt-aig{stroke:#14191A;stroke-width:1.3;stroke-linecap:round;fill:none;transform-box:view-box;transform-origin:48px 74.4px;transform:rotate(48deg)}
+.sch .dt-pc{font:600 4.2px var(--f);fill:#14191A}.sch .dt-nom{font:800 7px var(--f);fill:#14191A;text-anchor:middle}
+.sch .dt-rayon{stroke:#FF2A33;stroke-width:2.2;opacity:.35}
+.sch .dt-trouble{opacity:.92}.sch .dt-lum{fill:#FF2A33;opacity:0}.sch .dt-lum-b{fill:#FF2A33;opacity:.5}
+.sch .dt-faisceau{stroke:#FF2A33;stroke-width:1.6;stroke-dasharray:4 3;fill:none;opacity:0}
+.sch .dt-e1{opacity:0}
+.anim .dt-sonde{animation:dt-sonde 10s infinite}.anim .dt-aig{animation:dt-aig 10s infinite}
+.anim .dt-trouble{animation:dt-trouble 10s infinite}.anim .dt-lum-b,.anim .dt-e2{animation:dt-dans 10s infinite}
+.anim .dt-lum-b{--o:.5}.anim .dt-e2,.anim .dt-lire{--o:1}
+.anim .dt-lum,.anim .dt-e1{animation:dt-hors 10s infinite}.anim .dt-lum{--o:.3}.anim .dt-e1{--o:1}
+.anim .dt-faisceau{animation:dt-hors 10s infinite,dt-file .7s linear infinite;--o:1}
+.anim .dt-rayon{animation:dt-rayon 10s infinite}.anim .dt-lire{animation:dt-lire 10s infinite}
+@keyframes dt-sonde{0%,6%{transform:translateY(-100px);animation-timing-function:cubic-bezier(.45,.05,.45,.95)}46%,80%{transform:none;animation-timing-function:cubic-bezier(.5,.05,.5,.95)}98%,to{transform:translateY(-100px)}}
+@keyframes dt-aig{0%,38%{transform:rotate(-50deg)}46%{transform:rotate(56deg)}49%{transform:rotate(44deg)}51%,80%{transform:rotate(48deg)}86%,to{transform:rotate(-50deg)}}
+@keyframes dt-trouble{0%,38%{opacity:0}46%,80%{opacity:.92}86%,to{opacity:0}}
+@keyframes dt-dans{0%,40%{opacity:0}46%,80%{opacity:var(--o)}85%,to{opacity:0}}
+@keyframes dt-hors{0%,37%{opacity:var(--o)}42%,83%{opacity:0}88%,to{opacity:var(--o)}}
+@keyframes dt-rayon{0%,38%{opacity:1}46%,80%{opacity:.35}86%,to{opacity:1}}
+@keyframes dt-lire{0%,49%{opacity:0}53%,79%{opacity:1}82%,to{opacity:0}}
+@keyframes dt-file{to{stroke-dashoffset:-7}}
