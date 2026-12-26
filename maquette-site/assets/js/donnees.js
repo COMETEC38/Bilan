@@ -114,6 +114,12 @@ window.MENU_PRECISION = {
   "LDI ROW": "sans contact", "EnviroFlu": "HAP dissous", "SOLINST 122": "interface"
 };
 
+/* Mots reconnus par la recherche du site en plus du nom et du type (anciens appareils, termes des clients) */
+window.MOTS_RECHERCHE = {
+  "R812": "ROYCE 711 matières en suspension voile de boue oxygène dissous pH redox",
+  "DTR01": "voile de boue fosse septique toutes eaux interface"
+};
+
 /* Le cycle de l'eau : les pages Applications. Ordre de la frise = trajet de l'eau, à partir du réseau (choix de Hugo, 24/11/2026).
    Le menu Applications suit, lui, l'ordre de priorité : window.TERRAINS_MENU. */
 window.TERRAINS = [

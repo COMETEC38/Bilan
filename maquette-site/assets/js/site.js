@@ -361,7 +361,7 @@
       if (q.length < 2) { liste.classList.remove("ouvert"); champ.setAttribute("aria-expanded", "false"); return; }
       var mots = q.split(" ");
       trouves = APPAREILS.filter(function (a) {
-        var h = norm(a.nom + " " + a.type + " " + a.famille + " " + a.groupe);
+        var h = norm(a.nom + " " + a.type + " " + a.famille + " " + a.groupe + " " + ((win.MOTS_RECHERCHE || {})[a.nom] || ""));
         return mots.every(function (m) { return h.indexOf(m) > -1; });
       }).slice(0, 8);
       choix = -1;
@@ -880,7 +880,7 @@
                 ? '<div class="app-visuel"><img class="produit' + (v[3] === "plein" ? " plein" : "") + '" src="' + img(v[0]) + '"' + jeu(v[0]) + ' alt="' + echap(it[0]) + '" loading="lazy">' +
                   (v[1] ? '<img class="situ" src="' + img(v[0] + "-situ") + '"' + jeu(v[0] + "-situ") + ' alt="" loading="lazy">' : "") + "</div>"
                 : '<div class="app-visuel attente"><div>' + picto + "Photo à venir</div></div>";
-              return '<a class="app-carte' + (v && !v[1] ? " sans-situ" : "") + '" id="a-' + slug + '" href="' + (it[2] ? url(it[2]) : "#a-" + slug) + '" data-app="' + echap(it[0]) + '" data-nom="' + echap(norm(it[0] + " " + it[1] + " " + g.nom + " " + f.nom)) + '" data-terrains="' + (parTerrain[it[0]] || []).join(" ") + '">' +
+              return '<a class="app-carte' + (v && !v[1] ? " sans-situ" : "") + '" id="a-' + slug + '" href="' + (it[2] ? url(it[2]) : "#a-" + slug) + '" data-app="' + echap(it[0]) + '" data-nom="' + echap(norm(it[0] + " " + it[1] + " " + g.nom + " " + f.nom + " " + ((win.MOTS_RECHERCHE || {})[it[0]] || ""))) + '" data-terrains="' + (parTerrain[it[0]] || []).join(" ") + '">' +
                 visuel + '<div class="app-texte"><b>' + echap(it[0]) + "</b><span>" + echap(it[1]) + "</span>" + (it[2] ? "<em>Voir la fiche</em>" : "") + '<i aria-hidden="true">→</i></div></a>';
             }).join("") + "</div></div>";
         }).join("") + "</div></section>";
