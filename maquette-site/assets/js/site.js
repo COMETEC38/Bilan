@@ -852,6 +852,114 @@
     }
     curseur.addEventListener("input", majDn); majDn();
   }
+  /* ---------- torpee-longueurs:debut — Fiche TORPEE-MAG : longueurs droites, dessin à l'échelle du diamètre ---------- */
+  var ld = $("#ld");
+  if (ld) {
+    var LD = JSON.parse($("#ld-data").textContent), D = 46, Y0 = 176, ldCas = "coude", ldCond = 0;
+    var ldSvg = $(".ld-svg", ld), ldG = $(".ld-g", ld), ldCondG = $(".ld-cond", ld), ldDn = $("#ld-dn");
+    var TR = "#1A4D4D", EAU = "#E3EFEE", nbsp = "\u00a0";
+    var f1 = function (v) { return (Math.round(v * 10) / 10); };
+    /* Conduites : un tracé épais (paroi) puis un tracé plus fin (eau). s = -1 en amont, +1 en aval ; x = face de la perturbation côté sonde */
+    var raccord = function (cas, cond, x, s) {
+      var c = [], sup = "", plus = "", R = D * .95, loin = 62, X = function (d) { return f1(x + s * d); };
+      var arc = function (x1, y1, x2, y2, sw) { return "M" + f1(x1) + " " + f1(y1) + "A" + f1(R) + " " + f1(R) + " 0 0 " + sw + " " + f1(x2) + " " + f1(y2); };
+      var face = '<path d="M' + X(0) + " " + (Y0 - D / 2 - 5) + "V" + (Y0 + D / 2 + 5) + '" stroke="' + TR + '" stroke-width="1.6"/>';
+      /* conduite vue de face : l'eau s'éloigne (croix) en amont, elle vient vers nous (point) en aval */
+      var bout = function (cx) {
+        return '<circle cx="' + f1(cx) + '" cy="' + Y0 + '" r="' + (D / 2 + 1) + '" fill="#F6FAFA" stroke="' + TR + '" stroke-width="3"/>' + (s < 0
+          ? '<path d="M' + f1(cx - 7) + " " + (Y0 - 7) + "l14 14m0 -14l-14 14" + '" stroke="' + TR + '" stroke-width="2.4" stroke-linecap="round"/>'
+          : '<circle cx="' + f1(cx) + '" cy="' + Y0 + '" r="5" fill="' + TR + '"/>') ;
+      };
+      if (cas === "coude") {
+        if (cond === 0) c.push(arc(x, Y0, x + s * R, Y0 + R, s > 0 ? 1 : 0) + "V" + f1(Y0 + R + 26));
+        else { c.push("M" + X(0) + " " + Y0 + "H" + X(R)); plus = bout(x + s * R); }
+      } else if (cas === "double") {
+        if (cond === 0) c.push(arc(x, Y0, x + s * R, Y0 + R, s > 0 ? 1 : 0) + "A" + f1(R) + " " + f1(R) + " 0 0 " + (s > 0 ? 0 : 1) + " " + X(2 * R) + " " + f1(Y0 + 2 * R) + "H" + X(2 * R + 18));
+        else {
+          c.push("M" + X(0) + " " + Y0 + "H" + X(R));
+          var v = "M" + X(R) + " " + Y0 + "V" + (Y0 + 92);
+          plus = '<path d="' + v + '" stroke="' + TR + '" stroke-width="' + (D + 6) + '" stroke-linecap="round" fill="none"/><path d="' + v + '" stroke="#F6FAFA" stroke-width="' + D + '" stroke-linecap="round" fill="none"/><rect x="' + f1(x + s * R - D / 2 - 4) + '" y="' + (Y0 + 92) + '" width="' + (D + 8) + '" height="28" fill="#fff"/>';
+        }
+      } else if (cas === "te") {
+        c.push("M" + X(0) + " " + Y0 + "H" + X(D * 1.75));
+        if (cond === 0) c.push("M" + X(D * .85) + " " + Y0 + "V" + (Y0 + 74)); else plus = bout(x + s * D * .85);
+      } else if (cas === "y") {
+        c.push("M" + X(0) + " " + Y0 + "H" + X(D * 2.75));
+        c.push("M" + X(D * .75) + " " + Y0 + "L" + X(D * .75 + 112 * Math.cos(.66)) + " " + f1(Y0 + 112 * Math.sin(.66)));
+      } else if (cas === "reduction" || cas === "expansion") {
+        /* rapport des rayons côté extérieur : plus large en amont d'une réduction ou en aval d'une expansion */
+        var h = D / 2, H = ((cas === "reduction") === (s < 0)) ? h * 1.6 : h * .62, a = X(0), b = X(D * .85), e = X(D * 1.6);
+        sup = '<path d="M' + a + " " + (Y0 - h) + "L" + b + " " + (Y0 - H) + "H" + e + "V" + (Y0 + H) + "H" + b + "L" + a + " " + (Y0 + h) + 'Z" fill="' + EAU + '"/><path d="M' + a + " " + (Y0 - h - 1.5) + "L" + b + " " + (Y0 - H - 1.5) + "H" + e + "M" + a + " " + (Y0 + h + 1.5) + "L" + b + " " + (Y0 + H + 1.5) + "H" + e + '" fill="none" stroke="' + TR + '" stroke-width="3"/>';
+      } else {
+        c.push("M" + X(0) + " " + Y0 + "H" + X(D * 1.5));
+        var l = cas === "guillotine" ? 24 : 28, m = x + s * l / 2, br = function (q) { return '<rect x="' + f1(q - 2.5) + '" y="' + (Y0 - D / 2 - 9) + '" width="5" height="' + (D + 18) + '" rx="1.5" fill="' + TR + '"/>'; };
+        face = br(x + s * 2.5) + br(x + s * (l - 2.5));
+        if (cas === "guillotine") {
+          var bas = cond === 0 ? Y0 - D / 2 - 6 : Y0 + 3;
+          plus = '<rect x="' + f1(m - 7) + '" y="' + (Y0 - D / 2 - 42) + '" width="14" height="42" rx="2" fill="#D5E0E0" stroke="' + TR + '" stroke-width="1.6"/><rect x="' + f1(m - 3.2) + '" y="' + f1(bas - D + 8) + '" width="6.4" height="' + (D - 8) + '" rx="1" fill="#46595A"/><path d="M' + f1(m) + " " + (Y0 - D / 2 - 42) + "v-11m-13 0h26" + '" stroke="' + TR + '" stroke-width="3" stroke-linecap="round" fill="none"/>';
+        } else {
+          plus = '<g transform="rotate(' + (cond * 22.5) + " " + f1(m) + " " + Y0 + ')"><rect x="' + f1(m - D * .46) + '" y="' + (Y0 - 2.8) + '" width="' + f1(D * .92) + '" height="5.6" rx="2.8" fill="#46595A"/></g><circle cx="' + f1(m) + '" cy="' + Y0 + '" r="4.6" fill="#fff" stroke="' + TR + '" stroke-width="2.2"/>';
+        }
+      }
+      return { c: c, sup: sup, plus: plus + face };
+    };
+    var dessiner = function () {
+      var k = LD[ldCas].c[ldCond], ax = 0, vide = 34, xa = -Math.max(k.am * D, vide), xv = Math.max(k.av * D, vide);
+      var A = raccord(ldCas, ldCond, xa, -1), V = raccord(ldCas, ldCond, xv, 1), t = ["M" + f1(xa) + " " + Y0 + "H" + f1(xv)].concat(A.c, V.c);
+      var etroit = ldSvg.parentNode.clientWidth < 560, ext = ldCas === "y" ? 132 : ldCas === "double" && ldCond === 0 ? 116 : 96;
+      var g = xa - ext, d = xv + ext, larg = Math.max(d - g, etroit ? 0 : 790), vx = (g + d) / 2 - larg / 2;
+      var haut = 272, u = larg / (ldSvg.parentNode.clientWidth || larg), fs = Math.min(13.5 * u, etroit ? 24 : 16);
+      ldSvg.setAttribute("viewBox", f1(vx) + " 22 " + f1(larg) + " " + haut);
+      var y = Y0 + D / 2 + 34, h = "";
+      h += t.map(function (p) { return '<path d="' + p + '" fill="none" stroke="' + TR + '" stroke-width="' + (D + 6) + '"/>'; }).join("");
+      h += A.sup + V.sup;
+      h += t.map(function (p) { return '<path d="' + p + '" fill="none" stroke="' + EAU + '" stroke-width="' + D + '"/>'; }).join("");
+      [-13, 0, 13].forEach(function (o) { h += '<path class="flux" d="M' + f1(xa + 4) + " " + (Y0 + o) + "H" + f1(xv - 4) + '" stroke="#8EC3BF" stroke-width="1.6" fill="none"/>'; });
+      h += A.plus + V.plus;
+      /* sonde : canne sur tout le diamètre, cinq électrodes, tête réelle */
+      h += '<image href="../assets/img/appareils/torpee-mag-tete.webp" x="' + f1(-23.5) + '" y="' + (Y0 - D / 2 - 118) + '" width="42.86" height="120"/><rect x="-3.8" y="' + (Y0 - D / 2 - 3) + '" width="7.6" height="' + (D + 3) + '" rx="1.5" fill="#23292B"/>';
+      [.08, .2, .5, .8, .92].forEach(function (q) { h += '<circle cx="0" cy="' + f1(Y0 - D / 2 + q * D) + '" r="2.3" fill="#E3000B"/>'; });
+      /* cotes */
+      var cote = function (x1, x2, n) {
+        if (!n) return "";
+        var mil = (x1 + x2) / 2;
+        return '<path d="M' + f1(x1) + " " + (Y0 + D / 2 + 8) + "V" + (y + 6) + "M" + f1(x2) + " " + (Y0 + D / 2 + 8) + "V" + (y + 6) + '" stroke="#9FB2B2" stroke-width="1"/><path d="M' + f1(x1) + " " + y + "H" + f1(x2) + '" stroke="#E3000B" stroke-width="2"/><path d="M' + f1(x1 + 7) + " " + (y - 4.5) + "L" + f1(x1 + .5) + " " + y + "l6.5 4.5M" + f1(x2 - 7) + " " + (y - 4.5) + "L" + f1(x2 - .5) + " " + y + 'l-6.5 4.5" stroke="#E3000B" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="' + f1(mil) + '" y="' + f1(y + fs * 1.35) + '" text-anchor="middle" font-size="' + f1(fs * 1.15) + '" font-weight="600" fill="#0F1F20">' + n + nbsp + "D</text>";
+      };
+      h += cote(xa, 0, k.am) + cote(0, xv, k.av);
+      if (!k.am) h += '<text x="0" y="' + f1(y + fs) + '" text-anchor="middle" font-size="' + f1(fs) + '" font-weight="600" fill="#0F1F20">Aucune longueur droite</text>';
+      var fx = vx + 6 * u, fy = 22 + fs * 1.3;
+      h += '<text x="' + f1(fx) + '" y="' + f1(fy) + '" font-size="' + f1(fs) + '" fill="#46595A">Écoulement</text><path d="M' + f1(fx) + " " + f1(fy + fs * .85) + "h" + f1(fs * 5) + "m" + f1(-fs * .45) + " " + f1(-fs * .35) + "l" + f1(fs * .45) + " " + f1(fs * .35) + "l" + f1(-fs * .45) + " " + f1(fs * .35) + '" stroke="#E3000B" stroke-width="' + f1(fs * .13) + '" fill="none"/>';
+      ldG.innerHTML = h; ldG.style.animation = "none"; ldG.getBoundingClientRect(); ldG.style.animation = "";
+    };
+    var metres = function (n) { return n.toFixed(2).replace(".", ",") + nbsp + "m"; };
+    var ecrire = function () {
+      var k = LD[ldCas].c[ldCond], dn = +ldDn.value / 1000, nom = LD[ldCas].n.replace(" (< 45°)", "");
+      ldDn.style.setProperty("--p", ((ldDn.value - 100) / 24) + "%");
+      $("#ld-dnv").textContent = ldDn.value; $(".ld-dn2", ld).textContent = ldDn.value;
+      $(".ld-qa", ld).textContent = nom + " en amont de la sonde"; $(".ld-qv", ld).textContent = nom + " en aval de la sonde";
+      $(".ld-a", ld).textContent = k.am + nbsp + "D"; $(".ld-v", ld).textContent = k.av + nbsp + "D";
+      $(".ld-am", ld).textContent = k.am ? "soit environ " + metres(k.am * dn) : "aucune distance"; $(".ld-vm", ld).textContent = k.av ? "soit environ " + metres(k.av * dn) : "aucune distance";
+      $(".ld-t", ld).textContent = k.t;
+      $("#ld-alt").textContent = nom + (k.l ? ", " + k.l.toLowerCase() : "") + " : " + k.am + " diamètres au minimum en amont de la sonde, " + k.av + " en aval";
+      $$(".ld-barres b", ld).forEach(function (b) { var d = +b.getAttribute("data-d"); b.textContent = (d * dn).toFixed(1).replace(".", ",") + nbsp + "m (" + d + nbsp + "D)"; });
+    };
+    var conditions = function () {
+      var c = LD[ldCas].c; ldCondG.innerHTML = c.length < 2 ? "" : c.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === ldCond) + '">' + x.l + "</button>"; }).join("");
+    };
+    var toutLd = function () { conditions(); dessiner(); ecrire(); };
+    $$(".ld-choix button", ld).forEach(function (b) {
+      b.addEventListener("click", function () { ldCas = b.getAttribute("data-cas"); ldCond = 0; $$(".ld-choix button", ld).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); toutLd(); });
+    });
+    ldCondG.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      ldCond = +b.getAttribute("data-i"); $$("button", ldCondG).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); dessiner(); ecrire();
+    });
+    ldDn.addEventListener("input", ecrire);
+    if (curseur) curseur.addEventListener("input", function () { ldDn.value = curseur.value; ecrire(); }); /* même conduite que l'outil « Votre conduite » */
+    var ldL = 0; win.addEventListener("resize", function () { var w = ldSvg.parentNode.clientWidth; if (w !== ldL) { ldL = w; dessiner(); } }, { passive: true });
+    toutLd();
+  }
+  /* ---------- torpee-longueurs:fin ---------- */
   var choixDn = $("#f-dn");
   if (choixDn) { for (var d = 100; d <= 2500; d += 50) choixDn.insertAdjacentHTML("beforeend", "<option>DN " + d + "</option>"); choixDn.insertAdjacentHTML("beforeend", "<option>Au-delà du DN 2500</option>"); }
 
