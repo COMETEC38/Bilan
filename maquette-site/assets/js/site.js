@@ -833,8 +833,9 @@
       txt.setAttribute("y", cy + r + 40); txt.textContent = "DN " + dn;
       var n = dn > 1000 && dn <= 1500 ? p15 : (p15 || p2), lignes = "";
       var html = "";
+      /* Électrodes non équidistantes : chaque paire couvre une même part de la section, donc resserrées vers les parois */
       for (var i = 0; i < n; i++) {
-        var y = cy - r * 0.84 + (1.68 * r) * (i + .5) / n;
+        var e = 2 * i - (n - 1), y = cy + (e < 0 ? -1 : 1) * r * .94 * Math.sqrt(Math.abs(e) / n);
         html += '<circle class="elec" cx="-5.5" cy="' + y.toFixed(1) + '" r="4.2"/><circle class="elec" cx="5.5" cy="' + y.toFixed(1) + '" r="4.2"/>';
       }
       groupe.innerHTML = html;
