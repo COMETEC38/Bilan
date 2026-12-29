@@ -826,7 +826,7 @@ button{font:inherit;color:inherit}
 .coupe-radar .paroi{fill:none;stroke:#8EC3BF;stroke-width:3}
 .coupe-radar .eau{fill:rgba(142,195,191,.28);transition:d .5s var(--doux)}
 .coupe-radar .surface{stroke:#fff;stroke-width:1.6;stroke-dasharray:6 6;animation:clapot 1.4s linear infinite}
-@keyframes clapot{to{stroke-dashoffset:-24}}
+@keyframes clapot{to{stroke-dashoffset:24}} /* de droite à gauche, dans le sens de la flèche : l’eau vient face au RAVEN-EYE */
 .coupe-radar .faisceau{fill:url(#faisceau);opacity:.9;transition:opacity .4s}
 .coupe-radar .radar{fill:#1E2A2B;stroke:#CCDCDC;stroke-width:1.4}
 .coupe-radar .cote{stroke:rgba(255,255,255,.45);stroke-width:1}
@@ -2793,6 +2793,21 @@ body.page-fiche{font-size:16px;line-height:1.55}
  .cmp-defile{overflow-x:auto}.cmp[style*="--nc:4"]{min-width:660px}
 }
 /* domaines:fin */
+/* sous-nav-adaptable : la barre des rubriques d'une fiche tient toujours dans la largeur */
+.nav-repli{display:none}
+.sous-nav-fiche.serree a{font-stretch:88%;padding-left:7px;padding-right:7px}
+.sous-nav-fiche.serree a::after{left:7px;right:7px}
+.sous-nav-fiche.tres-serree a{font-stretch:76%;font-size:13.5px;padding-left:6px;padding-right:6px}
+.sous-nav-fiche.tres-serree a::after{left:6px;right:6px}
+.sous-nav-fiche.serree li:first-child a{padding-left:2px}.sous-nav-fiche.serree li:first-child a::after{left:2px}
+.repliee .nav-repli{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 2px;border:0;background:none;text-align:left;cursor:pointer;font-size:14.5px}
+.nav-repli small{font-size:13px;color:var(--encre-2)}.nav-repli b{font-weight:600;color:var(--encre)}
+.nav-repli svg{width:12px;height:8px;margin-left:auto;margin-right:4px;color:var(--rouge);transition:transform .25s var(--doux)}
+.ouverte .nav-repli svg{transform:rotate(180deg)}
+.sous-nav-fiche.repliee ul{display:none;position:absolute;left:0;right:0;top:100%;grid-template-columns:1fr 1fr;gap:0 14px;overflow:visible;padding:6px 14px 12px;background:var(--blanc);border:1px solid var(--trait);border-radius:0 0 12px 12px;box-shadow:0 18px 34px rgba(11,37,38,.16)}
+.sous-nav-fiche.repliee.ouverte ul{display:grid}
+.sous-nav-fiche.repliee a,.sous-nav-fiche.repliee li:first-child a{font-stretch:100%;font-size:15px;padding:13px 4px;border-top:0;border-bottom:1px solid var(--trait)}
+.sous-nav-fiche.repliee a::after{display:none}.sous-nav-fiche.repliee a.actif{color:var(--ardoise);font-weight:650}
 /* torpee-comparatif:debut */
 .cp-carte{background:var(--blanc);border:1px solid var(--trait);border-radius:12px;padding:8px 14px 14px}
 .cp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;table-layout:fixed}

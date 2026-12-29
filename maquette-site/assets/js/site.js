@@ -686,12 +686,39 @@
   }
 
   /* ---------- Sous-navigation de la fiche ---------- */
+  /* La barre tient toujours dans la largeur : elle se resserre, puis se replie en menu déroulant */
+  var barreF = $(".sous-nav-fiche"), nommerNav = null;
+  if (barreF) {
+    var listeF = $("ul", barreF), boutonF = doc.createElement("button");
+    boutonF.type = "button"; boutonF.className = "nav-repli"; boutonF.setAttribute("aria-expanded", "false");
+    boutonF.innerHTML = '<small>Sur cette page</small><b>Toutes les rubriques</b><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    barreF.insertBefore(boutonF, listeF);
+    nommerNav = function (n) { $("b", boutonF).textContent = n; };
+    var ouvrirNav = function (o) { barreF.classList.toggle("ouverte", o); boutonF.setAttribute("aria-expanded", o ? "true" : "false"); };
+    boutonF.addEventListener("click", function () { ouvrirNav(!barreF.classList.contains("ouverte")); });
+    listeF.addEventListener("click", function (e) { if (e.target.closest("a")) ouvrirNav(false); });
+    doc.addEventListener("click", function (e) { if (!barreF.contains(e.target)) ouvrirNav(false); });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && barreF.classList.contains("ouverte")) { ouvrirNav(false); boutonF.focus(); } });
+    var ajusterNav = function () {
+      ["serree", "tres-serree", "repliee"].forEach(function (c) { barreF.classList.remove(c); });
+      if (listeF.scrollWidth <= listeF.clientWidth) { ouvrirNav(false); return; }
+      barreF.classList.add("serree"); if (listeF.scrollWidth <= listeF.clientWidth) { ouvrirNav(false); return; }
+      barreF.classList.add("tres-serree"); if (listeF.scrollWidth <= listeF.clientWidth) { ouvrirNav(false); return; }
+      barreF.classList.add("repliee");
+    };
+    var largF = 0; win.addEventListener("resize", function () { if (barreF.clientWidth !== largF) { largF = barreF.clientWidth; ajusterNav(); } }, { passive: true });
+    ajusterNav(); largF = barreF.clientWidth;
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(ajusterNav);
+  }
   var sousNav = $$(".sous-nav a[href^='#'], .onglets a[href^='#']");
   if (sousNav.length && "IntersectionObserver" in win) {
-    var parId = {}; sousNav.forEach(function (a) { parId[a.getAttribute("href").slice(1)] = a; });
+    var parId = {}; sousNav.forEach(function (a) {
+      parId[a.getAttribute("href").slice(1)] = a;
+      (a.getAttribute("data-avec") || "").split(" ").forEach(function (id) { if (id) parId[id] = a; }); /* rubriques réunies sous le même onglet */
+    });
     var ioNav = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
-        if (e.isIntersecting) { sousNav.forEach(function (a) { a.classList.remove("actif"); }); var a = parId[e.target.id]; if (a) a.classList.add("actif"); }
+        if (e.isIntersecting) { sousNav.forEach(function (a) { a.classList.remove("actif"); }); var a = parId[e.target.id]; if (a) { a.classList.add("actif"); if (nommerNav) nommerNav(a.textContent); } }
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     Object.keys(parId).forEach(function (id) { var s = doc.getElementById(id); if (s) ioNav.observe(s); });
@@ -894,8 +921,8 @@
       var k = LD[ldCas].c[ldCond], s = +v.getAttribute("data-s"), n = s < 0 ? k.am : k.av, svg = $(".ld-svg", v), g = $(".ld-g", v);
       var ext = ldCas === "y" ? 132 : ldCas === "double" ? 116 : 96, x = s * Math.max(n * D, 34), bout = s < 0 ? 128 : -168;
       var P = raccord(ldCas, ldCond, x, s), t = ["M" + f1(x) + " " + Y0 + "H" + f1(bout)].concat(P.c);
-      var c = (x + s * ext + bout) / 2, vx = c - larg / 2, haut = 272, u = larg / (svg.clientWidth || larg), fs = Math.min(13.5 * u, 24);
-      svg.setAttribute("viewBox", f1(vx) + " 22 " + f1(larg) + " " + haut);
+      var c = (x + s * ext + bout) / 2, vx = c - larg / 2, haut = 256, u = larg / (svg.clientWidth || larg), fs = Math.min(13.5 * u, 24);
+      svg.setAttribute("viewBox", f1(vx) + " 38 " + f1(larg) + " " + haut);
       var y = Y0 + D / 2 + 34, id = "ld-f" + (s < 0 ? 1 : 2), h = "", g1 = Math.min(x, bout), g2 = Math.max(x, bout);
       h += t.map(function (p) { return '<path d="' + p + '" fill="none" stroke="' + TR + '" stroke-width="' + (D + 6) + '"/>'; }).join("");
       h += P.sup;
@@ -909,7 +936,7 @@
         /* sonde vue dans son axe : platine, deux tiges, canne au centre de la conduite */
         h += '<path d="M0 ' + (Y0 - 15) + "V" + (Y0 - D / 2 - 34) + '" stroke="#46595A" stroke-width="1.2"/><circle cx="0" cy="' + Y0 + '" r="15" fill="#DDE4E7" stroke="#46595A" stroke-width="1.8"/><circle cx="-9.6" cy="' + Y0 + '" r="2.5" fill="#46595A"/><circle cx="9.6" cy="' + Y0 + '" r="2.5" fill="#46595A"/><circle cx="0" cy="' + Y0 + '" r="4.6" fill="#23292B"/><text x="0" y="' + f1(Y0 - D / 2 - 34 - fs * .5) + '" text-anchor="middle" font-size="' + f1(fs) + '" fill="#0F1F20">Sonde vue de dessus</text>';
       } else {
-        h += '<image href="../assets/img/appareils/torpee-mag-tete.webp" x="' + f1(-23.5) + '" y="' + (Y0 - D / 2 - 118) + '" width="42.86" height="120"/><rect x="-3.8" y="' + (Y0 - D / 2 - 3) + '" width="7.6" height="' + (D + 3) + '" rx="1.5" fill="#23292B"/>';
+        h += '<image href="../assets/img/appareils/torpee-mag-tete.webp" x="-15.7" y="' + (Y0 - D / 2 - 78.7) + '" width="28.6" height="80"/><rect x="-3.8" y="' + (Y0 - D / 2 - 3) + '" width="7.6" height="' + (D + 3) + '" rx="1.5" fill="#23292B"/>';
         /* paires d'électrodes selon le DN, mêmes positions que l'outil « Votre conduite » */
         var dnE = +ldDn.value, ne = dnE <= 150 ? 2 : dnE <= 250 ? 3 : dnE <= 1500 ? 5 : 7;
         for (var ie = 0; ie < ne; ie++) { var ee = 2 * ie - (ne - 1); h += '<circle cx="0" cy="' + f1(Y0 + (ee < 0 ? -1 : 1) * D / 2 * (ne === 2 ? .42 : .94 * Math.sqrt(Math.abs(ee) / ne))) + '" r="' + (ne === 7 ? 1.7 : 2.3) + '" fill="#E3000B"/>'; }
@@ -918,7 +945,7 @@
         var x1 = Math.min(x, 0), x2 = Math.max(x, 0);
         h += '<path d="M' + f1(x1) + " " + (Y0 + D / 2 + 8) + "V" + (y + 6) + "M" + f1(x2) + " " + (Y0 + D / 2 + 8) + "V" + (y + 6) + '" stroke="#9FB2B2" stroke-width="1"/><path d="M' + f1(x1) + " " + y + "H" + f1(x2) + '" stroke="#E3000B" stroke-width="2"/><path d="M' + f1(x1 + 7) + " " + (y - 4.5) + "L" + f1(x1 + .5) + " " + y + "l6.5 4.5M" + f1(x2 - 7) + " " + (y - 4.5) + "L" + f1(x2 - .5) + " " + y + 'l-6.5 4.5" stroke="#E3000B" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="' + f1((x1 + x2) / 2) + '" y="' + f1(y + fs * 1.35) + '" text-anchor="middle" font-size="' + f1(fs * 1.15) + '" font-weight="600" fill="#0F1F20">' + n + nbsp + "D</text>";
       }
-      var fx = vx + 4 * u, fy = 22 + fs * 1.3;
+      var fx = vx + 4 * u, fy = 38 + fs * 1.3;
       h += '<text x="' + f1(fx) + '" y="' + f1(fy) + '" font-size="' + f1(fs) + '" fill="#46595A">Écoulement</text><path d="M' + f1(fx) + " " + f1(fy + fs * .85) + "h" + f1(fs * 5) + "m" + f1(-fs * .45) + " " + f1(-fs * .35) + "l" + f1(fs * .45) + " " + f1(fs * .35) + "l" + f1(-fs * .45) + " " + f1(fs * .35) + '" stroke="#E3000B" stroke-width="' + f1(fs * .13) + '" fill="none"/>';
       g.innerHTML = h; g.style.animation = "none"; g.getBoundingClientRect(); g.style.animation = "";
     };
