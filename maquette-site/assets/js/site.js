@@ -861,28 +861,14 @@
     var f1 = function (v) { return (Math.round(v * 10) / 10); };
     /* Conduites : un tracé épais (paroi) puis un tracé plus fin (eau). s = -1 en amont, +1 en aval ; x = face de la perturbation côté sonde */
     var raccord = function (cas, cond, x, s) {
-      var c = [], sup = "", plus = "", R = D * .95, loin = 62, X = function (d) { return f1(x + s * d); };
+      var c = [], sup = "", plus = "", R = D * .95, X = function (d) { return f1(x + s * d); };
       var arc = function (x1, y1, x2, y2, sw) { return "M" + f1(x1) + " " + f1(y1) + "A" + f1(R) + " " + f1(R) + " 0 0 " + sw + " " + f1(x2) + " " + f1(y2); };
       var face = '<path d="M' + X(0) + " " + (Y0 - D / 2 - 5) + "V" + (Y0 + D / 2 + 5) + '" stroke="' + TR + '" stroke-width="1.6"/>';
-      /* conduite vue de face : l'eau s'éloigne (croix) en amont, elle vient vers nous (point) en aval */
-      var bout = function (cx) {
-        return '<circle cx="' + f1(cx) + '" cy="' + Y0 + '" r="' + (D / 2 + 1) + '" fill="#F6FAFA" stroke="' + TR + '" stroke-width="3"/>' + (s < 0
-          ? '<path d="M' + f1(cx - 7) + " " + (Y0 - 7) + "l14 14m0 -14l-14 14" + '" stroke="' + TR + '" stroke-width="2.4" stroke-linecap="round"/>'
-          : '<circle cx="' + f1(cx) + '" cy="' + Y0 + '" r="5" fill="' + TR + '"/>') ;
-      };
-      if (cas === "coude") {
-        if (cond === 0) c.push(arc(x, Y0, x + s * R, Y0 + R, s > 0 ? 1 : 0) + "V" + f1(Y0 + R + 26));
-        else { c.push("M" + X(0) + " " + Y0 + "H" + X(R)); plus = bout(x + s * R); }
-      } else if (cas === "double") {
-        if (cond === 0) c.push(arc(x, Y0, x + s * R, Y0 + R, s > 0 ? 1 : 0) + "A" + f1(R) + " " + f1(R) + " 0 0 " + (s > 0 ? 0 : 1) + " " + X(2 * R) + " " + f1(Y0 + 2 * R) + "H" + X(2 * R + 18));
-        else {
-          c.push("M" + X(0) + " " + Y0 + "H" + X(R));
-          var v = "M" + X(R) + " " + Y0 + "V" + (Y0 + 92);
-          plus = '<path d="' + v + '" stroke="' + TR + '" stroke-width="' + (D + 6) + '" stroke-linecap="round" fill="none"/><path d="' + v + '" stroke="#F6FAFA" stroke-width="' + D + '" stroke-linecap="round" fill="none"/><rect x="' + f1(x + s * R - D / 2 - 4) + '" y="' + (Y0 + 92) + '" width="' + (D + 8) + '" height="28" fill="#fff"/>';
-        }
-      } else if (cas === "te") {
+      if (cas === "coude") c.push(arc(x, Y0, x + s * R, Y0 + R, s > 0 ? 1 : 0) + "V" + f1(Y0 + R + 26));
+      else if (cas === "double") c.push(arc(x, Y0, x + s * R, Y0 + R, s > 0 ? 1 : 0) + "A" + f1(R) + " " + f1(R) + " 0 0 " + (s > 0 ? 0 : 1) + " " + X(2 * R) + " " + f1(Y0 + 2 * R) + "H" + X(2 * R + 18));
+      else if (cas === "te") {
         c.push("M" + X(0) + " " + Y0 + "H" + X(D * 1.75));
-        if (cond === 0) c.push("M" + X(D * .85) + " " + Y0 + "V" + (Y0 + 74)); else plus = bout(x + s * D * .85);
+        c.push("M" + X(D * .85) + " " + Y0 + "V" + (Y0 + 74));
       } else if (cas === "y") {
         c.push("M" + X(0) + " " + Y0 + "H" + X(D * 2.75));
         c.push("M" + X(D * .75) + " " + Y0 + "L" + X(D * .75 + 112 * Math.cos(.66)) + " " + f1(Y0 + 112 * Math.sin(.66)));
@@ -906,7 +892,7 @@
     var dessiner = function () {
       var k = LD[ldCas].c[ldCond], ax = 0, vide = 34, xa = -Math.max(k.am * D, vide), xv = Math.max(k.av * D, vide);
       var A = raccord(ldCas, ldCond, xa, -1), V = raccord(ldCas, ldCond, xv, 1), t = ["M" + f1(xa) + " " + Y0 + "H" + f1(xv)].concat(A.c, V.c);
-      var etroit = ldSvg.parentNode.clientWidth < 560, ext = ldCas === "y" ? 132 : ldCas === "double" && ldCond === 0 ? 116 : 96;
+      var etroit = ldSvg.parentNode.clientWidth < 560, ext = ldCas === "y" ? 132 : ldCas === "double" ? 116 : 96;
       var g = xa - ext, d = xv + ext, larg = Math.max(d - g, etroit ? 0 : 790), vx = (g + d) / 2 - larg / 2;
       var haut = 272, u = larg / (ldSvg.parentNode.clientWidth || larg), fs = Math.min(13.5 * u, etroit ? 24 : 16);
       ldSvg.setAttribute("viewBox", f1(vx) + " 22 " + f1(larg) + " " + haut);
@@ -916,9 +902,16 @@
       h += t.map(function (p) { return '<path d="' + p + '" fill="none" stroke="' + EAU + '" stroke-width="' + D + '"/>'; }).join("");
       [-13, 0, 13].forEach(function (o) { h += '<path class="flux" d="M' + f1(xa + 4) + " " + (Y0 + o) + "H" + f1(xv - 4) + '" stroke="#8EC3BF" stroke-width="1.6" fill="none"/>'; });
       h += A.plus + V.plus;
-      /* sonde : canne sur tout le diamètre, cinq électrodes, tête réelle */
-      h += '<image href="../assets/img/appareils/torpee-mag-tete.webp" x="' + f1(-23.5) + '" y="' + (Y0 - D / 2 - 118) + '" width="42.86" height="120"/><rect x="-3.8" y="' + (Y0 - D / 2 - 3) + '" width="7.6" height="' + (D + 3) + '" rx="1.5" fill="#23292B"/>';
-      [.08, .2, .5, .8, .92].forEach(function (q) { h += '<circle cx="0" cy="' + f1(Y0 - D / 2 + q * D) + '" r="2.3" fill="#E3000B"/>'; });
+      var dessus = ldCond === 1 && (ldCas === "coude" || ldCas === "double" || ldCas === "te");
+      if (dessus) {
+        /* sonde vue dans son axe : platine, deux tiges, canne au centre de la conduite */
+        h += '<path d="M0 ' + (Y0 - 15) + "V" + (Y0 - D / 2 - 34) + '" stroke="#46595A" stroke-width="1.2"/><circle cx="0" cy="' + Y0 + '" r="15" fill="#DDE4E7" stroke="#46595A" stroke-width="1.8"/><circle cx="-9.6" cy="' + Y0 + '" r="2.5" fill="#46595A"/><circle cx="9.6" cy="' + Y0 + '" r="2.5" fill="#46595A"/><circle cx="0" cy="' + Y0 + '" r="4.6" fill="#23292B"/><text x="0" y="' + f1(Y0 - D / 2 - 34 - fs * .5) + '" text-anchor="middle" font-size="' + f1(fs) + '" fill="#0F1F20">Sonde vue de dessus</text>';
+      } else {
+        h += '<image href="../assets/img/appareils/torpee-mag-tete.webp" x="' + f1(-23.5) + '" y="' + (Y0 - D / 2 - 118) + '" width="42.86" height="120"/><rect x="-3.8" y="' + (Y0 - D / 2 - 3) + '" width="7.6" height="' + (D + 3) + '" rx="1.5" fill="#23292B"/>';
+        /* paires d'électrodes selon le DN, mêmes positions que l'outil « Votre conduite » */
+        var dnE = +ldDn.value, ne = dnE <= 150 ? 2 : dnE <= 250 ? 3 : dnE <= 1500 ? 5 : 7;
+        for (var ie = 0; ie < ne; ie++) { var ee = 2 * ie - (ne - 1); h += '<circle cx="0" cy="' + f1(Y0 + (ee < 0 ? -1 : 1) * D / 2 * (ne === 2 ? .42 : .94 * Math.sqrt(Math.abs(ee) / ne))) + '" r="' + (ne === 7 ? 1.7 : 2.3) + '" fill="#E3000B"/>'; }
+      }
       /* cotes */
       var cote = function (x1, x2, n) {
         if (!n) return "";
@@ -954,8 +947,10 @@
       var b = e.target.closest("button"); if (!b) return;
       ldCond = +b.getAttribute("data-i"); $$("button", ldCondG).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); dessiner(); ecrire();
     });
-    ldDn.addEventListener("input", ecrire);
-    if (curseur) curseur.addEventListener("input", function () { ldDn.value = curseur.value; ecrire(); }); /* même conduite que l'outil « Votre conduite » */
+    var ldNe = function () { var v = +ldDn.value; return v <= 150 ? 2 : v <= 250 ? 3 : v <= 1500 ? 5 : 7; }, ldNv = ldNe();
+    var majLd = function () { ecrire(); if (ldNe() !== ldNv) { ldNv = ldNe(); dessiner(); } };
+    ldDn.addEventListener("input", majLd);
+    if (curseur) curseur.addEventListener("input", function () { ldDn.value = curseur.value; majLd(); }); /* même conduite que l'outil « Votre conduite » */
     var ldL = 0; win.addEventListener("resize", function () { var w = ldSvg.parentNode.clientWidth; if (w !== ldL) { ldL = w; dessiner(); } }, { passive: true });
     toutLd();
   }

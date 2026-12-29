@@ -2838,6 +2838,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .ld-cond button{padding:8px 13px;font-size:13.5px;border-radius:6px}
 .ld-cond button[aria-pressed=true]{background:var(--brume);border-color:var(--ardoise);color:var(--abysse);font-weight:600}
 .ld-dessin{margin:6px 0 12px}.ld-svg{display:block;width:100%;height:auto;font-family:var(--f)}
+.ld-leg{font-size:12.5px;line-height:1.45;color:var(--encre-2);margin-top:4px;max-width:88ch}
 .ld-svg .flux{stroke-dasharray:9 13;animation:ld-flux 1.6s linear infinite}
 @keyframes ld-flux{to{stroke-dashoffset:-22}}
 .ld-g{animation:ld-vient .45s var(--doux)}@keyframes ld-vient{from{opacity:0}}
