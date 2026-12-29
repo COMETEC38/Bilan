@@ -835,7 +835,7 @@
       var html = "";
       /* Électrodes non équidistantes : chaque paire couvre une même part de la section, donc resserrées vers les parois */
       for (var i = 0; i < n; i++) {
-        var e = 2 * i - (n - 1), y = cy + (e < 0 ? -1 : 1) * r * .94 * Math.sqrt(Math.abs(e) / n);
+        var e = 2 * i - (n - 1), y = cy + (e < 0 ? -1 : 1) * r * (n === 2 ? .42 : .94 * Math.sqrt(Math.abs(e) / n)); /* 2 paires : position d'origine gardée (Hugo, 29/12) */
         html += '<circle class="elec" cx="-5.5" cy="' + y.toFixed(1) + '" r="4.2"/><circle class="elec" cx="5.5" cy="' + y.toFixed(1) + '" r="4.2"/>';
       }
       groupe.innerHTML = html;
