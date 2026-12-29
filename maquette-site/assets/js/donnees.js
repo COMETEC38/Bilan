@@ -101,7 +101,7 @@ window.FAMILLES = [
 /* Précision grisée affichée derrière le nom dans le méga-menu Appareils (choix de Hugo, 14/12/2026) */
 window.MENU_PRECISION = {
   "RAVEN-EYE": "radar sans contact", "BELUGA A/V": "Doppler", "LOG’R": "Doppler portable", "PHOENIX": "radar, rivière",
-  "DEBULLE": "bulle à bulle", "BUL’R2": "bulle à bulle portable", "OC90": "ultrasons",
+  "DEBULLE": "bulle à bulle", "BUL’R2": "bulle à bulle portable", "OC90": "ultrasons ou radar",
   "TORPEE-MAG": "électromagnétique", "TORPEE-Z": "électromagnétique",
   "KATFLOW 100": "ultrasons fixe", "KATFLOW 200": "ultrasons portable", "KATFLOW 210": "ultrasons autonome",
   "FLUVIA": "courantomètre", "FloStick": "courantomètre", "RADAR-MATE 2": "radar de vitesse", "EASYFLOW": "dilution au sel",

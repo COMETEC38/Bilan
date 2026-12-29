@@ -2892,3 +2892,4 @@ body.page-fiche{font-size:16px;line-height:1.55}
 /* torpee-comparatif:fin */
 /* TORPEE-MAG : image haute, montrée entière au survol dans le catalogue */
 .app-visuel .situ[src*="torpee-mag-situ"]{object-fit:contain;padding:6px;background:#fff}
+.comparatif-kf caption{white-space:nowrap}
