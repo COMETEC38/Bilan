@@ -203,6 +203,7 @@
   var CLE = "cometec-demande";
   function lireDemande() { try { return JSON.parse(win.localStorage.getItem(CLE)) || []; } catch (e) { return etat.demande || []; } }
   function ecrireDemande(l) { etat.demande = l; try { win.localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {} majBadge(); majFin(); }
+  win.ajouterDemande = function (x) { var l = lireDemande(); l.push(x); ecrireDemande(l); }; /* utilisé par le configurateur physico-chimique */
   var badge = null;
   if (entete) {
     var zone = $(".entete-actions");
