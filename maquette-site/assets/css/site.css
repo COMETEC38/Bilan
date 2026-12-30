@@ -491,10 +491,10 @@ button{font:inherit;color:inherit}
 .carte-france{position:relative}
 .carte-france svg{width:100%;height:auto;display:block}
 .carte-france path{stroke:var(--papier);stroke-width:1.1;stroke-linejoin:round;transition:fill .3s,opacity .3s;cursor:pointer}
-.carte-france path.s-nord-ouest{fill:#5E8C8B}
-.carte-france path.s-est{fill:var(--ardoise)}
-.carte-france path.s-sud-ouest{fill:#9DBDBB}
-.carte-france path.s-sud-est{fill:#0F3637}
+.carte-france path.s-nord-ouest{fill:#3C8DBC}
+.carte-france path.s-est{fill:#1A4D4D}
+.carte-france path.s-sud-ouest{fill:#E9A93A}
+.carte-france path.s-sud-est{fill:#8CCFC2}
 .carte-france svg.focus path{opacity:.32}
 .carte-france svg.focus path.on{opacity:1}
 .carte-france path.dep-sel{fill:var(--rouge)!important;opacity:1!important}
@@ -3089,3 +3089,58 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .rec-c strong{display:block;font-size:1.45rem;font-weight:380;font-stretch:80%;letter-spacing:-.02em;color:var(--ardoise);line-height:1.1}
 .rec:hover{border-color:var(--ardoise)}.rec:hover b{color:var(--rouge)}
 @media (max-width:760px){.rec{grid-template-columns:96px minmax(0,1fr);gap:4px 14px}.rec img{width:96px;height:100%;min-height:104px;grid-row:1/3}.rec-t{padding:12px 12px 0 0}.rec-t b{font-size:1.02rem}.rec-c{padding:0 12px 12px 0;font-size:13px}.rec-c strong{font-size:1.1rem;display:inline;margin-right:6px}}
+
+/* =========================================================
+   Densité : pages Applications, choix de débitmètres, Leasing, Appli et accueil
+   ramenées vers l'échelle des fiches appareils (titres 30 px, marges resserrées)
+   ========================================================= */
+/* Applications et pages de choix */
+.page-domaine .rz-hero h1{font-size:clamp(2.1rem,3.7vw,3.5rem);max-width:19ch;padding-top:40px}
+.page-domaine .rz-hero .chapo{margin-top:14px;font-size:17px}
+.page-domaine .rz-hero-in{min-height:min(500px,calc(100svh - var(--entete)))}
+.page-domaine .rz-hero-actions{margin-top:20px}
+.page-domaine .rz-besoins{margin-top:clamp(28px,3vw,40px)}
+.page-domaine .rz-besoins a{padding:13px 14px 16px 0}
+.page-domaine :is(.rz-reseau,.rz-tete,.rz-accomp,.rz-faq,.rz-deru) h2{font-size:clamp(1.6rem,2.2vw,2rem);font-weight:400;font-stretch:88%;letter-spacing:-.018em;line-height:1.1}
+.page-domaine .chapo{font-size:16px;line-height:1.5}
+.page-domaine .rz-section{padding:clamp(36px,3.4vw,48px) 0}
+.page-domaine .rz-tete{margin-bottom:clamp(18px,1.8vw,26px)}
+.page-domaine .rz-reseau{padding-bottom:clamp(34px,3.2vw,46px)}
+.page-domaine .rz-reseau-tete{padding-top:clamp(28px,2.6vw,38px);padding-bottom:14px}
+.page-domaine .rz-panneaux{margin-top:18px}
+.page-domaine .rz-deru{padding:clamp(34px,3.2vw,46px) 0}
+.page-domaine .rz-deru p{margin-top:12px;font-size:16px;line-height:1.5}
+.page-domaine .rz-deru dt{font-size:clamp(1.45rem,2vw,1.85rem)}
+.page-domaine .rz-deru dl div{padding:12px 0}
+.page-domaine .rz-etapes{margin-top:20px;gap:14px 32px}
+/* Leasing et Appli */
+:is(.page-leasing,.page-appli) .bloc{padding:clamp(36px,3.4vw,50px) 0}
+:is(.page-leasing,.page-appli) .bloc-tete{margin-bottom:clamp(18px,1.8vw,26px)}
+:is(.page-leasing,.page-appli) main .t-l{font-size:clamp(1.6rem,2.2vw,2rem);font-weight:400;font-stretch:88%;letter-spacing:-.018em;line-height:1.1}
+:is(.page-leasing,.page-appli) .chapo{font-size:16px;line-height:1.5}
+.page-leasing .leasing-heros h1,.page-appli .appli-heros h1{font-size:clamp(2.1rem,3.3vw,3.1rem)}
+.page-leasing .leasing-heros-grille,.page-appli .appli-heros-grille{padding:22px 0 clamp(30px,3vw,42px)}
+.page-appli .appli-faits div{padding-block:14px}
+/* Accueil : même logique, plus légère */
+.accueil.dense .bloc{padding:clamp(40px,4vw,60px) 0}
+.accueil.dense .bloc-tete{margin-bottom:clamp(20px,2vw,30px)}
+.accueil.dense main .bloc .t-l,.accueil.dense .parcours .t-l{font-size:clamp(1.75rem,2.7vw,2.5rem);font-weight:360;font-stretch:86%;letter-spacing:-.022em;line-height:1.05}
+.accueil.dense .bloc .chapo{font-size:16px;line-height:1.5}
+.page-domaine .mission{padding:clamp(18px,1.8vw,26px) 0;gap:clamp(22px,2.8vw,42px);grid-template-columns:minmax(0,3.4fr) minmax(0,8fr)}
+@media (min-width:901px){.page-domaine .mission-photo{min-height:250px}}
+@media (max-width:900px){.page-domaine .mission{grid-template-columns:1fr}}
+.page-domaine .mission h3{font-size:clamp(1.35rem,1.7vw,1.6rem);font-weight:430;font-stretch:89%}
+.page-domaine .mission-corps>p{margin-top:8px;font-size:15.5px;max-width:84ch}
+.page-domaine .terrain-famille{margin-top:22px}
+.page-domaine .terrain-famille-nom{font-size:clamp(1.2rem,1.5vw,1.4rem);font-weight:430;padding-bottom:7px;margin-bottom:12px}
+@media (min-width:1101px){.page-domaine .app-photo{aspect-ratio:4/3}}
+.page-gamme .gm-tete h1{font-size:clamp(2.1rem,3.7vw,3.4rem)}
+.page-gamme .gm-tete{padding-bottom:22px}
+.page-gamme .gm-choix{padding-top:clamp(28px,2.8vw,40px)}
+.page-gamme .gm-cout{padding:clamp(34px,3.2vw,46px) 0}
+.page-gamme .gm-cout h2{font-size:clamp(1.6rem,2.2vw,2rem);font-weight:400;font-stretch:88%;letter-spacing:-.018em;line-height:1.1}
+.page-gamme .gm-cas{row-gap:clamp(26px,2.6vw,36px)}
+.page-gamme .gm-cas img{aspect-ratio:16/9}
+.page-appli main #t-faq,.page-appli main #t-donnees{font-size:clamp(1.6rem,2.2vw,2rem);font-weight:400;font-stretch:88%;letter-spacing:-.018em;line-height:1.1}
+.page-appli .rubrique{padding-bottom:clamp(36px,3.4vw,50px)}
+.accueil.dense .philosophie h2{font-size:clamp(1.75rem,2.7vw,2.5rem)}
