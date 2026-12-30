@@ -15,7 +15,7 @@ window.FAMILLES = [
     id: "debitmetres", nom: "Débitmètres", desc: "Débit et vitesse : surface libre, canal de comptage, conduite en charge et mesures ponctuelles.",
     photo: "photo-1585793451936-e321aa5efb24",
     groupes: [
-      { nom: "Surface libre", items: [
+      { nom: "Surface libre", page: "appareils/debitmetres-surface-libre.html", comparer: "Comparer les 4 débitmètres hauteur-vitesse", items: [
         ["RAVEN-EYE", "Débitmètre hauteur-vitesse radar sans contact", "appareils/raven-eye.html"],
         ["BELUGA A/V", "Débitmètre Doppler hauteur-vitesse", "appareils/beluga-av.html"],
         ["LOG’R", "Débitmètre hauteur-vitesse portable autonome", "appareils/logr.html"],

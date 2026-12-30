@@ -111,7 +111,7 @@
       var large = f.groupes.length > 3;
       return '<div class="mega-fam' + (large ? " mega-large" : "") + '"><h3><a href="' + url(CATALOGUE, f.id) + '">' + echap(f.nom) + "</a></h3>" +
         (large ? '<div class="mega-groupes">' : "") + f.groupes.map(function (g) {
-        return '<div class="mega-groupe">' + (f.groupes.length > 1 ? "<h4>" + echap(g.nom) + "</h4>" : "") + "<ul>" + g.items.map(function (it) {
+        return '<div class="mega-groupe">' + (f.groupes.length > 1 ? "<h4>" + (g.page ? '<a href="' + url(g.page) + '">' + echap(g.nom) + "<small>Comparer</small></a>" : echap(g.nom)) + "</h4>" : "") + "<ul>" + g.items.map(function (it) {
           var pr = (win.MENU_PRECISION || {})[it[0]];
           return '<li><a href="' + lienApp(it) + '">' + echap(it[0]) + (pr ? '<small class="mega-pr' + (pr.length > 34 ? " dessous" : "") + '">' + echap(pr) + "</small>" : "") + "</a></li>";
         }).join("") + "</ul></div>";
@@ -1052,7 +1052,7 @@
       return '<section class="cat-famille" id="' + f.id + '" data-famille="' + f.id + '"><div class="conteneur">' +
         '<div class="cat-famille-tete"><h2>' + echap(f.nom) + "<small>" + n + "\u00a0appareil" + (n > 1 ? "s" : "") + "</small></h2><p>" + echap(f.desc) + "</p></div>" +
         f.groupes.map(function (g) {
-          return '<div class="cat-groupe">' + (f.groupes.length > 1 ? "<h3>" + echap(g.nom) + "</h3>" : "") + '<div class="grille-app">' +
+          return '<div class="cat-groupe">' + (f.groupes.length > 1 ? (g.page ? '<h3 class="avec-lien"><span>' + echap(g.nom) + '</span><a href="' + url(g.page) + '">' + echap(g.comparer) + "</a></h3>" : "<h3>" + echap(g.nom) + "</h3>") : "") + '<div class="grille-app">' +
             g.items.map(function (it) {
               var v = win.VISUELS && win.VISUELS[it[0]], slug = slugDe(it[0]);
               var visuel = v
