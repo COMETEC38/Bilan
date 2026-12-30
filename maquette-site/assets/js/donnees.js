@@ -61,7 +61,7 @@ window.FAMILLES = [
     photo: "photo-1671250973481-252cca9c9c51",
     groupes: [
       { nom: "Physico-chimie", items: [
-        ["Sondes et transmetteurs", "pH, oxygène dissous, redox, température, conductivité, MES, turbidité, chlore", "appareils/sondes-transmetteurs.html"] ] },
+        ["Sondes et transmetteurs", "pH, rédox, conductivité, oxygène dissous, turbidité, MES, chlore", "appareils/sondes-transmetteurs.html"] ] },
       { nom: "Boues et MES", items: [
         ["DTR01", "Détecteur de niveau de boue", "appareils/dtr01.html"],
         ["R812", "MESmètre portable", "appareils/r812.html"] ] }
@@ -114,6 +114,7 @@ window.MENU_PRECISION = {
 
 /* Mots reconnus par la recherche du site en plus du nom et du type (anciens appareils, termes des clients) */
 window.MOTS_RECHERCHE = {
+  "Sondes et transmetteurs": "capteur électrode pH redox rédox ORP oxygène O2 conductivité turbidité MES chlore S401 DIG/N DIFF/N VG S406 S411 S423 S423/C/OPT S461 S461/LT S461/TN S461/S S461/ST S494N S315 S305 PSS3 PSS8 SPP Série 30 Série 46 Série 50 Série 80 Série 4001 analyseur DPD support porte-sonde immersion",
   "LDI ROW": "O-2311A O-2311S O-4501S O-4500S O-2301E O-4501E O-4500E ROW hydrocarbure huile pétrole gazole fioul kérosène BTEX pollution déversement film surface fluorescence UV ATEX inox",
   "Sondes piézométriques BF": "BFK BFK-FF BFM WMS-02 WMS piézo sonde lumineuse piézométrique sonore ruban nappe puits forage piézomètre température fond",
   "DTS01": "surverse déversoir trop-plein débordement mise en charge inondation présence d’eau détecteur contact autonome",
