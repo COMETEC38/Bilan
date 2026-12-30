@@ -2996,17 +2996,6 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .cat-groupe h3.avec-lien::after{order:2}.cat-groupe h3.avec-lien a{order:3;text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:600;color:var(--ardoise);text-underline-offset:4px;text-decoration-thickness:1px}.cat-groupe h3.avec-lien a:hover{color:var(--rouge)}
 @media(max-width:620px){.cat-groupe h3.avec-lien{flex-wrap:wrap;gap:4px 12px}.cat-groupe h3.avec-lien::after{order:1}.cat-groupe h3.avec-lien a{flex-basis:100%;padding:6px 0}}
 .gm-note a{color:var(--ardoise);font-weight:600;text-underline-offset:3px}
-.gm-lg-tete{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(22px,3vw,36px)}
-.gm-lg-tete svg{width:100%;max-width:480px;height:auto;justify-self:end;display:block}
-.gm-lg h2{font-size:clamp(1.9rem,3.2vw,3rem);font-weight:320;font-stretch:84%;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}.gm-lg .chapo{margin-top:14px}.lg-ex{margin-top:12px;font-weight:600;color:var(--ardoise)}
-.lg-table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--blanc);border-radius:12px;overflow:hidden}
-.lg-table th,.lg-table td{text-align:left;vertical-align:top;padding:16px clamp(14px,1.8vw,24px);border-top:1px solid var(--trait)}.lg-table thead th,.lg-table thead td{border-top:0;padding-block:18px 14px}
-.lg-table thead td,.lg-table tbody th{width:27%}.lg-table thead th{font-size:1.08rem;font-weight:620;color:var(--ardoise)}.lg-table tbody th{font-weight:600}
-.lg-table small{display:block;font-size:14px;font-weight:400;line-height:1.4;color:var(--encre-2);margin-top:2px}
-.lg-table ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.lg-d{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:270px;white-space:nowrap;color:var(--encre-2);font-size:15px}.lg-d b{font-weight:620;font-size:1.12rem;color:var(--encre);font-variant-numeric:tabular-nums}
-.lg-abs{margin:0;color:var(--encre-2);font-size:15px}
-.lg-notes{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,40px)}.lg-notes b{display:block;font-weight:620;margin-bottom:4px}.lg-notes span{font-size:15px;line-height:1.5;color:var(--encre-2)}
-@media(max-width:700px){.gm-lg-tete,.lg-notes{grid-template-columns:1fr}.gm-lg-tete svg{justify-self:start}.lg-table,.lg-table tbody{display:block}.lg-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lg-table tbody tr{display:grid;grid-template-columns:1fr;padding:16px 16px 18px;border-top:1px solid var(--trait)}.lg-table tbody tr:first-child{border-top:0}.lg-table tbody th,.lg-table tbody td{width:auto;border:0;padding:0}.lg-table tbody th{font-size:1.08rem}.lg-table tbody td{margin-top:12px}.lg-table tbody td::before{content:attr(data-t);display:block;font-size:14px;font-weight:620;color:var(--ardoise);margin-bottom:4px}}
 /* gamme:fin */
 /* torpee-comparatif:debut */
 .cp-carte{background:var(--blanc);border:1px solid var(--trait);border-radius:12px;padding:8px 14px 14px}
@@ -3091,3 +3080,9 @@ body.page-fiche{font-size:16px;line-height:1.55}
 }
 @media (prefers-reduced-motion:reduce){.ld-svg .flux,.ld-g{animation:none}}
 /* torpee-comparatif:fin */
+/* katflow-pose:debut */
+.kl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start}
+.kl-t{width:100%;table-layout:fixed}.tableau.kl-t th:first-child{width:56%}.tableau.kl-t td,.tableau.kl-t thead th:not(:first-child){width:22%}.kl-t td,.kl-t thead th:not(:first-child){white-space:nowrap}.kl-t tbody td{font-weight:620;font-variant-numeric:tabular-nums}.kl-t small{display:block;font-size:13.5px;font-weight:400;color:var(--encre-2)}
+.kl-c svg{width:100%;max-width:440px;height:auto;display:block}.kl-c ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;font-size:15px;line-height:1.5;color:var(--encre-2)}.kl-c b{display:block;color:var(--encre);font-weight:620}
+@media(max-width:700px){.kl{grid-template-columns:1fr}.kl-c{order:-1}}
+/* katflow-pose:fin */
