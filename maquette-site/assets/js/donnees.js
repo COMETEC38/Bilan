@@ -26,7 +26,7 @@ window.FAMILLES = [
         ["OC90", "Afficheur-transmetteur de débit pour canal", "appareils/oc90.html"],
         ["Canal Venturi AMV", "Canal de mesure ISO 4359", "appareils/canal-venturi-amv.html"],
         ["Canal Palmer-Bowlus", "Canal de mesure", "appareils/canal-palmer-bowlus.html"] ] },
-      { nom: "Conduite en charge", items: [
+      { nom: "Conduite en charge", page: "appareils/debitmetres-conduite-en-charge.html", comparer: "Comparer les débitmètres pour conduite en charge", items: [
         ["TORPEE-MAG", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 2500", "appareils/torpee-mag.html"],
         ["TORPEE-Z", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 300"],
         ["KATFLOW 100", "Débitmètre à ultrasons, temps de transit, poste fixe", "appareils/kf100.html"],
