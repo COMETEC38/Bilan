@@ -207,7 +207,7 @@
     if (de("conduite").length) notes.push("Sondes vissées : la conduite doit être isolée et purgée pour les retirer.");
     if (de("vanne").length) notes.push("Montage sous vanne : conduite de Ø 100 mm au minimum, toujours pleine, 4 bar au maximum.");
     if (dv.length) notes.push("En dérivation : pression de " + (dcl ? "1 à 3 bar" : "2 bar au maximum") + " et 40 °C au maximum dans la chambre.");
-    if (a(l, "mes") && e.eau === "usee" && !e.fort) notes.push("Pour de faibles teneurs en MES, en sortie de station par exemple, la turbidité est plus précise.");
+    if (a(l, "mes") && e.eau !== "boues" && !e.fort && !reunie(e)) notes.push("Pour de faibles teneurs en MES, avant un rejet par exemple, la turbidité est plus précise.");
     if (T.t === 50 && T.v === "2 voies" && l.length * e.pts === 1) notes.push("Le transmetteur Série 50 a une voie libre pour une seconde sonde.");
     if (chl) notes.push("Pour le chlore libre, l’analyseur Série 4001 est une autre solution : colorimétrie DPD, étalonnage automatique.");
     return { t: T.t, version: T.v, lignes: lignes, supports: supports, choix: choix, notes: notes, pts: e.pts, n: l.length * e.pts,

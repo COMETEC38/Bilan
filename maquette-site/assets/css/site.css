@@ -2999,6 +2999,17 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-plus{margin-top:8px;padding:8px 11px;border-left:2px solid var(--rouge);background:var(--papier);font-size:13px;line-height:1.4}
 .pc-plus button{display:block;margin-top:4px;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--ardoise);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pc-vers{margin-bottom:12px;padding:10px 12px;border-radius:7px;background:var(--papier);font-size:13px;line-height:1.45}.pc-vers b{display:block;font-size:13.5px}.pc-vers a{font-weight:600;color:var(--ardoise);white-space:nowrap}
+.pc-applis{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden;text-align:left}
+.pc-applis thead th{padding:10px 16px;background:var(--ardoise);color:#fff;font-size:13.5px;font-weight:600}
+.pc-applis tbody th,.pc-applis td{padding:12px 16px;border-top:1px solid var(--trait);vertical-align:top;font-size:14px;line-height:1.45}
+.pc-applis tbody tr:first-child th,.pc-applis tbody tr:first-child td{border-top:0}
+.pc-applis tbody th{width:24%;font-weight:620;font-size:14.5px}.pc-applis tbody th a{color:inherit;text-decoration-color:var(--givre);text-underline-offset:3px}.pc-applis tbody th a:hover{color:var(--rouge)}
+.pc-applis td:nth-child(2){display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:center}
+.pc-applis td p{font-size:14px;line-height:1.45;margin:0}
+.pc-refs{width:26%}.pc-refs a{display:inline-block;margin:0 10px 3px 0;font-weight:560;color:var(--ardoise);text-underline-offset:3px;white-space:nowrap}.pc-refs a:hover{color:var(--rouge)}
+.pc-applis .goutte{width:23px;height:29px}.pc-applis .goutte i{font-size:9.5px;bottom:5.5px}.pc-applis .g-ntu i,.pc-applis .g-mes i{font-size:7.3px;bottom:6.5px}.pc-applis .g-cl i{font-size:9px}
+.pc-analyseur,.pc-sonde{scroll-margin-top:calc(var(--entete) + 64px)}
+@media (max-width:760px){.pc-applis thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pc-applis,.pc-applis tbody,.pc-applis tr,.pc-applis tbody th,.pc-applis td{display:block;width:auto}.pc-applis tbody th{padding:14px 16px 0}.pc-applis td{border:0;padding:6px 16px 0}.pc-applis td:nth-child(2){grid-template-columns:1fr}.pc-applis td.pc-refs{padding:6px 16px 12px}.pc-applis tr+tr{border-top:1px solid var(--trait)}.pc-applis tbody tr+tr th{border-top:0}}
 .pc-fiches{margin-top:10px;border:1px solid var(--trait);border-radius:10px;background:#fff}
 .pc-fiches summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:14px 44px 14px 16px;font-size:15px;font-weight:600;cursor:pointer;list-style:none;position:relative}
 .pc-fiches summary::-webkit-details-marker{display:none}
