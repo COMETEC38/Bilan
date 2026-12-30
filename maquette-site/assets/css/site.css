@@ -3152,3 +3152,4 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .devis-interloc .portrait{width:58px;height:58px}
 @media (max-width:560px){.secteur .portrait{width:68px;height:68px}}
 .dense .secteur{padding-block:10px}
+.secteur .act-visio em{display:none}

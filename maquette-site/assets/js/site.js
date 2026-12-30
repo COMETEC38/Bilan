@@ -630,7 +630,7 @@
   function lienContact(s) {
     return '<a href="' + win.CONTACT.telLien + '" aria-label="Appeler ' + echap(s.nom) + '">' + icone.tel + "</a>" +
       '<a href="mailto:' + win.CONTACT.mail + "?subject=" + encodeURIComponent("Demande pour " + s.nom) + '" aria-label="Écrire à ' + echap(s.nom) + '">' + icone.mail + "</a>" +
-      '<a href="' + win.CONTACT.rdv + '" target="_blank" rel="noopener" aria-label="Prendre rendez-vous en visio">' + icone.rdv + "</a>";
+      '<a href="' + win.CONTACT.rdv + '" target="_blank" rel="noopener" class="act-visio" title="Réserver une visio" aria-label="Réserver une visio avec COMETEC">' + icone.rdv + "<em>Visio</em></a>";
   }
   if (listeSecteurs) {
     listeSecteurs.innerHTML = win.SECTEURS.map(function (s) {
@@ -680,6 +680,26 @@
       else majInterloc(r);
     });
   });
+
+  /* Page Contact : le département saisi dans le formulaire désigne l'interlocuteur */
+  var formC = $("#form-contact");
+  if (formC) {
+    var depC = $("#c-dep"), quiC = $("#c-qui"), quiDefaut = quiC.innerHTML;
+    var majQui = function () {
+      var r = secteurDe(depC.value);
+      quiC.innerHTML = r ? portrait(r.s) + "<p>Votre message est pour <b>" + echap(r.s.nom) + "</b><span>" + echap(r.s.zone) + "</span></p>" : quiDefaut;
+      quiC.classList.toggle("trouve", !!r);
+      choisirSecteur(r);
+    };
+    depC.addEventListener("input", majQui);
+    formC.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var retour = $(".retour", formC), manque = $$("[required]", formC).filter(function (c) { return c.type === "checkbox" ? !c.checked : !c.value.trim() || !c.checkValidity(); })[0];
+      if (manque) { retour.textContent = manque.type === "checkbox" ? "Cochez la case d’accord pour envoyer votre message." : "Renseignez le champ «\u00a0" + $("label[for=" + manque.id + "]", formC).textContent.replace(/\s*\*$/, "") + "\u00a0»."; manque.focus(); return; }
+      var r = secteurDe(depC.value);
+      retour.textContent = "Message prêt" + (r ? ", il sera transmis à " + r.s.nom : "") + ". Sur cette maquette, l’envoi n’est pas encore branché.";
+    });
+  }
 
   /* Bloc interlocuteur de la fiche appareil */
   function majInterloc(r) {

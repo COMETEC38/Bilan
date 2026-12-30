@@ -1,0 +1,60 @@
+/* Page Contact */
+.page-contact main h2{font-size:clamp(1.55rem,2.1vw,1.9rem);font-weight:420;font-stretch:88%;letter-spacing:-.018em;line-height:1.12}
+.ct-tete{background:var(--blanc);border-bottom:1px solid var(--trait);padding-bottom:38px}
+.ct-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.4vw,76px);align-items:start;padding-top:10px}
+.ct-gauche{padding-top:12px}
+.ct-tete h1{font-size:clamp(2rem,2.9vw,2.7rem);font-weight:340;font-stretch:84%;letter-spacing:-.026em;line-height:1.04}
+.page-contact .ct-tete .chapo{margin-top:12px;font-size:17px;line-height:1.5;max-width:40ch}
+.ct-voies{margin-top:24px;display:grid;gap:10px}
+.ct-voies a{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:14px 18px 14px 14px;border-radius:12px;background:var(--brume);text-decoration:none;transition:background .25s}
+.ct-voies a:hover{background:var(--givre)}
+.ct-voies i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ardoise)}
+.ct-voies i svg{width:22px;height:22px}
+.ct-voies span{font-size:15px;line-height:1.35;color:var(--encre-2)}
+.ct-voies b{display:block;font-size:1.16rem;font-weight:600;color:var(--encre);line-height:1.3}
+.ct-voies a>svg{width:20px;height:20px;color:var(--ardoise);transition:transform .3s var(--doux)}
+.ct-voies a:hover>svg{transform:translateX(4px)}
+.ct-voies .ct-visio{background:var(--ardoise)}
+.ct-voies .ct-visio:hover{background:var(--abysse)}
+.ct-visio span{color:rgba(255,255,255,.84)}.ct-visio b,.ct-voies .ct-visio>svg{color:#fff}
+/* Formulaire */
+.ct-form{margin:0;padding:24px 28px 20px;border:1px solid var(--trait);border-radius:14px;background:var(--papier);gap:12px 16px}
+.ct-form h2{grid-column:1/-1;margin-bottom:2px}
+.ct-form .champ{gap:4px}
+.ct-form .champ input,.ct-form .champ textarea{background:#fff;padding:10px 13px;min-width:0;width:100%}
+.ct-form .champ textarea{min-height:92px}
+.ct-lieu{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px}
+.ct-qui{display:flex;align-items:center;gap:12px;align-self:end;min-height:58px;font-size:14px;line-height:1.35;color:var(--encre-2)}
+.ct-qui .portrait{width:56px;height:56px}
+.ct-qui b{color:var(--encre);font-weight:620}.ct-qui span{display:block}
+.ct-form .btn{grid-column:auto;min-width:150px}
+.ct-form .retour{grid-column:auto;align-self:center;margin:0}
+/* Interlocuteur */
+.ct-inter{padding:36px 0 40px}
+.ct-inter-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px}
+.ct-inter-t p{color:var(--encre-2);font-size:16px}
+.ct-inter .contact-grille{margin-top:8px;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:center}
+.ct-haut{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.ct-haut .dep-recherche{margin:0 0 12px}
+.ct-note{display:flex;align-items:flex-start;gap:10px;color:var(--encre-2);font-size:14.5px;line-height:1.35;text-align:right;max-width:420px;margin-right:22px}
+.ct-note b{display:block;color:var(--encre);font-size:16px;font-weight:620}
+.ct-note svg{flex:none;width:42px;height:53px;color:var(--rouge);margin-top:8px}
+.ct-inter .secteurs{margin-top:0}
+.ct-inter .secteur{padding-block:8px}
+.ct-inter .secteur .actions .act-visio{width:auto;padding:0 15px 0 12px;border-radius:99px;display:flex;align-items:center;gap:8px;background:var(--ardoise);border-color:var(--ardoise);color:#fff;text-decoration:none}
+.ct-inter .secteur .actions .act-visio:hover{background:var(--abysse)}
+.ct-inter .secteur .act-visio em{display:inline;font-style:normal;font-size:14.5px;font-weight:600}
+.ct-sites{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:26px;font-size:14.5px;line-height:1.4;color:var(--encre-2)}
+.ct-sites b{display:block;color:var(--encre);font-weight:620}
+@media (max-width:1000px){
+ .ct-g{grid-template-columns:1fr;gap:12px}.ct-gauche{display:contents}.page-contact .ct-tete .chapo{margin:0;max-width:none}.ct-voies{margin:8px 0 14px}.ct-sites{order:3;margin-top:14px}
+ .ct-inter .contact-grille{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:620px){
+ .ct-form{grid-template-columns:1fr;padding:20px 16px}
+ .ct-form .btn{width:100%}
+ .ct-haut{flex-direction:column;align-items:stretch;gap:4px}
+ .ct-note{order:2;text-align:left;margin:6px 0 10px;max-width:none}
+ .ct-note svg{width:34px;height:43px;margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){.ct-voies a>svg{transition:none}}
