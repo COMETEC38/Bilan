@@ -84,6 +84,7 @@
   function portrait(s) {
     return s.photo ? '<img class="portrait" src="' + racine + "assets/img/equipe/" + s.photo + '.webp?v=2" alt="" width="76" height="76" loading="lazy" decoding="async">' : "";
   }
+  function telDe(s) { return "tel:+33" + s.tel.replace(/\s/g, "").slice(1); }
   function secteurDe(dep) {
     if (!dep) return null;
     var d = String(dep).trim().toUpperCase();
@@ -628,8 +629,8 @@
     rdv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
   };
   function lienContact(s) {
-    return '<a href="' + win.CONTACT.telLien + '" aria-label="Appeler ' + echap(s.nom) + '">' + icone.tel + "</a>" +
-      '<a href="mailto:' + win.CONTACT.mail + "?subject=" + encodeURIComponent("Demande pour " + s.nom) + '" aria-label="Écrire à ' + echap(s.nom) + '">' + icone.mail + "</a>" +
+    return '<a class="act-tel" href="' + telDe(s) + '" title="Appeler ' + echap(s.nom) + '" aria-label="Appeler ' + echap(s.nom) + " au " + s.tel + '">' + icone.tel + '<em class="num">' + s.tel + "</em></a>" +
+      '<a href="mailto:' + s.mail + '" title="' + s.mail + '" aria-label="Écrire à ' + echap(s.nom) + '">' + icone.mail + "</a>" +
       '<a href="' + win.CONTACT.rdv + '" target="_blank" rel="noopener" class="act-visio" title="Réserver une visio" aria-label="Réserver une visio avec COMETEC">' + icone.rdv + "<em>Visio</em></a>";
   }
   if (listeSecteurs) {
@@ -692,12 +693,30 @@
       choisirSecteur(r);
     };
     depC.addEventListener("input", majQui);
+    /* Photos jointes : 3 au plus, aperçu et retrait */
+    var champP = $("#c-photos"), vuesP = $("#c-vues"), photos = [];
+    var dessinerP = function () {
+      vuesP.innerHTML = photos.map(function (f, i) {
+        return '<li><img src="' + f.url + '" alt="' + echap(f.nom) + '"><button type="button" data-i="' + i + '" aria-label="Retirer ' + echap(f.nom) + '">×</button></li>';
+      }).join("");
+      $(".ct-joindre", formC).classList.toggle("plein", photos.length >= 3);
+    };
+    champP.addEventListener("change", function () {
+      Array.prototype.forEach.call(champP.files, function (f) {
+        if (photos.length < 3 && /^image\//.test(f.type)) photos.push({ nom: f.name, fichier: f, url: URL.createObjectURL(f) });
+      });
+      champP.value = ""; dessinerP();
+    });
+    vuesP.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      URL.revokeObjectURL(photos.splice(+b.getAttribute("data-i"), 1)[0].url); dessinerP(); champP.focus();
+    });
     formC.addEventListener("submit", function (e) {
       e.preventDefault();
       var retour = $(".retour", formC), manque = $$("[required]", formC).filter(function (c) { return c.type === "checkbox" ? !c.checked : !c.value.trim() || !c.checkValidity(); })[0];
       if (manque) { retour.textContent = manque.type === "checkbox" ? "Cochez la case d’accord pour envoyer votre message." : "Renseignez le champ «\u00a0" + $("label[for=" + manque.id + "]", formC).textContent.replace(/\s*\*$/, "") + "\u00a0»."; manque.focus(); return; }
       var r = secteurDe(depC.value);
-      retour.textContent = "Message prêt" + (r ? ", il sera transmis à " + r.s.nom : "") + ". Sur cette maquette, l’envoi n’est pas encore branché.";
+      retour.textContent = "Message prêt" + (photos.length ? " avec " + photos.length + " photo" + (photos.length > 1 ? "s" : "") : "") + (r ? ", il sera transmis à " + r.s.nom : "") + ". Sur cette maquette, l’envoi n’est pas encore branché.";
     });
   }
 
@@ -705,7 +724,7 @@
   function majInterloc(r) {
     var res = $("#interloc-res"); if (!res) return;
     res.innerHTML = r ? '<div class="interloc-qui">' + portrait(r.s) + "<div><b>" + echap(r.s.nom) + "</b><span>Technico-commercial " + echap(r.s.zone) + "</span></div></div>" +
-      '<div class="actions"><a class="btn btn-clair" href="' + win.CONTACT.telLien + '">Appeler</a><a class="btn btn-trait" href="' + win.CONTACT.rdv + '" target="_blank" rel="noopener">Rendez-vous en visio</a></div>'
+      '<div class="actions"><a class="btn btn-clair num" href="' + telDe(r.s) + '" aria-label="Appeler ' + echap(r.s.nom) + '">' + r.s.tel + '</a><a class="btn btn-trait" href="' + win.CONTACT.rdv + '" target="_blank" rel="noopener">Rendez-vous en visio</a></div>'
       : "<span>Saisissez le numéro de département de votre site.</span>";
   }
 

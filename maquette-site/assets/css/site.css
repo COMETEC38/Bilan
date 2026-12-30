@@ -3152,4 +3152,8 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .devis-interloc .portrait{width:58px;height:58px}
 @media (max-width:560px){.secteur .portrait{width:68px;height:68px}}
 .dense .secteur{padding-block:10px}
-.secteur .act-visio em{display:none}
+.secteur .act-visio em,.secteur .act-tel em{display:none}
+@media (min-width:1241px),(min-width:621px) and (max-width:900px){
+ .page-contact .secteur .actions .act-tel,.page-entreprise .secteur .actions .act-tel{width:auto;padding:0 15px 0 12px;border-radius:99px;display:flex;align-items:center;gap:8px;text-decoration:none}
+ .page-contact .secteur .act-tel em,.page-entreprise .secteur .act-tel em{display:inline;font-style:normal;font-size:14.5px;font-weight:600;white-space:nowrap}
+}
