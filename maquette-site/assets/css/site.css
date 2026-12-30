@@ -2959,6 +2959,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-mesures label:hover>span{border-color:var(--ardoise)}
 .pc-mesures input:checked+span{border-color:var(--ardoise);background:#EEF4F4;box-shadow:inset 0 0 0 1px var(--ardoise)}
 .pc-mesures input:not(:checked)+span .goutte::before{background:#8FA9A9}
+.pc-duo{display:inline-flex}.pc-duo .g-t{margin-left:-5px;transform:scale(.8);transform-origin:50% 100%}.pc-duo .g-t i{font-size:12px}
 .pc-mesures input:focus-visible+span{outline:2px solid var(--rouge);outline-offset:1px}
 #pc-form .qte{width:max-content}
 #pc-form legend{float:left;width:100%}#pc-form legend+*{clear:both}
