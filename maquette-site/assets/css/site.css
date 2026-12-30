@@ -487,7 +487,7 @@ button{font:inherit;color:inherit}
 /* ---------- Interlocuteurs ---------- */
 .contact-grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
 @media (max-width:900px){.contact-grille{grid-template-columns:1fr}.carte-france{max-width:520px;margin:0 auto;width:100%}}
-@media (max-width:560px){.secteur{grid-template-columns:14px 52px 1fr;row-gap:10px}.secteur .actions{grid-column:3}}
+@media (max-width:560px){.secteur{grid-template-columns:14px 68px 1fr;row-gap:10px}.secteur .actions{grid-column:3}}
 .carte-france{position:relative}
 .carte-france svg{width:100%;height:auto;display:block}
 .carte-france path{stroke:var(--papier);stroke-width:1.1;stroke-linejoin:round;transition:fill .3s,opacity .3s;cursor:pointer}
@@ -506,7 +506,7 @@ button{font:inherit;color:inherit}
 .dep-recherche input{width:96px;height:48px;border:1px solid var(--trait);border-radius:10px;padding:0 14px;font:inherit;font-size:17px;background:#fff}
 .dep-recherche input:focus{outline:2px solid var(--ardoise);outline-offset:1px}
 .secteurs{margin-top:26px;border-top:1px solid var(--encre)}
-.secteur{display:grid;grid-template-columns:14px 52px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--trait);transition:background .3s}
+.secteur{display:grid;grid-template-columns:14px 76px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--trait);transition:background .3s}
 .secteur i{width:14px;height:14px;border-radius:3px}
 .secteur b{display:block;font-size:18px;font-weight:560}
 .secteur span{font-size:14.5px;color:var(--encre-2)}
@@ -3146,7 +3146,9 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .accueil.dense .philosophie h2{font-size:clamp(1.75rem,2.7vw,2.5rem)}
 
 /* Portraits des technico-commerciaux */
-.portrait{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--brume)}
+.portrait{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;background:var(--brume)}
 .interloc-qui{display:flex;align-items:center;gap:14px}
 .devis-interloc .interloc-qui{gap:10px}
-.devis-interloc .portrait{width:42px;height:42px}
+.devis-interloc .portrait{width:58px;height:58px}
+@media (max-width:560px){.secteur .portrait{width:68px;height:68px}}
+.dense .secteur{padding-block:10px}

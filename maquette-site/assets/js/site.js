@@ -82,7 +82,7 @@
   });
   var secteurDefaut = (win.SECTEURS || []).filter(function (s) { return s.deps === "*"; })[0];
   function portrait(s) {
-    return s.photo ? '<img class="portrait" src="' + racine + "assets/img/equipe/" + s.photo + '.webp?v=2" alt="" width="52" height="52" loading="lazy" decoding="async">' : "";
+    return s.photo ? '<img class="portrait" src="' + racine + "assets/img/equipe/" + s.photo + '.webp?v=2" alt="" width="76" height="76" loading="lazy" decoding="async">' : "";
   }
   function secteurDe(dep) {
     if (!dep) return null;
