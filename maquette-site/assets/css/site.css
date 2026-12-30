@@ -2924,8 +2924,8 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-tech{font-size:13.5px;line-height:1.4}
 .pc-usage{font-size:13.5px;line-height:1.4;color:var(--encre-2);margin:4px 0 12px}
 .pc-pied{display:grid;gap:5px;margin-top:auto;padding-top:10px;border-top:1px solid var(--trait);font-size:12.5px;color:var(--encre-2)}
-.pc-pied a,.pc-trans>a{font-weight:600;font-size:13px;color:var(--ardoise);text-underline-offset:3px}
-.pc-pied a:hover,.pc-trans>a:hover{color:var(--rouge)}
+.pc-pied a,.pc-trans>a,.pc-fiche{font-weight:600;font-size:13px;color:var(--ardoise);text-underline-offset:3px}
+.pc-pied a:hover,.pc-trans>a:hover,.pc-fiche:hover{color:var(--rouge)}
 .pc-transs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden}
 .pc-trans{display:grid;grid-template-rows:subgrid;grid-row:span 5;padding:16px 16px 18px;border-left:1px solid var(--trait);scroll-margin-top:calc(var(--entete) + 64px);min-width:0}
 .pc-trans:first-child{border-left:0}
@@ -2945,6 +2945,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-analyseur ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;list-style:none;margin:0;padding:0}
 .pc-analyseur li{font-size:13px;color:var(--encre-2);line-height:1.35}
 .pc-analyseur li b{display:block;font-size:14px;font-weight:620;color:var(--encre)}
+.pc-fiche{display:inline-block;margin-top:14px}
 .pc-montages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pc-montage{display:flex;flex-direction:column;background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden;scroll-margin-top:calc(var(--entete) + 64px)}
 .pc-montage>img{display:block;width:100%;height:auto;border-bottom:1px solid var(--trait)}
