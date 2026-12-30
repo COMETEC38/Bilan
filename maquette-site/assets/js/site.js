@@ -960,7 +960,7 @@
     var ecrire = function () {
       var k = LD[ldCas].c[ldCond], dn = +ldDn.value / 1000, nom = LD[ldCas].n.replace(" (< 45°)", "");
       ldDn.style.setProperty("--p", ((ldDn.value - 100) / 24) + "%");
-      $("#ld-dnv").textContent = ldDn.value; $(".ld-dn2", ld).textContent = ldDn.value;
+      $("#ld-dnv").textContent = ldDn.value;
       ldVues.forEach(function (v) {
         var av = +v.getAttribute("data-s") > 0, n = av ? k.av : k.am;
         $(".ld-q", v).textContent = nom + (av ? " après la sonde (en aval)" : " avant la sonde (en amont)");
@@ -968,7 +968,6 @@
         $("title", v).textContent = nom + (k.l ? ", " + k.l.toLowerCase() : "") + (av ? ", en aval" : ", en amont") + " de la sonde : " + n + " diamètres au minimum";
       });
       $(".ld-t", ld).textContent = k.t;
-      $$(".ld-barres b", ld).forEach(function (b) { var d = +b.getAttribute("data-d"); b.textContent = (d * dn).toFixed(1).replace(".", ",") + nbsp + "m (" + d + nbsp + "D)"; });
     };
     var conditions = function () {
       var c = LD[ldCas].c; ldCondG.innerHTML = c.length < 2 ? "" : c.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === ldCond) + '">' + x.l + "</button>"; }).join("");
