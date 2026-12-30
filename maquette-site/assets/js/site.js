@@ -81,6 +81,9 @@
     if (s.deps !== "*") s.deps.split(" ").forEach(function (d) { depVersSecteur[d] = s; });
   });
   var secteurDefaut = (win.SECTEURS || []).filter(function (s) { return s.deps === "*"; })[0];
+  function portrait(s) {
+    return s.photo ? '<img class="portrait" src="' + racine + "assets/img/equipe/" + s.photo + '.webp" alt="" width="52" height="52" loading="lazy" decoding="async">' : "";
+  }
   function secteurDe(dep) {
     if (!dep) return null;
     var d = String(dep).trim().toUpperCase();
@@ -631,7 +634,7 @@
   }
   if (listeSecteurs) {
     listeSecteurs.innerHTML = win.SECTEURS.map(function (s) {
-      return '<li class="secteur" data-s="' + s.id + '"><i style="background:' + s.couleur + '"></i><div><b>' + echap(s.nom) + "</b><span>" + echap(s.zone) + '</span></div><div class="actions">' + lienContact(s) + "</div></li>";
+      return '<li class="secteur" data-s="' + s.id + '"><i style="background:' + s.couleur + '"></i>' + portrait(s) + '<div><b>' + echap(s.nom) + "</b><span>" + echap(s.zone) + '</span></div><div class="actions">' + lienContact(s) + "</div></li>";
     }).join("");
   }
   var bulle = $(".bulle");
@@ -681,7 +684,7 @@
   /* Bloc interlocuteur de la fiche appareil */
   function majInterloc(r) {
     var res = $("#interloc-res"); if (!res) return;
-    res.innerHTML = r ? "<b>" + echap(r.s.nom) + "</b><span>Technico-commercial " + echap(r.s.zone) + "</span>" +
+    res.innerHTML = r ? '<div class="interloc-qui">' + portrait(r.s) + "<div><b>" + echap(r.s.nom) + "</b><span>Technico-commercial " + echap(r.s.zone) + "</span></div></div>" +
       '<div class="actions"><a class="btn btn-clair" href="' + win.CONTACT.telLien + '">Appeler</a><a class="btn btn-trait" href="' + win.CONTACT.rdv + '" target="_blank" rel="noopener">Rendez-vous en visio</a></div>'
       : "<span>Saisissez le numéro de département de votre site.</span>";
   }

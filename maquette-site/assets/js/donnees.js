@@ -159,13 +159,13 @@ window.TERRAINS_MENU = ["reseaux", "step", "eau-potable", "rivieres", "souterrai
 
 /* Secteurs commerciaux (carte des secteurs COMETEC, octobre 2026) */
 window.SECTEURS = [
-  { id: "nord-ouest", nom: "Benoît Paris", zone: "Nord-Ouest et Île-de-France", couleur: "#3C8DBC",
+  { id: "nord-ouest", nom: "Benoît Paris", photo: "benoit-paris", zone: "Nord-Ouest et Île-de-France", couleur: "#3C8DBC",
     deps: "02 14 18 22 27 28 29 35 36 37 41 44 45 49 50 53 56 59 60 61 62 72 75 76 77 78 80 91 92 93 94 95" },
-  { id: "est", nom: "Hugo Saccani", zone: "Rhône-Alpes et Grand Est", couleur: "#1A4D4D",
+  { id: "est", nom: "Hugo Saccani", photo: "hugo-saccani", zone: "Rhône-Alpes et Grand Est", couleur: "#1A4D4D",
     deps: "01 03 08 10 21 25 38 39 42 51 52 54 55 57 58 63 67 68 69 70 71 73 74 88 89 90" },
-  { id: "sud-ouest", nom: "Alexis Crozatier", zone: "Sud-Ouest et Outre-mer", couleur: "#E9A93A",
+  { id: "sud-ouest", nom: "Alexis Crozatier", photo: "alexis-crozatier", zone: "Sud-Ouest et Outre-mer", couleur: "#E9A93A",
     deps: "*" /* tous les autres départements de métropole, et l'outre-mer */ },
-  { id: "sud-est", nom: "Olivier Paillard", zone: "Sud-Est et Export", couleur: "#8CCFC2",
+  { id: "sud-est", nom: "Olivier Paillard", photo: "olivier-paillard", zone: "Sud-Est et Export", couleur: "#8CCFC2",
     deps: "04 05 06 07 11 12 13 15 26 30 34 43 48 66 83 84 2A 2B" }
 ];
 
