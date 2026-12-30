@@ -49,7 +49,7 @@
 .et-scene.ga .et-img{order:-1}
 .et-scene.ga:not(.pays) .conteneur{grid-template-columns:minmax(0,440px) minmax(0,1fr)}
 .et-scene.ga.pays .conteneur{grid-template-columns:minmax(0,600px) minmax(0,1fr)}
-.et-scene h2,.et-courbe h2,.et-syn h2,.et-mur h2,.et-suite h2,.et-retenir h2,.et-autres-tete h2{font-size:clamp(1.75rem,2.7vw,2.5rem);font-weight:360;font-stretch:86%;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}
+.et-scene h2,.et-courbe h2,.et-syn h2,.et-terr h2,.et-mur h2,.et-suite h2,.et-retenir h2,.et-autres-tete h2{font-size:clamp(1.75rem,2.7vw,2.5rem);font-weight:360;font-stretch:86%;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}
 .et-txt p{margin-top:16px;font-size:17.5px;line-height:1.62;max-width:60ch}
 .et-txt h2+p{margin-top:22px}
 .et-txt a{color:var(--ardoise);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -200,3 +200,14 @@
 @media (max-width:680px){.syn{overflow-x:auto}.syn svg{min-width:900px}.syn-l{grid-template-columns:1fr}.ec-cadre{font-size:13px;line-height:1.3}.ec-chiffre span{max-width:none}}
 .syn-bat{margin-top:24px;padding:14px 18px;background:var(--brume);border-radius:8px;max-width:none}
 .syn-bat b{font-weight:640}
+/* Même appareil, deux terrains */
+.et-terr{background:#fff;padding:clamp(48px,5.2vw,80px) 0;border-block:1px solid var(--trait)}
+.et-terr-t{margin-top:26px;overflow-x:auto}
+.et-terr table{width:100%;border-collapse:collapse;min-width:640px}
+.et-terr th,.et-terr td{text-align:left;vertical-align:top;padding:14px 20px;border-top:1px solid var(--trait);line-height:1.45}
+.et-terr thead td,.et-terr thead th{border-top:0}
+.et-terr thead th{font-size:1.2rem;font-weight:560;width:39%}
+.et-terr thead th a{display:block;width:max-content;margin-top:4px;font-size:15px;color:var(--ardoise);text-underline-offset:3px;text-decoration-thickness:1px}
+.et-terr thead th a:hover{color:var(--rouge)}
+.et-terr tbody th{font-weight:620;font-size:15.5px;color:var(--encre-2);padding-left:0}
+.et-terr .ici{background:var(--brume)}
