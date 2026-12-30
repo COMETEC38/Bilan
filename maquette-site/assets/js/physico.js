@@ -97,10 +97,14 @@
     var pts = Math.min(8, Math.max(1, parseInt(form.querySelector("#pc-n").value, 10) || 1)), log = form.querySelector("#pc-log").checked;
     if (!m.length) { ETAT = null; res.innerHTML = '<div class="cfg-vide"><b>Votre configuration s’affiche ici</b><span>Choisissez au moins une mesure.</span></div>'; return; }
     var l = sondes(m, eau), n = l.length * pts, t = transmetteur(l, n, log, lieu), an = t < 50, nb = Math.ceil(n / 8), notes = [], change = {};
+    /* pH + température en numérique : la solution analogique équivalente tient-elle sur une Série 46 ?
+       La S414 se monte dans un support d'immersion ou une chambre de passage, pas vissée sur la conduite (sa fiche ne le prévoit pas). */
+    var alt46 = t === 50 && lieu !== "conduite" && n <= 2 && eau !== "indus" && a(m, "pht") && l.every(function (s) { return s.p === "ph" || (s.an && !(s.p === "us" && (lieu === "derivation" || lieu === "vanne"))); });
     var lignes = l.map(function (s) {
       var u = support(s, lieu, an, l);
       if (u.r) (change[u.r] = change[u.r] || []).push(NOM[s.p]);
-      return { ref: (an ? s.an : s.d) + (u.pg ? ", version PG 13,5" : ""), t: an && s.tan ? s.tan : s.t, sup: u.s, img: an && s.ian ? s.ian : s.img };
+      return { ref: (an ? s.an : s.d) + (u.pg ? ", version PG 13,5" : ""), t: an && s.tan ? s.tan : s.t, sup: u.s, img: an && s.ian ? s.ian : s.img,
+        plus: s.p !== "ph" ? "" : an && !s.t414 && lieu === "conduite" ? "Avec la température : choisissez « pH + température »." : an && !s.t414 ? "Avec la température : ajoutez la sonde S414, " + (t === 46 ? "sur cette même Série 46." : "sur une Série 46.") : alt46 ? "Autre solution : S401/VG et sonde de température S414, sur une Série 46." : "" };
     });
     var DIT = { derivation: "montage en dérivation", vanne: "montage sous vanne, sur une conduite de Ø 100 mm au minimum", conduite: "montage vissé, sur une conduite que l’on peut isoler" };
     Object.keys(change).forEach(function (r) { notes.push(change[r].join(", ") + " : " + DIT[r] + ", car celui que vous demandez n’existe pas pour cette mesure."); });
@@ -110,7 +114,6 @@
     if (compte("S305/M") > 1) notes.push("Une seule chambre S305/M, composée pour votre point de mesure, reçoit ces " + compte("S305/M") + " sondes.");
     if (an && lieu === "immersion" && a(m, "ph") && a(m, "mv") && eau !== "indus") notes.push("Un seul tube, le S315/2, peut porter les deux électrodes de pH et de rédox.");
     if (t === 50 && n === 1) notes.push("La Série 50 accepte jusqu’à 4 sondes : vous pourrez en ajouter.");
-    if (an && a(m, "ph")) notes.push("L’électrode S401/VG ne mesure pas la température. Si vous en avez besoin, choisissez « pH + température ».");
     if (t === 46 && n === 2 && !a(m, "cl")) notes.push("Pour ajouter d’autres sondes plus tard, la Série 50 en accepte jusqu’à 4, en version numérique.");
     if (nb > 1) notes.push(n + " sondes au total : la répartition sur " + nb + " transmetteurs est à étudier avec votre interlocuteur.");
     else if (a(m, "cl") && pts > 2) notes.push("Au-delà de 2 sondes de chlore, le raccordement est à étudier avec votre interlocuteur.");
@@ -119,7 +122,7 @@
     ETAT = { t: t, nb: nb, lieu: lieu, m: m, lignes: lignes, pts: pts };
     res.innerHTML = '<div class="cfg-carte"><p class="cfg-sur">Configuration proposée</p>' +
       '<div class="pc-bloc maitre"><img src="' + IMG + "serie-" + t + '.webp" alt=""><div><b>' + (nb > 1 ? nb + " × " : "") + "Transmetteur Série " + t + "</b><span>" + TRANS[t][1] + "</span></div></div>" +
-      lignes.map(function (x) { return '<div class="pc-bloc"><img src="' + IMG + x.img + '.webp" alt=""><div><b>' + (pts > 1 ? pts + " × " : "") + x.ref + "</b><span>" + x.t + '</span><span class="pc-sup">Support : ' + x.sup + "</span></div></div>"; }).join("") +
+      lignes.map(function (x) { return '<div class="pc-bloc"><img src="' + IMG + x.img + '.webp" alt=""><div><b>' + (pts > 1 ? pts + " × " : "") + x.ref + "</b><span>" + x.t + '</span><span class="pc-sup">Support : ' + x.sup + "</span>" + (x.plus ? '<span class="pc-plus">' + x.plus + "</span>" : "") + "</div></div>"; }).join("") +
       (notes.length ? '<ul class="cfg-notes">' + notes.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
       '<div class="cfg-actions"><button type="button" class="btn btn-rouge" data-pc-devis>Ajouter au devis</button></div><p class="cfg-retour" aria-live="polite"></p></div>';
     res.querySelector("[data-pc-devis]").addEventListener("click", ajouter);

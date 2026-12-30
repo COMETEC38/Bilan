@@ -2970,6 +2970,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-bloc b{display:block;font-size:16px;font-weight:640;line-height:1.25}
 .pc-bloc span{display:block;font-size:13.5px;color:var(--encre-2);line-height:1.4}
 .pc-bloc .pc-sup{color:var(--ardoise);font-weight:560;margin-top:2px}
+.pc-bloc .pc-plus{margin-top:7px;padding:6px 10px;border-left:2px solid var(--rouge);background:var(--papier);color:var(--encre);font-size:13px}
 .pc-bloc.maitre{border-top:0;padding-top:8px}.pc-bloc.maitre b{font-size:21px;font-weight:420;font-stretch:88%;color:var(--ardoise)}
 .pc-fiches{margin-top:10px;border:1px solid var(--trait);border-radius:10px;background:#fff}
 .pc-fiches summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:14px 44px 14px 16px;font-size:15px;font-weight:600;cursor:pointer;list-style:none;position:relative}
