@@ -28,7 +28,7 @@
      La sonde de chaque mesure : version numérique (d), version pour transmetteur analogique (an) */
   function sondes(m, eau) {
     var l = [], double = a(m, "mes") && a(m, "ntu") && eau !== "claire";
-    /* avec une sonde de chlore, le pH et la température passent par l'électrode analogique et sa Pt100 : la Série 46 suffit */
+    /* avec une sonde de chlore, le pH et la température passent par l'électrode analogique et sa Pt100 : le Série 46 suffit */
     var avecChlore = m.length === 2 && a(m, "cl");
     m.forEach(function (p) {
       if (p === "ph") l.push(eau === "indus" ? { p: p, d: "S401 DIFF/N", img: "s401-diff", t: "pH différentiel, 0 à 14 pH" } : { p: p, d: "S401 DIG/N", an: "S401/VG", img: "s401-dig", ian: "s401-vg", t: "pH, 0 à 14 pH" });
@@ -97,14 +97,14 @@
     var pts = Math.min(8, Math.max(1, parseInt(form.querySelector("#pc-n").value, 10) || 1)), log = form.querySelector("#pc-log").checked;
     if (!m.length) { ETAT = null; res.innerHTML = '<div class="cfg-vide"><b>Votre configuration s’affiche ici</b><span>Choisissez au moins une mesure.</span></div>'; return; }
     var l = sondes(m, eau), n = l.length * pts, t = transmetteur(l, n, log, lieu), an = t < 50, nb = Math.ceil(n / 8), notes = [], change = {};
-    /* pH + température en numérique : la solution analogique équivalente tient-elle sur une Série 46 ?
+    /* pH + température en numérique : la solution analogique équivalente tient-elle sur un Série 46 ?
        La S414 se monte dans un support d'immersion ou une chambre de passage, pas vissée sur la conduite (sa fiche ne le prévoit pas). */
     var alt46 = t === 50 && lieu !== "conduite" && n <= 2 && eau !== "indus" && a(m, "pht") && l.every(function (s) { return s.p === "ph" || (s.an && !(s.p === "us" && (lieu === "derivation" || lieu === "vanne"))); });
     var lignes = l.map(function (s) {
       var u = support(s, lieu, an, l);
       if (u.r) (change[u.r] = change[u.r] || []).push(NOM[s.p]);
       return { ref: (an ? s.an : s.d) + (u.pg ? ", version PG 13,5" : ""), t: an && s.tan ? s.tan : s.t, sup: u.s, img: an && s.ian ? s.ian : s.img,
-        plus: s.p !== "ph" ? "" : an && !s.t414 && lieu === "conduite" ? "Avec la température : choisissez « pH + température »." : an && !s.t414 ? "Avec la température : ajoutez la sonde S414, " + (t === 46 ? "sur cette même Série 46." : "sur une Série 46.") : alt46 ? "Autre solution : S401/VG et sonde de température S414, sur une Série 46." : "" };
+        plus: s.p !== "ph" ? "" : an && !s.t414 && lieu === "conduite" ? "Avec la température : choisissez « pH + température »." : an && !s.t414 ? "Avec la température : ajoutez la sonde S414, " + (t === 46 ? "sur ce même transmetteur Série 46." : "sur un transmetteur Série 46.") : alt46 ? "Autre solution : S401/VG et sonde de température S414, sur un transmetteur Série 46." : "" };
     });
     var DIT = { derivation: "montage en dérivation", vanne: "montage sous vanne, sur une conduite de Ø 100 mm au minimum", conduite: "montage vissé, sur une conduite que l’on peut isoler" };
     Object.keys(change).forEach(function (r) { notes.push(change[r].join(", ") + " : " + DIT[r] + ", car celui que vous demandez n’existe pas pour cette mesure."); });
@@ -113,8 +113,8 @@
     if (compte("S305PX494") > 1) notes.push("Une seule chambre S305PX494 reçoit ces deux sondes.");
     if (compte("S305/M") > 1) notes.push("Une seule chambre S305/M, composée pour votre point de mesure, reçoit ces " + compte("S305/M") + " sondes.");
     if (an && lieu === "immersion" && a(m, "ph") && a(m, "mv") && eau !== "indus") notes.push("Un seul tube, le S315/2, peut porter les deux électrodes de pH et de rédox.");
-    if (t === 50 && n === 1) notes.push("La Série 50 accepte jusqu’à 4 sondes : vous pourrez en ajouter.");
-    if (t === 46 && n === 2 && !a(m, "cl")) notes.push("Pour ajouter d’autres sondes plus tard, la Série 50 en accepte jusqu’à 4, en version numérique.");
+    if (t === 50 && n === 1) notes.push("Le transmetteur Série 50 accepte jusqu’à 4 sondes : vous pourrez en ajouter.");
+    if (t === 46 && n === 2 && !a(m, "cl")) notes.push("Pour ajouter d’autres sondes plus tard, le transmetteur Série 50 en accepte jusqu’à 4, en version numérique.");
     if (nb > 1) notes.push(n + " sondes au total : la répartition sur " + nb + " transmetteurs est à étudier avec votre interlocuteur.");
     else if (a(m, "cl") && pts > 2) notes.push("Au-delà de 2 sondes de chlore, le raccordement est à étudier avec votre interlocuteur.");
     if (a(m, "cl")) notes.push(eau === "boues" ? "La mesure du chlore dans les boues est à étudier avec votre interlocuteur." : "Pour le chlore libre, l’analyseur Série 4001 est une autre solution : colorimétrie DPD, étalonnage automatique.");
