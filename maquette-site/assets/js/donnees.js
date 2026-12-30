@@ -107,6 +107,7 @@ window.MENU_PRECISION = {
   "FLUVIA": "courantomètre", "FloStick": "courantomètre", "RADAR-MATE 2": "radar de vitesse", "EASYFLOW": "dilution au sel",
   "SP5 DK": "conduite en charge", "SP5 ATEX": "réfrigéré, ATEX", "ECCOMAXX SP5 C": "réfrigéré", "SP5 B": "réfrigéré, péristaltique", "TP5 W": "mural, monoflacon",
   "MicroMAXX": "manuel", "P6": "compact", "TP5 P": "réfrigéré, à vide", "TP5 C": "réfrigéré, péristaltique",
+  "Sondes et transmetteurs": "pH, rédox, conductivité, O₂, turbidité, MES, chlore",
   "DTR01": "voile de boue", "R812": "MES portable",
   "ULS02 / ULS06": "ultrasons", "R60": "radar", "DTS01": "surverse",
   "LDI ROW": "sans contact", "EnviroFlu": "HAP dissous"
