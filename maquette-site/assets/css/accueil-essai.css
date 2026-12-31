@@ -24,7 +24,7 @@
 .essai.eb .vague{display:none}
 .essai.eb .raccourcis>.conteneur>.raccourcis-liste{width:100vw;margin-left:calc(50% - 50vw);gap:0}
 .eb .vb svg{display:block;width:100%;height:auto;overflow:visible;margin-bottom:-1px;font-family:var(--f)}
-.eb .vb-t{display:block;background:var(--papier);padding:2px 14px 12px;text-align:center;position:relative}
+.eb .vb-t{margin:0 -1px;display:block;background:var(--papier);padding:2px 14px 12px;text-align:center;position:relative}
 .eb .vb-t b{font-size:clamp(17px,1.35vw,21px);font-weight:560;font-stretch:92%;line-height:1.2}
 .eb .vb-t span{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--encre-2)}
 .eb .vb-t::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:9px;margin-left:-32px;background:var(--rouge);clip-path:path("M0 3C18 8 44 6 64 0C52 9 16 12 0 3Z");transform:scaleX(0);transition:transform .4s var(--doux)}
@@ -72,4 +72,9 @@
  .essai.eb .raccourcis{margin-top:-10.6vw}.essai.eb .heros{padding-bottom:0}.essai.eb .heros-faits{margin-bottom:calc(10.6vw + 14px)}
  .essai .raccourcis-liste{gap:0}.essai.ec .raccourcis-liste{gap:0 28px}
  .essai .vb-t span,.essai .vc span{display:block}
+}
+@media (min-width:901px) and (max-height:619.98px){
+ .essai:not(.e0) .heros-faits{display:none}
+ .essai.eb .heros{padding-bottom:calc(10.6vw + 20px)}.essai:is(.ea,.ec) .heros{padding-bottom:96px}
+ .essai.ea .va-i{height:96px}
 }
