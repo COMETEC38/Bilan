@@ -1107,7 +1107,7 @@
   if (catalogue) {
     var picto = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="3"/><circle cx="24" cy="25" r="7"/><path d="M17 12l3-5h8l3 5"/></svg>';
     var parTerrain = {};
-    (win.TERRAINS || []).forEach(function (t) { t.appareils.forEach(function (n) { (parTerrain[n] = parTerrain[n] || []).push(t.id); }); });
+    Object.keys(win.APPAREILS_PAR_TERRAIN || {}).forEach(function (t) { win.APPAREILS_PAR_TERRAIN[t].forEach(function (n) { (parTerrain[n] = parTerrain[n] || []).push(t); }); });
     catalogue.innerHTML = win.FAMILLES.map(function (f) {
       var n = 0; f.groupes.forEach(function (g) { n += g.items.length; });
       return '<section class="cat-famille" id="' + f.id + '" data-famille="' + f.id + '"><div class="conteneur">' +
@@ -1158,6 +1158,7 @@
           gr.hidden = nGr === 0; nSec += nGr;
         });
         sec.hidden = nSec === 0; total += nSec;
+        var nb = $(".cat-famille-tete small", sec); if (nb) nb.textContent = nSec + "\u00a0appareil" + (nSec > 1 ? "s" : "");
       });
       if (compte) compte.textContent = total + "\u00a0appareil" + (total > 1 ? "s" : "");
       $(".cat-vide", catalogue).hidden = total > 0;
@@ -1171,7 +1172,8 @@
       });
     });
     var selTer = $("#f-terrain");
-    if (selTer) selTer.addEventListener("change", function () { filtreTer = selTer.value; selTer.classList.toggle("actif", !!filtreTer); appliquer(); });
+    var majTerrain = function () { filtreTer = selTer.value; selTer.classList.toggle("actif", !!filtreTer); appliquer(); };
+    if (selTer) { selTer.addEventListener("change", majTerrain); win.addEventListener("pageshow", majTerrain, O); } /* pageshow : au retour, le filtre affiché reste appliqué */
     if (champCat) champCat.addEventListener("input", function () { texte = champCat.value; appliquer(); });
     var formCat = champCat && champCat.closest("form");
     if (formCat) formCat.addEventListener("submit", function (e) { e.preventDefault(); });

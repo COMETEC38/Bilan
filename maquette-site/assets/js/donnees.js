@@ -158,6 +158,26 @@ window.TERRAINS = [
 ];
 window.TERRAINS_MENU = ["reseaux", "step", "eau-potable", "rivieres", "souterraines", "industrie"];
 
+/* Filtre « Application » de la page Appareils : ce qui s'affiche pour chaque terrain (revu avec Hugo, 31/12/2026).
+   Débitmètres du réseau validés par Hugo ; en réseau, tous les préleveurs et tous les appareils de niveau. */
+window.APPAREILS_PAR_TERRAIN = {
+  "reseaux": ["RAVEN-EYE", "BELUGA A/V", "LOG’R",
+    "ECCOMAXX SP5 C", "SP5 ATEX", "SP5 DK", "SP5 B", "TP5 W", "P6", "TP5 P", "TP5 C", "MicroMAXX",
+    "ULS02 / ULS06", "R60", "DTS01", "Sondes piézométriques BF", "LDI ROW", "Pluviomètre PRO", "Pluviomètre METEO"],
+  "step": ["RAVEN-EYE", "BELUGA A/V", "BUL’R2", "Canal Venturi AMV", "OC90", "DEBULLE", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210",
+    "ECCOMAXX SP5 C", "SP5 ATEX", "SP5 DK", "SP5 B", "TP5 W", "P6", "TP5 P", "TP5 C", "MicroMAXX",
+    "Sondes et transmetteurs", "DTR01", "R812", "ULS02 / ULS06", "R60", "DTS01", "LDI ROW", "Pluviomètre PRO"],
+  "eau-potable": ["TORPEE-MAG", "TORPEE-Z", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210",
+    "Sondes et transmetteurs", "ULS02 / ULS06", "R60", "Sondes piézométriques BF", "LDI ROW", "EnviroFlu"],
+  "rivieres": ["RAVEN-EYE", "BELUGA A/V", "PHOENIX", "FLUVIA", "FloStick", "RADAR-MATE 2", "EASYFLOW",
+    "P6", "MicroMAXX", "Sondes et transmetteurs", "ULS02 / ULS06", "R60", "LDI ROW", "EnviroFlu", "Pluviomètre PRO", "Pluviomètre METEO"],
+  "souterraines": ["RAVEN-EYE", "BELUGA A/V", "TORPEE-MAG", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210", "FloStick",
+    "MicroMAXX", "Sondes et transmetteurs", "R60", "Sondes piézométriques BF", "EnviroFlu", "Pluviomètre PRO", "Pluviomètre METEO"],
+  "industrie": ["RAVEN-EYE", "BELUGA A/V", "BUL’R2", "Canal Venturi AMV", "OC90", "DEBULLE", "TORPEE-MAG", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210",
+    "ECCOMAXX SP5 C", "SP5 ATEX", "SP5 DK", "SP5 B", "TP5 W", "P6", "TP5 P", "TP5 C",
+    "Sondes et transmetteurs", "R812", "ULS02 / ULS06", "R60", "DTS01", "LDI ROW", "EnviroFlu"]
+};
+
 /* Secteurs commerciaux (carte des secteurs COMETEC, octobre 2026) */
 window.SECTEURS = [
   { id: "nord-ouest", nom: "Benoît Paris", photo: "benoit-paris", tel: "06 43 30 29 60", mail: "benoit.paris@cometec.fr", zone: "Nord-Ouest et Île-de-France", couleur: "#3C8DBC",
