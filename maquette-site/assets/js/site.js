@@ -1185,7 +1185,13 @@
     /* Arrivée par une ancre (site en fichiers séparés) : famille ou appareil */
     if (!win.ROUTEUR) {
       var ancre = decodeURIComponent((win.location.hash || "").slice(1));
-      if (ancre) setTimeout(function () { allerA(ancre); }, 60);
+      if (ancre) setTimeout(function () {
+        allerA(ancre);
+        /* Polices ou photos arrivées après coup : on se recale, sauf si le visiteur a déjà bougé */
+        var y = win.scrollY, recaler = function () { if (Math.abs(win.scrollY - y) < 3) { allerA(ancre); y = win.scrollY; } };
+        if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(recaler);
+        if (doc.readyState !== "complete") win.addEventListener("load", function () { setTimeout(recaler, 80); });
+      }, 60);
     }
   }
 

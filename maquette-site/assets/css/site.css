@@ -907,7 +907,6 @@ button{font:inherit;color:inherit}
 .filtre-select option{color:var(--encre);background:#fff}
 @media (max-width:560px){.proches{grid-template-columns:1fr}.proche.avec-photo{grid-template-columns:60px 1fr}.proche.avec-photo img{width:60px;height:60px}}
 .proche.avec-photo div{min-width:0}
-.cat-famille,.app-carte{scroll-margin-top:calc(var(--entete) + 76px)}
 @media (max-width:560px){.controle dl{grid-template-columns:1fr}.controle dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.controle dd{font-size:1.05rem;text-align:right;margin:0}}
 
 /* Changement de page (aperçu en un seul fichier) et repères */
@@ -917,9 +916,10 @@ button{font:inherit;color:inherit}
 .nav>li>a[aria-current=page]::after{transform:scaleX(1)}
 .tiroir a[aria-current=page]{color:var(--rouge)}
 .app-carte.repere{border-color:var(--rouge);box-shadow:0 0 0 3px rgba(227,0,11,.15)}
-main [id]{scroll-margin-top:calc(var(--entete) + 16px)}
-.rubrique[id]{scroll-margin-top:calc(var(--entete) + 50px)}
-.cat-famille,.app-carte{scroll-margin-top:calc(var(--entete) + 76px)}
+/* Ancres : html porte déjà le décalage de l’en-tête (scroll-padding-top = en-tête + 16 px).
+   Les scroll-margin-top s’y ajoutent : n’y mettre que ce qui vient en plus (barre collante) ou en moins (bloc pleine largeur). */
+.rubrique[id]{scroll-margin-top:34px}
+.cat-famille{scroll-margin-top:calc(58px - clamp(36px,4.2vw,60px))}.app-carte{scroll-margin-top:60px}
 .vitrine img{width:82%;height:80%;margin-bottom:5%;mix-blend-mode:normal}
 .tiroir a.btn{display:flex;justify-content:center;padding:0 24px;margin-top:22px;border-bottom:0;color:#fff}
 
@@ -1692,7 +1692,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .page-terrain .rubrique-tete{grid-template-columns:1fr;gap:10px}
 .page-terrain .rubrique-tete .chapo{color:var(--encre-2);max-width:62ch}
 .pm-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.pm-carte{display:flex;flex-direction:column;gap:14px;padding:20px 22px 22px;border:1px solid var(--trait);border-radius:12px;background:#fff;scroll-margin-top:calc(var(--entete) + 20px)}
+.pm-carte{display:flex;flex-direction:column;gap:14px;padding:20px 22px 22px;border:1px solid var(--trait);border-radius:12px;background:#fff;scroll-margin-top:4px}
 .pm-tete{display:flex;align-items:center;gap:16px;min-height:68px}
 .pm-schema{flex:none;width:112px;margin:0;border-radius:8px;background:var(--brume);overflow:hidden}
 .pm-schema svg{display:block;width:100%;height:auto}
@@ -1779,7 +1779,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .sh-schema figcaption{font-size:13px;line-height:1.45;color:var(--encre-2)}
 .sh-ancres{grid-area:ancres;margin:0}
 .sh-appareils{grid-area:appareils}
-.sh-titre{font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--ardoise);margin:0 0 10px;scroll-margin-top:110px}
+.sh-titre{font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--ardoise);margin:0 0 10px;scroll-margin-top:34px}
 .sh-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .sh-liste.n1{grid-template-columns:minmax(0,1fr);max-width:420px}
 .sh-liste.n3,.sh-liste.n5,.sh-liste.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -2600,7 +2600,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .rz-besoins b{display:block;font-weight:600;font-size:16px;line-height:1.25}
 .rz-besoins span{display:block;font-size:14px;color:rgba(255,255,255,.72);margin-top:3px}
 /* réseau en coupe */
-.rz-reseau{background:var(--abysse);color:#fff;scroll-margin-top:var(--entete);padding-bottom:clamp(48px,6vw,84px)}
+.rz-reseau{background:var(--abysse);color:#fff;scroll-margin-top:-16px;padding-bottom:clamp(48px,6vw,84px)}
 .rz-reseau-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:clamp(40px,4vw,56px);padding-bottom:22px}
 .rz-reseau h2,.rz-tete h2,.rz-accomp h2,.rz-faq h2,.rz-deru h2{font-size:clamp(1.9rem,3.2vw,3rem);font-weight:320;font-stretch:84%;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
 .rz-reseau .chapo{color:rgba(255,255,255,.76);margin-top:10px}
@@ -2638,13 +2638,13 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .rz-cartes em{margin-top:auto;font-style:normal;font-size:13.5px;font-weight:650;color:var(--rouge)}
 .rz-cartes a:hover em{text-decoration:underline;text-underline-offset:3px}
 /* sections */
-.rz-section{padding:clamp(56px,7vw,100px) 0;scroll-margin-top:var(--entete)}
+.rz-section{padding:clamp(56px,7vw,100px) 0;scroll-margin-top:-16px}
 .rz-blanc{background:#fff}
 .rz-tete{margin-bottom:clamp(26px,3vw,42px)}
 .rz-tete .chapo{margin-top:10px}
 /* missions */
 #deversoirs .mission-photo>img{object-position:0 30%}#sans-electricite .mission-photo>img{object-position:50% 40%}#eaux-claires .mission-photo>img{object-position:60% 70%}
-.mission{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3.6vw,56px);padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--trait);scroll-margin-top:var(--entete)}
+.mission{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3.6vw,56px);padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--trait);scroll-margin-top:-16px}
 .mission-photo{margin:0;border-radius:10px;overflow:hidden;position:relative;min-height:300px;background:#fff}
 .mission-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rz-duo{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:7% 6%}
@@ -2853,7 +2853,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-filtres button[aria-pressed=true]{background:var(--ardoise);border-color:var(--ardoise);color:#fff}
 .pc-filtres button[aria-pressed=true] .goutte{color:var(--ardoise)}.pc-filtres button[aria-pressed=true] .goutte::before{background:#fff}
 .pc-sondes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.pc-sonde{display:flex;flex-direction:column;background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden;scroll-margin-top:calc(var(--entete) + 64px)}
+.pc-sonde{display:flex;flex-direction:column;background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden;scroll-margin-top:48px}
 .pc-sonde[hidden]{display:none}
 .pc-photo{position:relative;padding:14px 14px 4px}
 .pc-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain}
@@ -2869,7 +2869,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-pied a,.pc-trans>a,.pc-fiche{font-weight:600;font-size:13px;color:var(--ardoise);text-underline-offset:3px}
 .pc-pied a:hover,.pc-trans>a:hover,.pc-fiche:hover{color:var(--rouge)}
 .pc-transs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden}
-.pc-trans{display:grid;grid-template-rows:subgrid;grid-row:span 5;padding:16px 16px 18px;border-left:1px solid var(--trait);scroll-margin-top:calc(var(--entete) + 64px);min-width:0}
+.pc-trans{display:grid;grid-template-rows:subgrid;grid-row:span 5;padding:16px 16px 18px;border-left:1px solid var(--trait);scroll-margin-top:48px;min-width:0}
 .pc-trans:first-child{border-left:0}
 .pc-trans>img{width:100%;height:auto;margin-bottom:12px}
 .pc-trans h3 span{font-size:17px;font-weight:420;font-stretch:88%;color:var(--ardoise);margin-top:2px}
@@ -2880,7 +2880,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-trans dt{font-size:12px;color:var(--encre-2)}
 .pc-trans dd{margin:0;font-size:13.5px;font-weight:560;line-height:1.3}
 .pc-trans>a{margin-top:10px}
-.pc-analyseur{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:18px 22px;margin-top:12px;scroll-margin-top:calc(var(--entete) + 64px)}
+.pc-analyseur{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:18px 22px;margin-top:12px;scroll-margin-top:48px}
 .pc-analyseur img{width:100%;height:auto}
 .pc-analyseur>div{position:relative;padding-left:44px}.pc-analyseur .gouttes{position:absolute;left:0;top:0}
 .pc-analyseur p{font-size:14.5px;margin:8px 0 12px;max-width:60ch}
@@ -2889,7 +2889,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-analyseur li b{display:block;font-size:14px;font-weight:620;color:var(--encre)}
 .pc-fiche{display:inline-block;margin-top:14px}
 .pc-montages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pc-montage{display:flex;flex-direction:column;background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden;scroll-margin-top:calc(var(--entete) + 64px)}
+.pc-montage{display:flex;flex-direction:column;background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden;scroll-margin-top:48px}
 .pc-montage>img{display:block;width:100%;height:auto;border-bottom:1px solid var(--trait)}
 .pc-montage>div{padding:14px 18px 16px}
 .pc-montage p{font-size:14px;line-height:1.45;margin:8px 0 10px}
@@ -2950,7 +2950,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .pc-applis td p{font-size:14px;line-height:1.45;margin:0}
 .pc-refs{width:26%}.pc-refs a{display:inline-block;margin:0 10px 3px 0;font-weight:560;color:var(--ardoise);text-underline-offset:3px;white-space:nowrap}.pc-refs a:hover{color:var(--rouge)}
 .pc-applis .goutte{width:23px;height:29px}.pc-applis .goutte i{font-size:9.5px;bottom:5.5px}.pc-applis .g-ntu i,.pc-applis .g-mes i{font-size:7.3px;bottom:6.5px}.pc-applis .g-cl i{font-size:9px}
-.pc-analyseur,.pc-sonde{scroll-margin-top:calc(var(--entete) + 64px)}
+.pc-analyseur,.pc-sonde{scroll-margin-top:48px}
 @media (max-width:760px){.pc-applis thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pc-applis,.pc-applis tbody,.pc-applis tr,.pc-applis tbody th,.pc-applis td{display:block;width:auto}.pc-applis tbody th{padding:14px 16px 0}.pc-applis td{border:0;padding:6px 16px 0}.pc-applis td:nth-child(2){grid-template-columns:1fr}.pc-applis td.pc-refs{padding:6px 16px 12px}.pc-applis tr+tr{border-top:1px solid var(--trait)}.pc-applis tbody tr+tr th{border-top:0}}
 .pc-fiches{margin-top:10px;border:1px solid var(--trait);border-radius:10px;background:#fff}
 .pc-fiches summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:14px 44px 14px 16px;font-size:15px;font-weight:600;cursor:pointer;list-style:none;position:relative}

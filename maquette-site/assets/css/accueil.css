@@ -89,22 +89,29 @@
 .accueil .heros h1 .h1-suite{display:block;margin-top:clamp(6px,1.1vh,12px);font-size:clamp(15px,1.15vw,18px);font-weight:400;font-stretch:100%;letter-spacing:0;line-height:1.4;color:rgba(255,255,255,.8)}
 /* PC : tout le premier écran tient sans descendre. --R diamètre des ronds, --L largeur du logo, réglés sur la hauteur de la fenêtre */
 @media (min-width:901px){
- .accueil{--R:clamp(118px,calc(36vh - 92px),196px);--L:clamp(230px,min(49vh,36vw),620px)}
+ .accueil{--R:clamp(118px,calc(36vh - 92px),196px);--L:clamp(250px,min(calc(37.7vh + 122px),36vw),620px)}
  .fam-rd,.fam-c{width:min(100%,var(--R))}
  .fam{margin-top:calc(var(--R)*-.57)}
  .accueil:has(.fam) .heros{min-height:calc(100svh - var(--entete) - var(--R)*.43 - 128px)}
  .accueil:has(.fam) .heros-corps{padding-top:clamp(4px,1.3vh,26px)}
  .accueil:has(.fam) .heros-signature{width:var(--L);margin-bottom:clamp(6px,1.2vh,16px)}
- .accueil .heros h1{font-size:clamp(1.6rem,min(2.5vw,4.3vh),2.6rem)}
- .accueil .heros .recherche{margin-top:clamp(10px,1.9vh,22px)}
+ /* Mêmes proportions sur tous les écrans : logo 1, titre 1,1, recherche 1,2. Tout découle de --L */
+ .accueil:has(.fam) .heros h1{font-size:calc(var(--L)*.0775)}
+ .accueil:has(.fam) .heros h1 .h1-suite{font-size:max(13px,calc(var(--L)*.034))}
+ .accueil:has(.fam) .heros .recherche{width:calc(var(--L)*1.2);max-width:none;margin-top:clamp(10px,1.9vh,22px)}
+ .accueil:has(.fam) .recherche-champ{padding:calc(var(--L)*.009) calc(var(--L)*.009) calc(var(--L)*.009) calc(var(--L)*.04);gap:calc(var(--L)*.022)}
+ .accueil:has(.fam) .recherche input{height:max(33px,calc(var(--L)*.087));font-size:max(13.5px,calc(var(--L)*.031))}
+ .accueil:has(.fam) .recherche .btn{min-height:max(33px,calc(var(--L)*.087));padding:0 max(14px,calc(var(--L)*.045));font-size:max(13px,calc(var(--L)*.0285))}
+ .accueil:has(.fam) .recherche-champ>svg{width:max(16px,calc(var(--L)*.038));height:auto}
  .accueil:has(.fam) .heros-faits{margin:clamp(8px,1.6vh,20px) 0 calc(var(--R)*.57 + 22px)}
 }
+@media (min-width:901px) and (max-height:830px){.accueil:has(.fam) .recherche .btn svg{display:none}}
 @media (min-width:901px) and (max-height:770px){.accueil .heros-faits li{padding-top:8px;font-size:0}.accueil .heros-faits b{font-size:14.5px}}
 @media (min-width:901px) and (max-height:670px){.accueil:has(.fam) .heros-faits{display:none}.accueil:has(.fam) .heros-corps{padding-bottom:calc(var(--R)*.57 + 24px)}}
 @media (max-width:900px){.fam ul{grid-template-columns:repeat(3,minmax(0,1fr))}.fam-rd,.fam-c{width:min(100%,170px)}}
 @media (max-width:620px){.fam ul{grid-template-columns:repeat(2,minmax(0,1fr))}.fam-tout{text-align:left}}
 @media (prefers-reduced-motion:reduce){.fam-rd *,.fam-c path{transition:none}.bulles circle{animation:none}.bulles circle:nth-child(2){transform:translateY(-10px)}.bulles circle:nth-child(3){transform:translateY(-20px)}.bulles circle:nth-child(4){transform:translateY(-28px)}}
-@media (min-width:901px) and (max-height:630px){.accueil{--R:clamp(108px,calc(36vh - 104px),196px);--L:38vh}.fam h3{margin-top:20px}}
+@media (min-width:901px) and (max-height:630px){.accueil{--R:clamp(108px,calc(36vh - 104px),196px);--L:calc(37.7vh + 78px)}.fam h3{margin-top:20px}}
 /* Suggestions de recherche : au-dessus des ronds et des repères. Le haut ne masque plus ce qui dépasse, seule sa photo reste rognée */
 .accueil .heros{isolation:auto;overflow:visible}
 .accueil .heros-media{z-index:0;overflow:hidden}.accueil .heros::before{z-index:1}.accueil .heros-media+.heros-corps{z-index:6}
