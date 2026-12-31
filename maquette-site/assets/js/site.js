@@ -1059,6 +1059,8 @@
         if (manque > 0) win.scrollBy({ top: manque, behavior: calme ? "auto" : "smooth" });
       });
     });
+    /* Toujours l’état normal (temps sec) à l’arrivée, y compris avec le bouton « Précédent » du navigateur */
+    win.addEventListener("pageshow", function () { temps(false); });
     var depart = $(".rz-repere[aria-pressed=true]"); if (depart) centrer(depart.getAttribute("data-point"), false);
   }
 
