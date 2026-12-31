@@ -1,0 +1,75 @@
+/* Page d'essai : traitements des six familles */
+.essai:not(.e0) #appareils{padding-top:0}
+.es-bar{position:fixed;z-index:90;left:14px;top:calc(var(--entete) + 12px);display:flex;gap:4px;padding:5px;border-radius:99px;background:#0B2526;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
+.es-bar button{border:0;border-radius:99px;padding:9px 15px;background:none;color:#fff;font:600 14px/1.1 var(--f);white-space:nowrap;cursor:pointer}
+.es-bar button[aria-pressed=true]{background:#fff;color:#0B2526}
+.essai .v{display:none}
+.essai.e0 .v0{display:contents}.essai.ea .va,.essai.eb .vb,.essai.ec .vc{display:block}
+/* base commune A, B, C : plus de carte */
+.essai:not(.e0) .raccourci{display:block;background:none!important;border:0;border-radius:0;box-shadow:none!important;overflow:visible;transform:none}
+.essai:not(.e0) .raccourcis-liste li::after{display:none!important}
+.essai:not(.e0) .raccourci b{display:block;color:var(--encre)}
+/* A : les vrais appareils, posés sur la même ligne */
+.essai.ea .raccourcis,.essai.ec .raccourcis{margin-top:0;padding-top:10px}
+.essai.ea .raccourcis{background:#fff}.essai.ea .vague path{fill:#fff}
+.ea .raccourcis-liste{gap:0;border-bottom:1.5px solid var(--encre)}
+.ea .va{text-align:center;padding-bottom:12px;position:relative}
+.ea .va-i{display:flex;align-items:flex-end;justify-content:center;height:136px;margin-bottom:10px}
+.ea .va-i img{width:auto;height:auto;max-width:78%;max-height:100%;object-fit:contain;transition:transform .5s var(--doux)}
+.ea .raccourci:hover .va-i img{transform:translateY(-5px)}
+.ea .va b{font-size:17px;font-weight:600}.ea .va small{font-size:13px;color:var(--encre-2);font-weight:450}
+.ea .va::after{content:"";position:absolute;left:14%;right:14%;bottom:-3px;height:5px;background:var(--rouge);border-radius:0 0 60% 60%/0 0 100% 100%;transform:scaleX(0);transition:transform .4s var(--doux)}
+.ea [aria-selected=true] .va::after{transform:none}.ea [aria-selected=true] .va b{color:var(--rouge)}
+/* B : la vague devient l'eau que l'on mesure */
+.essai.eb .vague{display:none}
+.essai.eb .raccourcis>.conteneur>.raccourcis-liste{width:100vw;margin-left:calc(50% - 50vw);gap:0}
+.eb .vb svg{display:block;width:100%;height:auto;overflow:visible;margin-bottom:-1px;font-family:var(--f)}
+.eb .vb-t{display:block;background:var(--papier);padding:2px 14px 12px;text-align:center;position:relative}
+.eb .vb-t b{font-size:clamp(17px,1.35vw,21px);font-weight:560;font-stretch:92%;line-height:1.2}
+.eb .vb-t span{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--encre-2)}
+.eb .vb-t::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:9px;margin-left:-32px;background:var(--rouge);clip-path:path("M0 3C18 8 44 6 64 0C52 9 16 12 0 3Z");transform:scaleX(0);transition:transform .4s var(--doux)}
+.eb [aria-selected=true] .vb-t::after{transform:none}.eb [aria-selected=true] .vb-t b{color:var(--rouge)}
+.eb .vb svg>*{transition:opacity .3s}
+.eb .fl path,.eb .bu circle,.eb .on path,.eb .ni path,.eb .pl path{animation-play-state:paused}
+.eb .raccourci:is(:hover,[aria-selected=true]) :is(.fl,.bu,.on,.ni,.pl) :is(path,circle){animation-play-state:running}
+.eb .fl path{animation:es-fl 1.8s ease-in-out infinite}.eb .bu circle{animation:es-bu 1.8s linear infinite}.eb .bu circle:nth-child(2){animation-delay:-.6s}.eb .bu circle:nth-child(3){animation-delay:-1.2s}
+.eb .on path{animation:es-on 1.6s ease-in-out infinite}.eb .pl path{animation:es-pl 1.1s linear infinite}.eb .pl path:nth-child(2n){animation-delay:-.5s}
+.eb .ni path{animation:es-on 1.8s ease-in-out infinite}
+@keyframes es-fl{50%{transform:translateX(-12px)}}@keyframes es-bu{from{transform:none;opacity:1}to{transform:translateY(-54px);opacity:0}}
+@keyframes es-on{50%{opacity:.35}}@keyframes es-pl{from{transform:translate(2px,-7px);opacity:0}40%{opacity:1}to{transform:translate(-3px,11px);opacity:0}}
+/* C : rien que du texte */
+.ec .raccourcis-liste{gap:0 28px}
+.ec .vc{padding:12px 0 14px;border-top:1.5px solid #C3D3D2;position:relative}
+.ec .vc::before{content:"";position:absolute;left:0;top:-3px;height:5px;width:100%;background:var(--rouge);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--doux)}
+.ec [aria-selected=true] .vc::before,.ec .raccourci:hover .vc::before{transform:none}
+.ec .vc i{display:block;font-style:normal;font-size:clamp(2.6rem,4.4vw,4.1rem);font-weight:250;font-stretch:78%;letter-spacing:-.04em;line-height:.95;color:var(--ardoise)}
+.ec [aria-selected=true] .vc i{color:var(--rouge)}
+.ec .vc b{margin-top:6px;font-size:clamp(17px,1.4vw,21px);font-weight:560;font-stretch:90%;line-height:1.15}
+.ec .vc span{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--encre-2)}
+@media (min-width:901px) and (min-height:620px){
+ .essai.eb .heros{min-height:calc(100svh - var(--entete) - 2vw - 92px)}
+ .essai.eb .raccourcis{margin-top:-10.6vw}
+ .essai.eb .heros-corps{padding-top:clamp(14px,2.4vh,30px)}
+ .essai.eb .heros-signature{width:clamp(280px,min(36vw,44vh),620px)}
+ .essai.eb .heros-faits{margin-bottom:calc(10.6vw + 14px)}
+ .essai.ea .heros{min-height:calc(100svh - var(--entete) - 214px)}.essai.ec .heros{min-height:calc(100svh - var(--entete) - 176px)}
+ .essai:is(.ea,.ec) .heros-signature{width:clamp(250px,min(32vw,38vh),520px);margin-bottom:10px}
+ .essai:is(.ea,.ec) .heros-corps{padding-top:clamp(10px,1.8vh,26px)}
+ .essai:is(.ea,.ec) .heros-faits{margin-bottom:clamp(76px,6.4vw,120px);margin-top:12px}
+}
+@media (max-width:900px){
+ .essai.eb .raccourcis{margin-top:calc(clamp(178px,31vw,260px)*-.64)}.essai.eb .heros-faits{margin-bottom:calc(clamp(178px,31vw,260px)*.64 + 18px)}
+ .essai.eb .raccourcis>.conteneur>.raccourcis-liste{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+ .eb .raccourcis-liste li{flex:0 0 clamp(178px,31vw,260px);scroll-snap-align:start}
+ .es-bar{top:auto;bottom:12px;left:50%;transform:translateX(-50%)}.es-bar button{padding:9px 9px;font-size:11.5px}
+}
+@media (max-width:620px){.ea .raccourcis-liste{border:0;row-gap:18px}.ea .va{border-bottom:1.5px solid var(--encre)}.ec .raccourcis-liste{gap:18px 18px}}
+@media (prefers-reduced-motion:reduce){.eb .vb *{animation:none!important}}
+@media (min-width:901px) and (max-height:619.98px){
+ .essai:not(.e0) .raccourci-picto{display:none}
+ .essai:not(.e0) .heros{min-height:0}.essai:not(.e0) .heros-signature{width:260px}
+ .essai:is(.ea,.ec) .raccourcis{margin-top:0}.essai:is(.ea,.ec) .heros-faits{margin-bottom:84px}
+ .essai.eb .raccourcis{margin-top:-10.6vw}.essai.eb .heros{padding-bottom:0}.essai.eb .heros-faits{margin-bottom:calc(10.6vw + 14px)}
+ .essai .raccourcis-liste{gap:0}.essai.ec .raccourcis-liste{gap:0 28px}
+ .essai .vb-t span,.essai .vc span{display:block}
+}
