@@ -358,7 +358,7 @@
   function allerA(id, doux) {
     var cible = id && doc.getElementById(id);
     if (!cible) return false;
-    cible.scrollIntoView({ behavior: doux && !calme ? "smooth" : "auto", block: "start" });
+    cible.scrollIntoView({ behavior: doux && !calme ? "smooth" : "instant", block: "start" });
     if (cible.classList.contains("app-carte")) {
       $$(".app-carte.repere").forEach(function (c) { c.classList.remove("repere"); });
       cible.classList.add("repere");
@@ -1185,8 +1185,9 @@
     /* Arrivée par une ancre (site en fichiers séparés) : famille ou appareil */
     if (!win.ROUTEUR) {
       var ancre = decodeURIComponent((win.location.hash || "").slice(1));
+      if (ancre) allerA(ancre); /* tout de suite, avant même le premier affichage */
       if (ancre) setTimeout(function () {
-        allerA(ancre);
+        if (win.scrollY < 3) allerA(ancre);
         /* Polices ou photos arrivées après coup : on se recale, sauf si le visiteur a déjà bougé */
         var y = win.scrollY, recaler = function () { if (Math.abs(win.scrollY - y) < 3) { allerA(ancre); y = win.scrollY; } };
         if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(recaler);
