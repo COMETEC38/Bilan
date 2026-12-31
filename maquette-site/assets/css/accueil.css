@@ -8,23 +8,22 @@
 .ac-apps .ac-t p{color:rgba(255,255,255,.76)}
 .ac-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ac-grille a{position:relative;display:block;height:clamp(200px,17.5vw,262px);border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;background:var(--ardoise)}
-.ac-grille img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--doux)}
+.ac-grille img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ac-grille a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,26,27,.92) 0,rgba(7,26,27,.62) 30%,rgba(7,26,27,0) 66%)}
 .ac-grille span{position:absolute;z-index:1;left:18px;right:18px;bottom:14px;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.86)}
 .ac-grille b{display:block;margin-bottom:2px;font-size:1.32rem;font-weight:520;font-stretch:92%;line-height:1.2;color:#fff}
-.ac-grille b::before{content:"";display:block;width:26px;height:3px;border-radius:2px;margin-bottom:9px;background:var(--rouge);transition:width .4s var(--doux)}
-.ac-grille a:hover img{transform:scale(1.045)}.ac-grille a:hover b::before{width:64px}
+.ac-grille b::before{content:"";display:block;width:26px;height:3px;border-radius:2px;margin-bottom:9px;background:var(--rouge);transition:width .4s var(--doux)}.ac-grille a:hover b::before{width:64px}
 /* Études de cas */
 .ac-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .ac-cartes a{display:flex;flex-direction:column;height:100%;border:1px solid var(--trait);border-radius:10px;overflow:hidden;background:#fff;text-decoration:none;transition:border-color .3s}
 .ac-ph{height:210px;overflow:hidden}
-.ac-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--doux)}
+.ac-ph img{width:100%;height:100%;object-fit:cover}
 .ac-ct{display:flex;flex-direction:column;flex:1;padding:15px 18px 16px}
 .ac-ct>span{font-size:13.5px;font-weight:600;color:var(--ardoise)}
 .ac-ct h3{margin:5px 0 14px;font-size:1.14rem;font-weight:540;line-height:1.28;letter-spacing:0;text-wrap:balance}
 .ac-ct p{margin-top:auto;display:flex;align-items:baseline;gap:10px;font-size:14px;line-height:1.35;color:var(--encre-2)}
 .ac-ct strong{flex:none;font-size:1.55rem;font-weight:380;font-stretch:80%;letter-spacing:-.02em;line-height:1;color:var(--ardoise)}
-.ac-cartes a:hover{border-color:var(--ardoise)}.ac-cartes a:hover h3{color:var(--rouge)}.ac-cartes a:hover img{transform:scale(1.04)}
+.ac-cartes a:hover{border-color:var(--ardoise)}.ac-cartes a:hover h3{color:var(--rouge)}
 /* Nouveauté et appli */
 .ac-duo{padding:0 0 40px}
 .ac-duo .conteneur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
@@ -77,7 +76,6 @@
 .fam-c path{transition:stroke .3s,transform .7s var(--doux);transform-origin:100px 100px}
 .fam h3{margin-top:24px;font-size:clamp(20px,1.65vw,25px);font-weight:600;font-stretch:90%;letter-spacing:-.012em;line-height:1.12;transition:color .25s}
 .fam li p{margin:4px auto 0;max-width:30ch;font-size:13.5px;line-height:1.35;color:var(--encre-2);text-wrap:balance}
-.fam li a:is(:hover,:focus-visible) .fam-rd img{transform:scale(1.06)}
 .fam li a:is(:hover,:focus-visible) .o1{transform:translateX(26px)}.fam li a:is(:hover,:focus-visible) .o2{transform:translateX(-34px)}.fam li a:is(:hover,:focus-visible) .o3{transform:translateX(24px)}
 .fam li a:is(:hover,:focus-visible) .fam-c path{transform:rotate(-14deg)}
 .fam li a:is(:hover,:focus-visible) h3{color:var(--rouge)}

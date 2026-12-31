@@ -11,15 +11,26 @@
   var norm = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); };
   var echap = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
-  /* ---------- Fluidité : pages préparées à l'avance, photos en fondu ---------- */
+  /* ---------- Fluidité : pages et photos préparées à l'avance ---------- */
   (function () {
-    /* Photo arrivée pendant qu'on fait défiler la page : elle apparaît en fondu au lieu de surgir */
-    if (!calme) doc.addEventListener("load", function (e) {
-      var im = e.target;
-      if (!im || im.tagName !== "IMG" || im.loading !== "lazy" || im.classList.contains("photo-fondu")) return;
-      if (win.getComputedStyle(im).animationName !== "none") return;
-      im.classList.add("photo-fondu");
-    }, true);
+    /* Sur ordinateur, une fois la page affichée, toutes ses photos sont chargées d'avance :
+       en descendant ou en cliquant, elles sont déjà là, nettes, sans attente. */
+    var reseau = win.navigator.connection || {};
+    if (win.innerWidth > 900 && !reseau.saveData && !/2g|3g/.test(reseau.effectiveType || "")) {
+      var preparer = function () {
+        var file = $$('img[loading="lazy"]');
+        (function suite() {
+          file.splice(0, 6).forEach(function (im) {
+            var l = im.getBoundingClientRect().width;
+            if (/^auto/.test(im.sizes)) { if (!l) return; im.sizes = Math.ceil(l / win.innerWidth * 10000) / 100 + "vw"; }
+            im.decoding = "sync"; im.loading = "eager";
+          });
+          if (file.length) setTimeout(suite, 60);
+        })();
+      };
+      var lancer = function () { setTimeout(preparer, 150); };
+      if (doc.readyState === "complete") lancer(); else win.addEventListener("load", lancer);
+    }
 
     /* Lien survolé : la page est demandée tout de suite ; au clic, elle est déjà prête */
     var base = new URL(racine || "./", win.location.href).pathname;
@@ -1221,7 +1232,10 @@
     var images = $$(".galerie-scene img", gal), legende = $(".galerie-scene figcaption", gal);
     $$(".galerie-vignettes button", gal).forEach(function (b, i) {
       b.addEventListener("click", function () {
-        images.forEach(function (im, k) { im.classList.toggle("vu", k === i); });
+        /* La photo n'est montrée qu'une fois prête : elle remplace l'ancienne d'un coup, sans flou ni décalage */
+        var montrer = function () { if (gal.vue === i) images.forEach(function (im, k) { im.classList.toggle("vu", k === i); }); };
+        gal.vue = i;
+        if (images[i] && images[i].decode) images[i].decode().then(montrer, montrer); else montrer();
         $$(".galerie-vignettes button", gal).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
         if (legende) legende.textContent = b.getAttribute("data-legende") || "";
         /* Photo commune à deux pompes (P6R) : aucune n'est cochée tant que le client n'a pas choisi */

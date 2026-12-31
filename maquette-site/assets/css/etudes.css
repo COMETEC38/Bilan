@@ -14,7 +14,7 @@
 .ec-liste .conteneur{display:grid;gap:14px}
 .ec{position:relative;display:grid;grid-template-columns:26% minmax(0,1fr) 250px;min-height:212px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--trait)}
 .ec-photo{position:relative;overflow:hidden;background:var(--givre)}
-.ec-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--doux)}
+.ec-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ec-texte{padding:24px 30px 20px 34px;display:flex;flex-direction:column}
 .ec-texte h2,.ec-texte h3{font-size:clamp(1.45rem,2vw,1.95rem);font-weight:420;font-stretch:88%;line-height:1.1;letter-spacing:-.018em;text-wrap:balance}
 .ec-texte h2 a,.ec-texte h3 a{text-decoration:none}
@@ -26,7 +26,6 @@
 .ec-chiffre strong{font-size:clamp(1.9rem,2.7vw,2.55rem);font-weight:330;font-stretch:78%;letter-spacing:-.025em;line-height:1;color:var(--ardoise);white-space:nowrap}
 .ec-chiffre span{margin-top:9px;font-size:14.5px;line-height:1.35;color:var(--encre-2)}
 .ec-chiffre i{margin-top:auto;font-style:normal;font-weight:560;font-size:15px;align-self:flex-start;background:linear-gradient(currentColor,currentColor) left 100%/100% 1px no-repeat;padding-bottom:2px}
-.ec:hover .ec-photo img{transform:scale(1.045)}
 .ec:hover h2 a,.ec:hover h3 a,.ec:hover .ec-chiffre i{color:var(--rouge)}
 .ec:focus-within{outline:2px solid var(--rouge);outline-offset:3px}
 .ec a:focus-visible{outline:none}
