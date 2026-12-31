@@ -3157,3 +3157,6 @@ body.page-fiche{font-size:16px;line-height:1.55}
  .page-contact .secteur .actions .act-tel,.page-entreprise .secteur .actions .act-tel{width:auto;padding:0 15px 0 12px;border-radius:99px;display:flex;align-items:center;gap:8px;text-decoration:none}
  .page-contact .secteur .act-tel em,.page-entreprise .secteur .act-tel em{display:inline;font-style:normal;font-size:14.5px;font-weight:600;white-space:nowrap}
 }
+/* En-têtes Applications : la photo du lieu reste lumineuse, l'ombre se limite au texte et à la ligne des besoins */
+.page-domaine .rz-hero::after{background:linear-gradient(90deg,rgba(11,37,38,.9) 0,rgba(11,37,38,.74) 26%,rgba(11,37,38,.3) 50%,rgba(11,37,38,0) 68%),linear-gradient(0deg,#0B2526 0,rgba(11,37,38,.82) 17%,rgba(11,37,38,0) 44%)}
+@media (max-width:900px){.page-domaine .rz-hero::after{background:linear-gradient(0deg,#0B2526 0,rgba(11,37,38,.78) 55%,rgba(11,37,38,.3))}}

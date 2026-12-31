@@ -152,7 +152,7 @@ window.TERRAINS = [
     texte: "Comptage sur les conduites en charge, du DN 100 au DN 2500, posé sans coupure d’eau.",
     appareils: ["TORPEE-MAG", "TORPEE-Z", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210", "Sondes et transmetteurs"] },
   { id: "industrie", nom: "Industrie et process", court: "Industrie", page: "applications/industrie-process.html", lien: "Mesurer en industrie",
-    vignette: "https://images.unsplash.com/photo-1765218933298-dc55fdfb517a?auto=format&fit=crop&w=300&h=200&q=72", photo: "photo-1765218933298-dc55fdfb517a",
+    vignette: "https://images.unsplash.com/photo-1513828742140-ccaa28f3eda0?auto=format&fit=crop&w=300&h=200&q=72", photo: "photo-1765218933298-dc55fdfb517a",
     texte: "Détection d’hydrocarbures avant rejet, débit en conduite de process, contrôle des effluents.",
     appareils: ["LDI ROW", "EnviroFlu", "KATFLOW 200", "TORPEE-MAG", "SP5 ATEX"] }
 ];
