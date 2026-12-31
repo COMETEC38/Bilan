@@ -112,13 +112,15 @@ button{font:inherit;color:inherit}
 .mega-col{display:flex;flex-direction:column;gap:22px;padding:0 28px;border-left:1px solid var(--trait)}
 .mega-col:first-child{padding-left:0;border-left:0}
 .mega-col:last-child{padding-right:0}
-.mega-groupes{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.mega-groupes{display:flow-root}
+/* deux colonnes indépendantes : chaque groupe suit celui du dessus avec le même écart */
+.mega-groupes > .mega-groupe{width:calc(50% - 14px)}.mega-groupes > .mega-groupe:nth-child(odd){float:left;clear:left}.mega-groupes > .mega-groupe:nth-child(even){float:right;clear:right}
 .mega-fam > .mega-groupe:first-of-type h4,.mega-groupes > .mega-groupe:nth-child(-n+2) h4{margin-top:0}
 .mega-groupes > .mega-groupe:nth-child(n+3) h4{margin-top:16px}
 .mega h3{font-size:15px;font-weight:650;letter-spacing:0;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--trait)}
 .mega h3 a{text-decoration:none}
 .mega h3 a:hover{color:var(--rouge)}
-.mega h4{font-size:12.5px;font-weight:600;color:var(--encre-2);margin:14px 0 6px;letter-spacing:.01em}
+.mega h4{font-size:12.5px;font-weight:600;color:var(--encre-2);margin:16px 0 6px;letter-spacing:.01em}
 .mega li a{display:block;padding:3px 0;font-size:14.5px;text-decoration:none;color:var(--encre)}
 .mega li a:hover{color:var(--rouge)}
 .mega-apps .mega-in{grid-template-columns:repeat(3,minmax(0,1fr))}
