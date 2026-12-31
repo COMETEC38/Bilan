@@ -1071,6 +1071,12 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .recap-ligne span{display:block;font-size:13px;color:var(--encre-2);line-height:1.4}
 .recap-ligne em{font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
 .recap-ligne button{border:0;background:none;color:var(--encre-2);cursor:pointer;font-size:18px;line-height:1;padding:0 2px}
+.recap-ligne .recap-qte{display:inline-flex;align-items:center;gap:4px;color:var(--encre)}
+.recap-ligne .recap-qte em{min-width:58px;text-align:center}
+.recap-ligne .recap-qte button{width:28px;height:28px;border:1px solid var(--trait);border-radius:50%;background:#fff;font-size:16px;padding:0;color:var(--encre)}
+.recap-ligne .recap-qte button:disabled{opacity:.35;cursor:default}
+.recap-ligne.neuve{border-color:var(--ardoise);animation:recap-neuve 1.6s ease-out}
+@keyframes recap-neuve{0%,35%{background:#DCE9E7}100%{background:var(--brume)}}
 .recap-vide{color:var(--encre-2);font-size:14.5px;padding:10px 0 16px}
 
 /* Téléphone : volet sous le contenu + barre d'accès */
@@ -1111,7 +1117,9 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (max-width:1000px){.fiche-devis{max-height:none;overflow:visible}.barre-devis.cachee{opacity:0;pointer-events:none;transform:translateY(20px)}.barre-devis{transition:opacity .3s,transform .3s}}
 .nav>li>a,.nav>li>button{white-space:nowrap}
 @media (max-width:1500px){.entete-actions:has(.ma-demande:not([hidden])) .tel{display:none}}
-@media (max-width:1180px){.entete-actions:has(.ma-demande:not([hidden])) .btn-plein{display:none}}
+@media (max-width:1259px){.entete-actions:has(.ma-demande:not([hidden])) .btn-plein{display:none}}
+/* Écrans de 1260 à 1365 px : tout l’en-tête tient avec « Ma demande » */
+@media (min-width:1260px) and (max-width:1365px){.entete-in:has(.ma-demande:not([hidden])){gap:18px}.entete-in:has(.ma-demande:not([hidden])) .nav>li>a,.entete-in:has(.ma-demande:not([hidden])) .nav>li>button{font-size:14px;padding:0 8px}.entete-in:has(.ma-demande:not([hidden])) .nav>li>*::after{left:8px;right:8px}.entete-actions:has(.ma-demande:not([hidden])){gap:10px}.entete-actions:has(.ma-demande:not([hidden])) .btn-plein{padding-left:15px;padding-right:15px;font-size:14px}.ma-demande{padding:0 10px}}
 @media (max-width:760px){.ma-demande{min-height:36px;padding:0 10px;font-size:13px}}
 @media (max-width:760px){.ma-demande{padding:0 8px;gap:0}.ma-demande .lib{display:none}}
 
