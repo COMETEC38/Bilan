@@ -21,11 +21,11 @@ window.FAMILLES = [
         ["LOG’R", "Débitmètre hauteur-vitesse portable autonome", "appareils/logr.html"],
         ["PHOENIX", "Débitmètre radar pour rivière", "appareils/phoenix.html"] ] },
       { nom: "Canal de comptage", items: [
-        ["DEBULLE", "Débitmètre bulle à bulle, poste fixe", "appareils/debulle.html"],
         ["BUL’R2", "Débitmètre bulle à bulle portable", "appareils/bulr2.html"],
-        ["OC90", "Afficheur-transmetteur de débit pour canal", "appareils/oc90.html"],
+        ["Canal Palmer-Bowlus", "Canal de mesure", "appareils/canal-palmer-bowlus.html"],
         ["Canal Venturi AMV", "Canal de mesure ISO 4359", "appareils/canal-venturi-amv.html"],
-        ["Canal Palmer-Bowlus", "Canal de mesure", "appareils/canal-palmer-bowlus.html"] ] },
+        ["OC90", "Afficheur-transmetteur de débit pour canal", "appareils/oc90.html"],
+        ["DEBULLE", "Débitmètre bulle à bulle, poste fixe", "appareils/debulle.html"] ] },
       { nom: "Conduite en charge", page: "appareils/debitmetres-conduite-en-charge.html", comparer: "Comparer les débitmètres pour conduite en charge", items: [
         ["TORPEE-MAG", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 2500", "appareils/torpee-mag.html"],
         ["TORPEE-Z", "Débitmètre électromagnétique multipoint à insertion, DN 100 à 300"],
@@ -44,9 +44,9 @@ window.FAMILLES = [
     photo: "photo-1674578745937-c73f81bdda07",
     groupes: [
       { nom: "Fixes", items: [
-        ["SP5 DK", "Préleveur pour conduites en charge", "appareils/sp5-dk.html"],
-        ["SP5 ATEX", "Préleveur fixe réfrigéré ATEX zone 2", "appareils/sp5-atex.html"],
         ["ECCOMAXX SP5 C", "Préleveur fixe réfrigéré compact", "appareils/sp5c.html"],
+        ["SP5 ATEX", "Préleveur fixe réfrigéré ATEX zone 2", "appareils/sp5-atex.html"],
+        ["SP5 DK", "Préleveur pour conduites en charge", "appareils/sp5-dk.html"],
         ["SP5 B", "Préleveur fixe réfrigéré péristaltique", "appareils/sp5b.html"],
         ["TP5 W", "Préleveur mural monoflacon", "appareils/tp5-w.html"] ] },
       { nom: "Portables", items: [
