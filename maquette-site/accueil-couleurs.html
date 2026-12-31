@@ -34,11 +34,14 @@ body[class*=v-] .fam h3{margin-top:26px}body.v-rouge .fam h3{margin-top:14px}
 .v-rouge .fam li{--c1:#93A4A6!important;--c2:#556364!important;--cr:#556364}
 .v-rouge .fam li:nth-child(even){--c1:#93A4A6!important;--c2:#DF0E23!important;--cr:#DF0E23}
 .v-rouge .fam li:last-child{--c1:#7B8C8F!important}
+.v-nuances .fam li:nth-child(1),.v-croissant .fam li:nth-child(1){--c1:#4F9793!important;--c2:#1A4D4D!important}.v-nuances .fam li:nth-child(2),.v-croissant .fam li:nth-child(2){--c1:#6F9DB0!important;--c2:#2C5266!important}.v-nuances .fam li:nth-child(3),.v-croissant .fam li:nth-child(3){--c1:#86C0AE!important;--c2:#2F7A6B!important}.v-nuances .fam li:nth-child(4),.v-croissant .fam li:nth-child(4){--c1:#4C8FA3!important;--c2:#155468!important}.v-nuances .fam li:nth-child(5),.v-croissant .fam li:nth-child(5){--c1:#D98A84!important;--c2:#B0141D!important}.v-nuances .fam li:nth-child(6),.v-croissant .fam li:nth-child(6){--c1:#7B8C8F!important;--c2:#556364!important}
+.v-nuances .fam h3{margin-top:14px!important}.v-croissant .fam li{--cr:#556364}.v-croissant .crois{display:block}.v-croissant .fam li:nth-child(5){--c1:#5B7F80!important;--c2:#0B2526!important}
 .choix{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;gap:4px;padding:5px;border-radius:99px;background:#0B2526;box-shadow:0 14px 40px -12px rgba(0,0,0,.55)}
 .choix button{border:0;border-radius:99px;padding:10px 16px;font:600 14px/1.1 inherit;font-family:inherit;background:none;color:#DCE8E8;cursor:pointer;white-space:nowrap}
 .choix button[aria-pressed=true]{background:#fff;color:#0F1F20}
-@media (min-width:1101px){.choix{left:22px;top:215px;bottom:auto;transform:none;flex-direction:column;border-radius:18px;background:#fff}.choix button{color:#0F1F20;text-align:left;border-radius:13px}.choix button[aria-pressed=true]{background:#1A4D4D;color:#fff}}
-@media (max-width:620px){.choix button{padding:10px 11px;font-size:13px}}
+@media (min-width:1101px){.choix{left:22px;top:150px;bottom:auto;transform:none;flex-direction:column;border-radius:18px;background:#fff}.choix button{color:#0F1F20;text-align:left;border-radius:13px}.choix button[aria-pressed=true]{background:#1A4D4D;color:#fff}}
+@media (max-width:1100px){.choix{max-width:calc(100vw - 16px);overflow-x:auto;border-radius:20px}}
+@media (max-width:620px){.choix{flex-wrap:wrap;justify-content:center;width:calc(100vw - 16px)}.choix button{padding:8px 10px;font-size:13px}}
 </style>
 </head>
 <body data-racine="" class="accueil dense">
@@ -181,6 +184,6 @@ body[class*=v-] .fam h3{margin-top:26px}body.v-rouge .fam h3{margin-top:14px}
 
 <script src="assets/js/donnees.js?v=20261231144059"></script>
 <script src="assets/js/site.js?v=20261231144059"></script>
-<div class="choix" role="group" aria-label="Couleurs des ronds"><button type="button" data-v="">Actuelles</button><button type="button" data-v="logo">1. Logo</button><button type="button" data-v="alterne">2. Une sur deux</button><button type="button" data-v="rouge">3. Gris et rouge</button></div><script>(()=>{const V=['logo','alterne','rouge'],B=[...document.querySelectorAll('.choix button')];const m=v=>{V.forEach(x=>document.body.classList.toggle('v-'+x,x===v));B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};B.forEach(b=>b.onclick=()=>{m(b.dataset.v);history.replaceState(null,'','?c='+b.dataset.v)});const c=new URLSearchParams(location.search).get('c');m(V.includes(c)?c:c===''?'':'logo')})()</script>
+<div class="choix" role="group" aria-label="Couleurs des ronds"><button type="button" data-v="">Actuelles</button><button type="button" data-v="logo">1. Logo</button><button type="button" data-v="alterne">2. Une sur deux</button><button type="button" data-v="rouge">3. Gris et rouge</button><button type="button" data-v="nuances">4. Six nuances</button><button type="button" data-v="croissant">5. Six nuances, logo</button></div><script>(()=>{const V=['logo','alterne','rouge','nuances','croissant'],B=[...document.querySelectorAll('.choix button')];const m=v=>{V.forEach(x=>document.body.classList.toggle('v-'+x,x===v));B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};B.forEach(b=>b.onclick=()=>{m(b.dataset.v);history.replaceState(null,'','?c='+b.dataset.v)});const c=new URLSearchParams(location.search).get('c');m(V.includes(c)?c:c===''?'':'nuances')})()</script>
 </body>
 </html>
