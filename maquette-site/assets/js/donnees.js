@@ -129,29 +129,30 @@ window.MOTS_RECHERCHE = {
 
 /* Le cycle de l'eau : les pages Applications. Ordre de la frise = trajet de l'eau, à partir du réseau (choix de Hugo, 24/11/2026).
    Le menu Applications suit, lui, l'ordre de priorité : window.TERRAINS_MENU. */
+/* vignette : photo du menu Applications, la même que dans « Où mesurez-vous ? » sur l'accueil. Changer les deux ensemble. */
 window.TERRAINS = [
   { id: "reseaux", nom: "Réseaux d’assainissement", court: "Réseaux", badge: "Cœur de métier", page: "applications/reseaux-assainissement.html", lien: "Mesurer en réseau d’assainissement",
-    photo: "photo-1551516116-27394c95a55f",
+    vignette: "https://images.unsplash.com/photo-1551516116-27394c95a55f?auto=format&fit=crop&w=300&h=200&q=72", photo: "photo-1551516116-27394c95a55f",
     texte: "Points d’autosurveillance, déversoirs d’orage, diagnostic permanent : mesurer le débit là où il n’y a ni place ni alimentation.",
     appareils: ["RAVEN-EYE", "BELUGA A/V", "LOG’R", "DTS01", "TP5 P"] },
   { id: "step", nom: "Station d’épuration", court: "Station", page: "applications/station-epuration.html", lien: "Mesurer en station d’épuration",
-    photo: "photo-1622322977767-2c71d1787205",
+    vignette: "lieux/station-epuration-menu.webp", photo: "photo-1622322977767-2c71d1787205",
     texte: "Comptage en entrée et en sortie, bilans 24 h asservis au débit, voile de boue et paramètres de traitement.",
     appareils: ["DEBULLE", "OC90", "Canal Venturi AMV", "SP5 B", "DTR01", "Sondes et transmetteurs"] },
   { id: "rivieres", nom: "Rivières et milieu naturel", court: "Rivières", page: "applications/rivieres-milieu-naturel.html", lien: "Mesurer en rivière",
-    photo: "photo-1543503484-ba590cb1f903",
+    vignette: "lieux/fleuve-menu.webp", photo: "photo-1543503484-ba590cb1f903",
     texte: "Jaugeage, hauteur d’eau et débit en cours d’eau, pluie sur le bassin versant. Des appareils portables pour les campagnes, fixes pour les stations.",
     appareils: ["FLUVIA", "PHOENIX", "RADAR-MATE 2", "EASYFLOW", "FloStick", "Pluviomètre PRO"] },
   { id: "souterraines", nom: "Eaux souterraines", court: "Nappes", page: "applications/eaux-souterraines.html", lien: "Mesurer une nappe ou un forage",
-    photo: "photo-1786327319386-762e16cf32f1",
+    vignette: "https://images.unsplash.com/photo-1786327319386-762e16cf32f1?auto=format&fit=crop&w=300&h=200&q=72&crop=focalpoint&fp-x=.56&fp-y=.75&fp-z=2", photo: "photo-1786327319386-762e16cf32f1",
     texte: "Suivi du niveau des nappes et de leur qualité, en poste fixe ou en campagne de relevés.",
     appareils: ["Sondes piézométriques BF", "Sondes et transmetteurs", "MicroMAXX"] },
   { id: "eau-potable", nom: "Eau potable", court: "Eau potable", page: "applications/eau-potable.html", lien: "Mesurer en eau potable",
-    photo: "photo-1495647688236-ed6ef40cb28b",
+    vignette: "lieux/eau-potable-menu.webp", photo: "photo-1495647688236-ed6ef40cb28b",
     texte: "Comptage sur les conduites en charge, du DN 100 au DN 2500, posé sans coupure d’eau.",
     appareils: ["TORPEE-MAG", "TORPEE-Z", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210", "Sondes et transmetteurs"] },
   { id: "industrie", nom: "Industrie et process", court: "Industrie", page: "applications/industrie-process.html", lien: "Mesurer en industrie",
-    photo: "photo-1765218933298-dc55fdfb517a",
+    vignette: "https://images.unsplash.com/photo-1765218933298-dc55fdfb517a?auto=format&fit=crop&w=300&h=200&q=72", photo: "photo-1765218933298-dc55fdfb517a",
     texte: "Détection d’hydrocarbures avant rejet, débit en conduite de process, contrôle des effluents.",
     appareils: ["LDI ROW", "EnviroFlu", "KATFLOW 200", "TORPEE-MAG", "SP5 ATEX"] }
 ];

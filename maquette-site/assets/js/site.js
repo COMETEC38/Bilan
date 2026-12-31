@@ -131,7 +131,7 @@
   if (megaTer) {
     var ordreMenu = win.TERRAINS_MENU || [];
     megaTer.innerHTML = win.TERRAINS.slice().sort(function (a, b) { return ordreMenu.indexOf(a.id) - ordreMenu.indexOf(b.id); }).map(function (t) {
-      return '<a class="mega-app" href="' + (t.page ? url(t.page) : url("", "parcours")) + '"><span style="background-image:url(' + win.PHOTO(t.photo, 300) + ')"></span><div><b>' + echap(t.nom) + "</b><em>" + echap(t.texte.split(".")[0]) + ".</em></div></a>";
+      return '<a class="mega-app" href="' + (t.page ? url(t.page) : url("", "parcours")) + '"><span style="background-image:url(' + (t.vignette.indexOf("https:") ? racine + "assets/img/" : "") + t.vignette + ')"></span><div><b>' + echap(t.nom) + "</b><em>" + echap(t.texte.split(".")[0]) + ".</em></div></a>";
     }).join("");
   }
   var boutonsMega = $$("[data-mega]");
