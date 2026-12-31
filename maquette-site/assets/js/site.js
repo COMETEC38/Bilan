@@ -310,6 +310,7 @@
     '<div class="champ"><label for="d-dep">Département du site</label><input id="d-dep" maxlength="3" required></div>' +
     '<div class="champ"><label for="d-delai">Échéance</label><select id="d-delai"><option>Sans urgence</option><option>Sous un mois</option><option>Projet chiffré pour un marché</option></select></div>' +
     '<div class="champ large"><label for="d-msg">Précisions</label><textarea id="d-msg" placeholder="Point de mesure, accès, alimentation disponible…"></textarea></div>' +
+    '<p class="mention-donnees">Ces informations servent à établir votre devis. <a href="' + url("politique-de-confidentialite/index.html") + '">Données personnelles</a></p>' +
     '<p class="retour" aria-live="polite"></p>' +
     '<button class="btn btn-rouge" type="submit">Envoyer la demande</button></form></div></div>');
   var voileD = $(".voile-demande"), dernierD = null;
