@@ -1179,13 +1179,33 @@
         filtreFam = b.getAttribute("data-famille");
         $$(".filtre[data-famille]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
         if (principe) { principe = null; majBandeauPrincipe(); }
-        appliquer();
+        appliquer(); caler();
       });
     });
     var selTer = $("#f-terrain");
+    /* Après un filtre : le premier résultat se place juste sous la barre, où qu'on soit dans la page */
+    var caler = function () {
+      var premiere = $$(".cat-famille", catalogue).filter(function (x) { return !x.hidden; })[0];
+      if (premiere) allerA(premiere.id); else catalogue.scrollIntoView({ behavior: "instant", block: "start" });
+      try { win.history.replaceState(null, "", win.location.pathname + win.location.search + (filtreFam === "tous" ? "" : "#" + filtreFam)); } catch (e) {}
+    };
     var majTerrain = function () { filtreTer = selTer.value; selTer.classList.toggle("actif", !!filtreTer); appliquer(); };
-    if (selTer) { selTer.addEventListener("change", majTerrain); win.addEventListener("pageshow", majTerrain, O); } /* pageshow : au retour, le filtre affiché reste appliqué */
+    if (selTer) { selTer.addEventListener("change", function () { majTerrain(); caler(); }); win.addEventListener("pageshow", majTerrain, O); } /* pageshow : au retour, le filtre affiché reste appliqué */
     if (champCat) champCat.addEventListener("input", function () { texte = champCat.value; appliquer(); });
+    /* Menu du haut vers une famille ou un appareil masqué par un filtre : on enlève les filtres et on s'y rend */
+    doc.addEventListener("click", function (e) {
+      var l = e.target.closest && e.target.closest("a[href*='#']");
+      if (!l || l.pathname !== win.location.pathname || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var cible = doc.getElementById(decodeURIComponent(l.hash.slice(1)));
+      if (!cible || !catalogue.contains(cible) || cible.getClientRects().length) return;
+      e.preventDefault();
+      filtreFam = "tous"; filtreTer = ""; texte = ""; principe = null; majBandeauPrincipe();
+      if (selTer) { selTer.value = ""; selTer.classList.remove("actif"); }
+      if (champCat) champCat.value = "";
+      $$(".filtre[data-famille]").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-famille") === "tous"); });
+      appliquer(); allerA(cible.id);
+      try { win.history.replaceState(null, "", l.hash); } catch (x) {}
+    }, O);
     var formCat = champCat && champCat.closest("form");
     if (formCat) formCat.addEventListener("submit", function (e) { e.preventDefault(); });
     if (principe) {

@@ -756,6 +756,7 @@ button{font:inherit;color:inherit}
 
 .cat-famille{padding:clamp(36px,4.2vw,60px) 0 clamp(4px,1.4vw,14px)}
 .cat-famille[hidden]{display:none}
+#catalogue{min-height:calc(100svh - var(--entete))} /* même avec 2 appareils, le titre peut monter sous les filtres */
 .cat-famille-tete{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:end;padding-bottom:16px;border-bottom:1px solid var(--encre);margin-bottom:clamp(18px,2.2vw,26px)}
 .cat-famille-tete h2{font-size:clamp(1.8rem,2.8vw,2.6rem);font-weight:320;font-stretch:84%;letter-spacing:-.025em;line-height:1}
 .cat-famille-tete h2 small{font-size:.42em;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--encre-2);margin-left:.6em;vertical-align:.35em}
