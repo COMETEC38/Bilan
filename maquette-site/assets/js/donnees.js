@@ -159,11 +159,12 @@ window.TERRAINS = [
 window.TERRAINS_MENU = ["reseaux", "step", "eau-potable", "rivieres", "souterraines", "industrie"];
 
 /* Filtre « Application » de la page Appareils : ce qui s'affiche pour chaque terrain (revu avec Hugo, 31/12/2026).
-   Débitmètres du réseau validés par Hugo ; en réseau, tous les préleveurs et tous les appareils de niveau. */
+   En réseau, Hugo veut tous les appareils sauf PHOENIX, TORPEE-MAG, TORPEE-Z, EASYFLOW, DTR01 et les sondes BF. */
 window.APPAREILS_PAR_TERRAIN = {
-  "reseaux": ["RAVEN-EYE", "BELUGA A/V", "LOG’R",
+  "reseaux": ["RAVEN-EYE", "BELUGA A/V", "LOG’R", "BUL’R2", "Canal Palmer-Bowlus", "Canal Venturi AMV", "OC90", "DEBULLE",
+    "KATFLOW 100", "KATFLOW 200", "KATFLOW 210", "FLUVIA", "FloStick", "RADAR-MATE 2",
     "ECCOMAXX SP5 C", "SP5 ATEX", "SP5 DK", "SP5 B", "TP5 W", "P6", "TP5 P", "TP5 C", "MicroMAXX",
-    "ULS02 / ULS06", "R60", "DTS01", "Sondes piézométriques BF", "LDI ROW", "Pluviomètre PRO", "Pluviomètre METEO"],
+    "Sondes et transmetteurs", "R812", "ULS02 / ULS06", "R60", "DTS01", "LDI ROW", "EnviroFlu", "Pluviomètre PRO", "Pluviomètre METEO"],
   "step": ["RAVEN-EYE", "BELUGA A/V", "BUL’R2", "Canal Venturi AMV", "OC90", "DEBULLE", "KATFLOW 100", "KATFLOW 200", "KATFLOW 210",
     "ECCOMAXX SP5 C", "SP5 ATEX", "SP5 DK", "SP5 B", "TP5 W", "P6", "TP5 P", "TP5 C", "MicroMAXX",
     "Sondes et transmetteurs", "DTR01", "R812", "ULS02 / ULS06", "R60", "DTS01", "LDI ROW", "Pluviomètre PRO"],
