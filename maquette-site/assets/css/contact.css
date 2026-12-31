@@ -25,7 +25,7 @@
 .ct-form .champ textarea{min-height:92px}
 .ct-lieu{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px}
 .ct-qui{display:flex;align-items:center;gap:12px;align-self:end;min-height:58px;font-size:14px;line-height:1.35;color:var(--encre-2)}
-.ct-qui .portrait{width:56px;height:56px}
+.ct-qui .visage{width:56px;height:56px}
 .ct-qui b{color:var(--encre);font-weight:620}.ct-qui span{display:block}
 .ct-form .btn{grid-column:auto;min-width:150px}
 .ct-form .retour{grid-column:auto;align-self:center;margin:0}

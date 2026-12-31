@@ -3146,11 +3146,11 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .accueil.dense .philosophie h2{font-size:clamp(1.75rem,2.7vw,2.5rem)}
 
 /* Portraits des technico-commerciaux */
-.portrait{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;background:var(--brume)}
+.visage{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;background:var(--brume)}
 .interloc-qui{display:flex;align-items:center;gap:14px}
 .devis-interloc .interloc-qui{gap:10px}
-.devis-interloc .portrait{width:58px;height:58px}
-@media (max-width:560px){.secteur .portrait{width:68px;height:68px}}
+.devis-interloc .visage{width:58px;height:58px}
+@media (max-width:560px){.secteur .visage{width:68px;height:68px}}
 .dense .secteur{padding-block:10px}
 .secteur .act-visio em,.secteur .act-tel em{display:none}
 @media (min-width:1241px),(min-width:621px) and (max-width:900px){
