@@ -2732,6 +2732,18 @@ body.page-fiche{font-size:16px;line-height:1.55}
 @media (prefers-reduced-motion:reduce){.coupe-svg *{animation:none!important;transition:none!important}}
 .page-domaine .app-texte b{padding-right:0;line-height:1.25}
 @media (max-width:620px){.page-domaine .app-texte b{font-size:15.5px;letter-spacing:-.01em}}
+/* montage au choix : solutions séparées par un grand slash, puis ce qui vient toujours avec */
+.kit-mchx{flex:1 1 100%}
+.mchx{display:flex;align-items:stretch;gap:12px;margin-top:14px}
+.mchx-o{flex:var(--p) 1 0;min-width:0;border-radius:9px;background:var(--papier);padding:10px 10px 14px}
+.mchx-o>p{margin:0;text-align:center;font-size:13.5px;font-weight:600;line-height:1.25;color:var(--ardoise)}
+.kit .mchx-o ul{margin:0;padding:8px 0 0;justify-content:center;gap:4px 8px}
+.mchx-o .op{font-size:20px}.mchx-o img{mix-blend-mode:multiply}
+.mchx-a{background:none;box-shadow:inset 0 0 0 1px var(--trait)}
+.mchx-s,.mchx-p{align-self:center;flex:none;line-height:1;color:var(--ardoise);font-weight:300}
+.mchx-s{font-size:76px;color:var(--rouge-logo);transform:scaleX(.8)}
+.mchx-p{font-size:30px}
+@media (max-width:760px){.mchx{flex-wrap:wrap;justify-content:center;gap:8px}.mchx-o{flex:1 1 100%}.mchx-s{font-size:0;transform:none;padding:2px 0}.mchx-s::after{content:'ou';font-size:20px;font-weight:600}}
 /* appli:fin */
 
 /* domaines:debut (généré par domaines.py) */
