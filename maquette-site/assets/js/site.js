@@ -137,6 +137,8 @@
       var large = fams.some(function (f) { return f.groupes.length > 3; });
       return '<div class="mega-col' + (large ? " mega-col-large" : "") + '">' + fams.map(famille).join("") + "</div>";
     }).join("");
+    /* Plaquette de la gamme, en bas du menu */
+    megaApp.insertAdjacentHTML("afterend", '<div class="conteneur"><a class="mega-plaquette" href="' + racine + 'assets/docs/plaquette-cometec.pdf" download="COMETEC - Plaquette - Instrumentation des eaux.pdf"><img src="' + racine + 'assets/img/plaquette/couverture-120w.webp" alt="" width="120" height="170"><b>Plaquette COMETEC</b><small>Toute la gamme en 6 pages · PDF · 2,4 Mo</small><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger</em></a></div>');
   }
   var megaTer = $("#mega-applications .mega-in");
   if (megaTer) {

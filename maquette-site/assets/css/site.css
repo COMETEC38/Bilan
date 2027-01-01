@@ -3212,3 +3212,24 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .lgl-r a{color:var(--ardoise);text-underline-offset:3px}
 .mention-donnees{grid-column:1/-1;font-size:13px;color:var(--encre-2)}.mention-donnees a{color:inherit}
 @media (max-width:760px){.lgl-r{grid-template-columns:minmax(0,1fr)}}
+
+/* Plaquette COMETEC : bas du menu Appareils et haut de la page Appareils */
+.plaquette em,.mega-plaquette em{display:inline-flex;align-items:center;gap:8px;font-style:normal;font-weight:600;font-size:15px;color:var(--rouge)}
+.plaquette em svg,.mega-plaquette em svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.plaquette:hover em,.mega-plaquette:hover em{text-decoration:underline;text-underline-offset:4px}
+.mega-plaquette{display:flex;align-items:center;gap:14px;padding:12px 0 14px;border-top:1px solid var(--trait);text-decoration:none;color:inherit}
+.mega-plaquette img{width:30px;height:auto;border-radius:2px;box-shadow:0 4px 10px -3px rgba(11,37,38,.6)}
+.mega-plaquette b{font-size:15px;font-weight:600}
+.mega-plaquette small{font-size:14px;color:var(--encre-2)}
+.mega-plaquette em{margin-left:auto}
+.tete-cote{display:flex;flex-direction:column;gap:26px}
+.plaquette{display:flex;align-items:center;gap:20px;text-decoration:none;color:inherit;align-self:flex-start}
+.plaquette img{width:92px;height:auto;border-radius:4px;box-shadow:0 14px 26px -12px rgba(11,37,38,.55)}
+.plaquette span{display:grid;gap:3px}
+.plaquette b{font-size:18px;font-weight:600}
+.plaquette small{font-size:14px;color:var(--encre-2)}
+.plaquette em{margin-top:6px}
+/* Écran bas : la plaquette reste visible, le menu défile au-dessus si besoin */
+#mega-appareils{max-height:calc(100vh - var(--entete));overflow-y:auto;scrollbar-width:thin}
+#mega-appareils>.conteneur:last-child{position:sticky;bottom:0;background:#fff}
+@media (max-height:640px){#mega-appareils .mega-in{padding-top:14px;padding-bottom:10px}.mega-plaquette{padding:7px 0 8px}.mega-plaquette img{width:24px}}
