@@ -3233,3 +3233,7 @@ body.page-fiche{font-size:16px;line-height:1.55}
 #mega-appareils{max-height:calc(100vh - var(--entete));overflow-y:auto;scrollbar-width:thin}
 #mega-appareils>.conteneur:last-child{position:sticky;bottom:0;background:#fff}
 @media (max-height:640px){#mega-appareils .mega-in{padding-top:14px;padding-bottom:10px}.mega-plaquette{padding:7px 0 8px}.mega-plaquette img{width:24px}}
+/* Guide de raccordement, dans la carte « Sur automate » */
+.raccord-guide{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:600;color:var(--rouge);text-decoration:none}
+.raccord-guide svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.raccord-guide:hover{text-decoration:underline;text-underline-offset:4px}
