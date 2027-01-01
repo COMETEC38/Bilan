@@ -316,11 +316,18 @@
   var voileD = $(".voile-demande"), dernierD = null;
   /* Une demande qui ne contient que des prestations (contrôle sur site…) n'a pas de financement à choisir */
   function quePrestations() { var l = lireDemande(); return l.length > 0 && l.every(function (x) { return x.service; }); }
+  /* Une demande qui ne contient que des documents (notice…) : ni devis, ni échéance */
+  function queDocuments() { var l = lireDemande(); return l.length > 0 && l.every(function (x) { return x.document; }); }
   function dessinerRecap(neuve) {
-    var l = lireDemande(), zoneL = $(".recap-lignes", voileD);
+    var l = lireDemande(), zoneL = $(".recap-lignes", voileD), docs = queDocuments();
+    $("#t-demande", voileD).textContent = docs ? "Ma demande" : "Ma demande de devis";
+    $("#d-delai", voileD).closest(".champ").hidden = docs;
+    $("label[for=d-msg]", voileD).textContent = docs ? "Votre message (facultatif)" : "Précisions";
+    $("#d-msg", voileD).placeholder = docs ? "Une question, une précision, un autre besoin…" : "Point de mesure, accès, alimentation disponible…";
+    $(".mention-donnees", voileD).firstChild.nodeValue = docs ? "Ces informations servent à traiter votre demande. " : "Ces informations servent à établir votre devis. ";
     $(".recap-fin", voileD).hidden = quePrestations();
     zoneL.innerHTML = l.length ? l.map(function (x, i) {
-      var q = x.service ? '<span class="recap-qte"><button type="button" data-ligne="' + i + '" data-pas="-1" aria-label="Un ' + echap(x.unite) + ' de moins"' + (x.qte < 2 ? " disabled" : "") + ">−</button><em>" + x.qte + "\u00a0" + echap(x.unite) + (x.qte > 1 ? "s" : "") + '</em><button type="button" data-ligne="' + i + '" data-pas="1" aria-label="Un ' + echap(x.unite) + ' de plus">+</button></span>' : "<em>× " + x.qte + "</em>";
+      var q = x.document ? "<em></em>" : x.service ? '<span class="recap-qte"><button type="button" data-ligne="' + i + '" data-pas="-1" aria-label="Un ' + echap(x.unite) + ' de moins"' + (x.qte < 2 ? " disabled" : "") + ">−</button><em>" + x.qte + "\u00a0" + echap(x.unite) + (x.qte > 1 ? "s" : "") + '</em><button type="button" data-ligne="' + i + '" data-pas="1" aria-label="Un ' + echap(x.unite) + ' de plus">+</button></span>' : "<em>× " + x.qte + "</em>";
       return '<div class="recap-ligne' + (i === neuve ? " neuve" : "") + '"><div><b>' + echap(x.produit) + "</b><span>" + echap(x.details.join(" · ")) + "</span></div>" + q + '<button type="button" data-retirer="' + i + '" aria-label="Retirer ' + echap(x.produit) + '">×</button></div>';
     }).join("") : '<p class="recap-vide">Votre demande est vide. Composez-la depuis la fiche d’un appareil.</p>';
   }
@@ -333,12 +340,12 @@
   doc.addEventListener("click", function (e) {
     var b = e.target.closest("[data-ouvrir-demande]");
     if (b) { e.preventDefault(); var dep = $("#dep-fiche"); ouvrirDemande(dep && dep.value); return; }
-    /* Prestation demandée depuis une fiche : une seule ligne, puis la demande s'ouvre */
+    /* Prestation ou notice demandée depuis une fiche : une seule ligne, puis la demande s'ouvre */
     var p = e.target.closest("[data-service]");
     if (!p) return;
     e.preventDefault();
     var l = lireDemande(), nom = p.getAttribute("data-service"), i = l.findIndex(function (x) { return x.service && x.produit === nom; });
-    if (i < 0) { i = l.length; l.push({ produit: nom, details: [p.getAttribute("data-details")], qte: 1, service: true, unite: p.getAttribute("data-unite") || "point" }); ecrireDemande(l); }
+    if (i < 0) { i = l.length; l.push({ produit: nom, details: [p.getAttribute("data-details")], qte: 1, service: true, document: p.hasAttribute("data-document"), unite: p.getAttribute("data-unite") || "point" }); ecrireDemande(l); }
     var d = $("#dep-fiche"); ouvrirDemande(d && d.value, i);
   });
   voileD.addEventListener("click", function (e) {

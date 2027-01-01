@@ -657,7 +657,7 @@ button{font:inherit;color:inherit}
 .fenetre h2{font-size:1.8rem;font-weight:350;font-stretch:88%}
 .fermer{width:40px;height:40px;border-radius:50%;border:1px solid var(--trait);background:none;cursor:pointer;font-size:20px;line-height:1}
 .formulaire{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:22px}
-.champ{display:flex;flex-direction:column;gap:6px}
+.champ[hidden]{display:none}.champ{display:flex;flex-direction:column;gap:6px}
 .champ.large{grid-column:1/-1}
 .champ label{font-size:14px;font-weight:560}
 .champ input,.champ select,.champ textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--trait);border-radius:9px;background:var(--papier)}
