@@ -348,6 +348,18 @@
     if (i < 0) { i = l.length; l.push({ produit: nom, details: [p.getAttribute("data-details")], qte: 1, service: true, document: p.hasAttribute("data-document"), unite: p.getAttribute("data-unite") || "point" }); ecrireDemande(l); }
     var d = $("#dep-fiche"); ouvrirDemande(d && d.value, i);
   });
+  /* Notice par modèle (canal Venturi) : le bouton ouvre le choix, un modèle cliqué l'ajoute à la demande */
+  function fermerModeles(sauf) {
+    $$(".choix-modele > .btn[aria-expanded=true]").forEach(function (b) { if (b !== sauf) { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; } });
+  }
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest(".choix-modele > .btn");
+    if (!b) { if (!e.target.closest(".modeles p, .modeles:not([hidden]) > :not(button)")) fermerModeles(); return; }
+    var ouvre = b.getAttribute("aria-expanded") !== "true";
+    fermerModeles(b); b.setAttribute("aria-expanded", ouvre ? "true" : "false"); b.nextElementSibling.hidden = !ouvre;
+    if (ouvre) { var r = b.nextElementSibling.getBoundingClientRect(); var bas = win.innerHeight - (win.innerWidth < 900 ? 90 : 24); if (r.bottom > bas) win.scrollBy({ top: r.bottom - bas, behavior: calme ? "auto" : "smooth" }); }
+  });
+  doc.addEventListener("keydown", function (e) { if (e.key === "Escape") { var b = $(".choix-modele > .btn[aria-expanded=true]"); if (b) { fermerModeles(); b.focus(); } } });
   voileD.addEventListener("click", function (e) {
     if (e.target === voileD || e.target.closest(".fermer")) fermerDemande();
     var k = e.target.closest("[data-pas]");

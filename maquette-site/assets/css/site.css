@@ -1004,6 +1004,18 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .tel-ligne b{display:block;font-size:15px;font-weight:600}
 .tel-ligne span{display:block;font-size:13px;color:var(--encre-2)}
 .tel-ligne .btn{min-height:38px;padding:0 16px;font-size:14px}
+/* Notice par modèle : « Sur demande » ouvre un petit choix */
+.telechargements:has(.choix-modele){overflow:visible}
+.choix-modele{position:relative}
+.choix-modele>.btn{gap:8px}
+.choix-modele>.btn svg{width:11px;height:8px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.choix-modele>.btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.modeles{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:292px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--trait);box-shadow:0 24px 50px -20px rgba(11,37,38,.45);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modeles[hidden]{display:none}
+.modeles p{grid-column:1/-1;margin:0;font-size:13px;font-weight:600;color:var(--encre-2)}
+.modeles button{min-height:38px;padding:0 4px;border:1px solid var(--trait);border-radius:8px;background:#fff;font-size:14px;font-weight:600;color:var(--ardoise);cursor:pointer;white-space:nowrap}
+.modeles button:hover,.modeles button:focus-visible{background:var(--ardoise);border-color:var(--ardoise);color:#fff}
+.modeles .autre{grid-column:1/-1;font-weight:500;font-size:13px}
 .tel-ligne.attente{background:repeating-linear-gradient(135deg,#FBFCFC 0 10px,#F6F8F8 10px 20px)}
 .tel-ligne.attente .ico{color:var(--encre-2)}
 .tel-ligne .etat{font-size:13px;font-weight:600;color:var(--encre-2);padding:0 6px}
@@ -1081,6 +1093,8 @@ body.page-fiche{font-size:16px;line-height:1.55}
   .page-fiche .montage-panneau{grid-template-columns:1fr}
   .tel-ligne{grid-template-columns:40px minmax(0,1fr)}
   .tel-ligne .btn,.tel-ligne .etat{grid-column:2;justify-self:start}
+  .tel-ligne .choix-modele{grid-column:2;justify-self:start}
+  .modeles{right:auto;left:-54px;width:min(292px,calc(100vw - 72px))}
   .page-fiche .usages,.page-fiche .forts{grid-template-columns:1fr}
 }
 /* ajustements de la fiche compacte */
