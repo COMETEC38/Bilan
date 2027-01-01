@@ -206,9 +206,8 @@ window.LEASING = {
   page: "services/leasing.html"
 };
 
-/* Visuels du catalogue : photo détourée (assets/img/appareils/<nom>.webp)
-   et, quand elle existe, une photo de terrain affichée au survol (<nom>-situ.webp).
-   Source : documentations des appareils. À remplacer par les photos HD quand elles arrivent. */
+/* Visuels du catalogue : photo sur fond blanc (assets/img/appareils/<nom>.webp).
+   Pas de changement de photo au survol (décision de Hugo, 01/01/2027) : les photos de terrain sont dans les fiches. */
 window.VISUELS = {
   "RAVEN-EYE": ["raven-eye", 1], "BELUGA A/V": ["beluga-av", 1], "LOG’R": ["logr", 1],
   "DEBULLE": ["debulle", 0], "BUL’R2": ["bulr2", 1], "OC90": ["oc90", 1], "Canal Venturi AMV": ["venturi-amv", 1], "Canal Palmer-Bowlus": ["palmer-bowlus", 1],

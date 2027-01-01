@@ -775,17 +775,9 @@ button{font:inherit;color:inherit}
 
 .app-carte{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:12px;background:#fff;border:1px solid var(--trait);overflow:hidden;transition:border-color .3s,box-shadow .45s var(--doux),transform .45s var(--doux)}
 .app-carte[hidden]{display:none}
-.app-carte:hover{border-color:rgba(26,77,77,.35);box-shadow:0 28px 50px -34px rgba(11,37,38,.55)}
+.app-carte:hover,.app-carte:focus-visible{border-color:rgba(26,77,77,.55);box-shadow:0 28px 50px -34px rgba(11,37,38,.55)}
 .app-visuel{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff}
 .app-visuel .produit{position:absolute;inset:5% 6% 6%;width:88%;height:89%;object-fit:contain}
-.app-visuel .situ{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
-.app-visuel .situ-etiquette{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;background:rgba(11,37,38,.72);color:#fff;font-size:12px;font-weight:560;opacity:0;transform:translateY(6px);transition:opacity .4s .1s,transform .5s .1s var(--doux);backdrop-filter:blur(4px)}
-@media (hover:hover){
-  .app-carte:hover .produit{visibility:hidden}
-  .app-carte:hover .situ{visibility:visible}
-  .app-carte:hover .situ-etiquette{opacity:1;transform:none}
-  .app-carte.sans-situ:hover .produit{visibility:visible}
-}
 .app-visuel.attente{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#F3F6F6 0 12px,#EEF2F2 12px 24px)}
 .app-visuel.attente div{text-align:center;color:var(--encre-2);font-size:12.5px;font-weight:540}
 .app-visuel.attente svg{display:block;width:46px;height:46px;margin:0 auto 10px;color:var(--givre)}
@@ -2817,8 +2809,6 @@ body.page-fiche{font-size:16px;line-height:1.55}
 .sous-nav-fiche.repliee.ouverte ul{display:grid}
 .sous-nav-fiche.repliee a,.sous-nav-fiche.repliee li:first-child a{font-stretch:100%;font-size:15px;padding:13px 4px;border-top:0;border-bottom:1px solid var(--trait)}
 .sous-nav-fiche.repliee a::after{display:none}.sous-nav-fiche.repliee a.actif{color:var(--ardoise);font-weight:650}
-/* TORPEE-MAG : image haute, montrée entière au survol dans le catalogue */
-.app-visuel .situ[src*="torpee-mag-situ"]{object-fit:contain;padding:6px;background:#fff}
 .comparatif-kf caption{white-space:nowrap}
 
 /* physico:debut */
